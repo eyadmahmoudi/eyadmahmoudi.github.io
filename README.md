@@ -18,9 +18,7 @@ When you change CSS/JS, bump the `?v=` number in index.html so browsers fetch th
 
 ## TODO (search the code for `TODO`; each also shows on the page as an amber tag)
 - Research: one or two of your own method decisions
-- Hackathon: your role + team size, placement if any
 - ENSIA projects: your part + 1–2 decisions for Maze, RecruitMe, Thyroid, RateIt; Thyroid result
 - GitHub links on project cards
-- News: Quran Reels launch date
 - Notes: "What surprised me", "The gap", "Five papers"; then remove `noindex`
 - Confirm Quran Reels "Designed and built it end to end"

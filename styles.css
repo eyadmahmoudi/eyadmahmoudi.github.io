@@ -282,7 +282,7 @@ strong { font-weight: 600; color: var(--text); }
 .link-chip--live { border-color: rgba(52, 211, 153, 0.45); color: #b7f5dc; }
 
 .cs__grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
-@media (min-width: 680px) { .cs__grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 680px) { .cs__grid { grid-template-columns: 1fr 1fr; } .cs__cell:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .cs__cell { padding: 16px 18px; border-radius: 14px; background: rgba(5, 7, 11, 0.55); border: 1px solid var(--line); transition: border-color 0.3s, transform 0.3s var(--ease); }
 .cs__cell:hover { border-color: rgba(56, 214, 255, 0.35); transform: translateY(-2px); }
 .cs__cell dt { color: var(--accent); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.68rem; }
