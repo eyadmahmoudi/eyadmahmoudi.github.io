@@ -152,4 +152,44 @@
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(canvas);
     }
   }
+
+  /* ---------- cursor spotlight (desktop, motion allowed) ---------- */
+  const spot = document.querySelector(".spotlight");
+  if (spot && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let sr = 0;
+    window.addEventListener("pointermove", (e) => {
+      if (reduceMotion.matches) return;
+      cancelAnimationFrame(sr);
+      sr = requestAnimationFrame(() => {
+        spot.style.setProperty("--mx", e.clientX + "px");
+        spot.style.setProperty("--my", e.clientY + "px");
+        spot.classList.add("is-on");
+      });
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => spot.classList.remove("is-on"));
+  }
+
+  /* ---------- copy email ---------- */
+  const toast = document.querySelector(".toast");
+  let tt;
+  const showToast = (msg) => {
+    if (!toast) return;
+    toast.textContent = msg; toast.classList.add("is-on");
+    clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("is-on"), 1800);
+  };
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copy;
+      try { await navigator.clipboard.writeText(text); }
+      catch {
+        const ta = Object.assign(document.createElement("textarea"), { value: text });
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch {}
+        ta.remove();
+      }
+      btn.textContent = "copied ✓"; showToast("Email copied to clipboard");
+      setTimeout(() => { btn.textContent = "copy"; }, 1800);
+    });
+  });
 })();

@@ -506,8 +506,53 @@ strong { font-weight: 600; color: var(--text); }
 .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
+}
+
+/* ---------- improvements: CV in nav, socials, spotlight, focus dimming, copy, toast ---------- */
+.nav__menu .nav__cv { color: var(--text); border: 1px solid var(--line-2); margin-left: 6px; }
+.nav__menu .nav__cv:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 860px) { .nav__menu .nav__cv { margin: 8px 0 0; text-align: center; } }
+
+.socials { display: flex; gap: 10px; margin-top: 4px; }
+.socials a {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  color: var(--muted); border: 1px solid var(--line); background: rgba(255,255,255,0.02);
+  transition: color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+}
+.socials a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+
+.spotlight {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 214, 255, 0.06), transparent 40%);
+}
+.spotlight.is-on { opacity: 1; }
+main, .footer { position: relative; z-index: 1; }
+
+@media (hover: hover) {
+  .grid:has(.project:hover) .project:not(:hover) { opacity: 0.55; }
+  .project { transition: opacity 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease); }
+}
+
+.contact__row { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
+.contact__row .contact__link { flex: 1; border-bottom: 0; }
+.copy-btn {
+  align-self: center; margin-left: 8px; padding: 8px 12px; min-height: 36px; border-radius: 8px; cursor: pointer;
+  background: transparent; color: var(--muted); border: 1px solid var(--line-2);
+  transition: color 0.2s, border-color 0.2s;
+}
+.copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 120; transform: translate(-50%, 20px); opacity: 0;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--accent);
+  padding: 10px 16px; border-radius: 10px; pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+.footer__built { color: var(--dim); margin-top: 4px; font-size: 0.72rem; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
-}
