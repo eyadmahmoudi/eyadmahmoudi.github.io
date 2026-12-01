@@ -1,312 +1,445 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mahmoudi Mohamed Eyad - Portfolio</title>
-    <meta name="description" content="AI Student & Developer Portfolio" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700;900&display=swap" rel="stylesheet"/>
-    <!-- Add Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
-  </head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahmoudi Mohamed Eyad · AI Engineer</title>
+  <meta name="description" content="Eyad Mahmoudi: AI engineering student at ENSIA researching robust multimodal federated learning, and shipping real products.">
+  <meta name="author" content="Mahmoudi Mohamed Eyad">
+  <meta name="theme-color" content="#06080c">
+  <link rel="canonical" href="https://eyadmahmoudi.me/">
 
-  <body>
-    <header class="header">
-      <div class="header__content">
-        <div class="header__logo-container">
-          <span class="header__logo-sub">Mahmoudi Mohamed Eyad</span>
-        </div>
-        <div class="header__main">
-          <ul class="header__links">
-            <li class="header__link-wrapper">
-              <a href="#about" class="header__link">About</a>
-            </li>
-            <li class="header__link-wrapper">
-              <a href="#cv" class="header__link">CV</a>
-            </li>
-            <li class="header__link-wrapper">
-              <a href="#projects" class="header__link">Projects</a>
-            </li>
-            <li class="header__link-wrapper">
-              <a href="#skills" class="header__link">Skills</a>
-            </li>
-            <li class="header__link-wrapper">
-              <a href="#contact" class="header__link">Contact</a>
-            </li>
-          </ul>
-          <!-- Hamburger menu elements remain same -->
-        </div>
-      </div>
-      <!-- Mobile menu content same but with updated links -->
-    </header>
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eyadmahmoudi.me/">
+  <meta property="og:title" content="Eyad Mahmoudi · AI Engineer">
+  <meta property="og:description" content="Researching robust multimodal federated learning. Shipping real products.">
+  <meta property="og:image" content="https://eyadmahmoudi.me/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eyad Mahmoudi · AI Engineer">
+  <meta name="twitter:description" content="Researching robust multimodal federated learning. Shipping real products.">
+  <meta name="twitter:image" content="https://eyadmahmoudi.me/assets/og-image.png">
 
-    <section class="home-hero">
-      <div class="home-hero__content">
-        <h1 class="heading-primary">Hi, I'm Mahmoudi Mohamed Eyad</h1>
-        <div class="home-hero__info">
-          <p class="text-primary">
-            AI Student at ENSIA | Aspiring Developer | Hackathon Enthusiast
-          </p>
-        </div>
-        <div class="home-hero__cta">
-          <a href="#projects" class="btn btn--bg">View Projects</a>
-        </div>
-      </div>
-      <div class="home-hero__socials">
-        <div class="home-hero__social">
-          <a href="https://www.linkedin.com/in/eyad-mahmoudi-970269351/" class="home-hero__social-icon-link">
-            <i class="fab fa-linkedin"></i>
-          </a>
-        </div>
-        <div class="home-hero__social">
-          <a href="https://github.com/eyadmahmoudi" class="home-hero__social-icon-link">
-            <i class="fab fa-github"></i>
-          </a>
-        </div>
-        <div class="home-hero__social">
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=eyadmahmoudi30@gmail.com" class="home-hero__social-icon-link">
-            <i class="fas fa-envelope"></i>
-          </a>
-        </div>
-      </div>
-    </section>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-    <!-- About Section -->
-    <section id="about" class="about sec-pad">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
-          <span class="heading-sec__main">About Me</span>
-        </h2>
-        <div class="about__content">
-          <div class="about__content-main">
-            <div class="about__content-details">
-              <p class="about__content-details-para">
-                I'm a 3rd year student at the National Higher School of Artificial Intelligence (ENSIA) in Algiers, 
-                being trained in advanced areas of AI, computer science, and data-driven innovation. Passionate about 
-                building smart technologies and applying knowledge through hackathons and collaborative projects.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
 
-    <!-- CV Section -->
-    <section id="cv" class="cv-section sec-pad">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
-          <span class="heading-sec__main">📄 My CV</span>
-        </h2>
-        <div class="cv-container">
-          <a href="https://drive.google.com/file/d/1p4edplXjsdpX94MQeCTIt5sD4cdcRoWL/view?usp=sharing" 
-             class="btn btn--med btn--theme dynamicBgClr" target="_blank">
-            Download CV
-          </a>
-        </div>
-      </div>
-    </section>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mahmoudi Mohamed Eyad",
+    "alternateName": "Eyad Mahmoudi",
+    "url": "https://eyadmahmoudi.me/",
+    "jobTitle": "AI Engineering Student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "École Nationale Supérieure d'Intelligence Artificielle (ENSIA)" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Algiers", "addressCountry": "DZ" },
+    "sameAs": ["https://github.com/eyadmahmoudi", "https://www.linkedin.com/in/eyad-mahmoudi"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects sec-pad">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-bg">
-          <span class="heading-sec__main">Projects</span>
-        </h2>
-        <div class="projects__content">
-          <!-- RateIt Project -->
-          <div class="projects__row">
-            <div class="projects__row-content">
-              <h3 class="projects__row-content-title">📱 RateIt – Mobile Rating App</h3>
-              <p class="projects__row-content-desc">
-                Cross-platform mobile app for reviewing items with social features.
-                <br><strong>Technologies:</strong> Flutter · Firebase
-              </p>
-              <a href="https://github.com/mooniirrr/rate-it" class="btn btn--med btn--theme dynamicBgClr" target="_blank">
-                View on GitHub
-              </a>
-            </div>
-          </div>
-          <!-- Add other projects similarly -->
-          <div class="projects__row">
-            <div class="projects__row-content">
-              <h3 class="projects__row-content-title">📊 Thyroid Cancer Analysis – Data Mining Project</h3>
-              <p class="projects__row-content-desc">
-                Conducted in-depth analysis of thyroid cancer data using machine learning techniques such as clustering and classification to derive insights and support early detection.
-                <br><strong>Technologies:</strong> Python · Scikit-learn · Pandas
-              </p>
-              <a href="https://github.com/mooniirrr/analyzing-thyroid-cancer-data" class="btn btn--med btn--theme dynamicBgClr" target="_blank">
-                View on GitHub
-              </a>
-            </div>
-          </div>
-          <div class="projects__row">
-            <div class="projects__row-content">
-              <h3 class="projects__row-content-title">💼 RecruitMe – Recruitment Website</h3>
-              <p class="projects__row-content-desc">
-                A full-stack web platform for job postings, applicant profiles, and interview scheduling. Developed as part of a Software Engineering course project with a team of 4.
-                <br><strong>Technologies:</strong> React · CSS · JavaScript · Node.js
-              </p>
-              <a href="https://github.com/TakieddineHarbadji/RECRUITMENT" class="btn btn--med btn--theme dynamicBgClr" target="_blank">
-                View on GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills sec-pad">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
-          <span class="heading-sec__main">Skills & Languages</span>
-        </h2>
-        
-        <div class="skills-container">
-          <!-- Learned Skills -->
-          <div class="skills-category">
-            <h3><i class="fas fa-graduation-cap"></i> Learned</h3>
-            <div class="skills__list">
-              <div class="skills__item">
-                <i class="fab fa-html5"></i>
-                <span>HTML</span>
-              </div>
-              <div class="skills__item">
-                <i class="fas fa-code"></i>
-                <span>C++</span>
-              </div>
-              <div class="skills__item">
-                <i class="fab fa-java"></i>
-                <span>Java</span>
-              </div>
-              <div class="skills__item">
-                <i class="fas fa-circle"></i>
-                <span>Dart</span>
-              </div>
-            </div>
-          </div>
-    
-          <!-- Using Now -->
-          <div class="skills-category">
-            <h3><i class="fas fa-laptop-code"></i> Using Now</h3>
-            <div class="skills__list">
-              <div class="skills__item">
-                <i class="fab fa-python"></i>
-                <span>Python</span>
-              </div>
-              <div class="skills__item">
-                <i class="fas fa-r-project"></i>
-                <span>R</span>
-              </div>
-              <div class="skills__item">
-                <i class="fab fa-react"></i>
-                <span>React</span>
-              </div>
-              <div class="skills__item">
-                <i class="fas fa-database"></i>
-                <span>SQL</span>
-              </div>
-            </div>
-          </div>
-    
-          <!-- Learning -->
-          <div class="skills-category">
-            <h3><i class="fas fa-lightbulb"></i> Learning</h3>
-            <div class="skills__list">
-              <div class="skills__item">
-                <i class="fas fa-eye"></i>
-                <span>Computer Vision</span>
-              </div>
-              <div class="skills__item">
-                <i class="fas fa-language"></i>
-                <span>NLP</span>
-              </div>
-              <div class="skills__item">
-                <i class="fas fa-bolt"></i>
-                <span>FastAPI</span>
-              </div>
-              <div class="skills__item">
-                <i class="fas fa-pencil-ruler"></i>
-                <span>UI/UX Design</span>
-              </div>
-            </div>
-          </div>
-        </div>
-    
-        <!-- Languages -->
-        <!-- Languages Section -->
-<div class="skills-container" style="margin-top: 4rem;">
-  <div class="skills-category">
-    <h3><i class="fas fa-globe"></i> Languages</h3>
-    <div class="skills__list">
-      <!-- Fluent -->
-      <div class="skills__item">
-        <img src="data:image/png;base64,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" alt="Arabic" width="20" />
-        <span>Arabic (Native)</span>
-      </div>
-      <div class="skills__item">
-        <img src="https://flagcdn.com/us.svg" alt="English" width="20" />
-        <span>English (Intermediate)</span>
-      </div>
-      <div class="skills__item">
-        <img src="https://flagcdn.com/fr.svg" alt="French" width="20" />
-        <span>French (Intermediate)</span>
-      </div>
-      
-      <!-- Learning -->
-      <div class="skills__item">
-        <img src="https://flagcdn.com/tr.svg" alt="Turkish" width="20" />
-        <span>Turkish (Learning)</span>
-      </div>
-      <div class="skills__item">
-        <img src="https://flagcdn.com/de.svg" alt="German" width="20" />
-        <span>German (Learning)</span>
-      </div>
+  <header class="nav" id="top">
+    <div class="nav__inner container">
+      <a class="nav__logo" href="#top" aria-label="Eyad Mahmoudi, back to top">
+        <span class="nav__mark" aria-hidden="true">E</span><span class="nav__name">eyad<span class="accent">.</span>mahmoudi</span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Menu</span><span class="nav__burger" aria-hidden="true"></span>
+      </button>
+      <nav id="nav-menu" class="nav__menu" aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#ensia-projects">Projects</a></li>
+          <li><a href="#now">Now</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a class="nav__cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </div>
-</div>
-      </div>
-    </section>
+  </header>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact sec-pad dynamicBg">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
-          <span class="heading-sec__main heading-sec__main--lt">Contact Me</span>
-        </h2>
-        <div class="contact-icons">
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=eyadmahmoudi30@gmail.com" class="btn btn--theme contact__btn" class="btn btn--theme contact__btn">
-            <i class="fas fa-envelope"></i> Email
-          </a>
-          <a href="https://github.com/eyadmahmoudi" target="_blank">
-            <i class="fab fa-github"></i> GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/eyad-mahmoudi-970269351/" class="btn btn--theme contact__btn" target="_blank">
-            <i class="fab fa-linkedin"></i> LinkedIn
-          </a>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="badge reveal"><span class="pulse" aria-hidden="true"></span>Open to remote roles &amp; freelance</p>
+        <h1 id="hero-title" class="hero__title reveal">Hey, I'm <span class="grad">Eyad.</span></h1>
+        <p class="hero__sub reveal">AI engineering student at ENSIA, researching robust multimodal learning.</p>
+        <p class="hero__meta mono reveal" aria-hidden="true">
+          <span>research</span><span class="sep">→</span><span>experiments</span><span class="sep">→</span><span>products</span>
+        </p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#research">See my research <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="assets/cv.pdf" download>Download CV</a>
         </div>
       </div>
+      <a class="hero__scroll mono" href="#about" aria-label="Scroll to About">scroll</a>
     </section>
 
-    <footer class="main-footer">
-      <div class="main-container">
-        <div class="main-footer__upper">
-          <div class="main-footer__row main-footer__row-2">
-            <h4 class="heading heading-sm text-lt">Mahmoudi Mohamed Eyad</h4>
-            <p class="main-footer__short-desc">
-              AI Student & Developer passionate about creating meaningful solutions
-            </p>
+    <!-- ============ 01 ABOUT ============ -->
+    <section id="about" class="section container" aria-labelledby="about-title">
+      <header class="section__head reveal">
+        <span class="section__num mono">// 01</span>
+        <h2 id="about-title">About</h2>
+      </header>
+      <div class="about reveal">
+        <p class="about__lead">
+          I'm a 5th-year AI engineering student at <strong>ENSIA</strong> (École Nationale Supérieure d'Intelligence Artificielle) in Algiers.
+          I work across <span class="hl">ML research</span>, <span class="hl">computer vision</span> and <span class="hl">full-stack products</span>.
+          Research comes first, and I still ship things people use.
+        </p>
+        <ul class="about__facts mono" aria-label="Quick facts">
+          <li><span>based</span>Algiers, DZ</li>
+          <li><span>focus</span>Multimodal FL</li>
+          <li><span>status</span>PFE in progress</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 02 RESEARCH ============ -->
+    <section id="research" class="section container" aria-labelledby="research-title">
+      <header class="section__head reveal">
+        <span class="section__num mono">// 02</span>
+        <h2 id="research-title">Research</h2>
+        <span class="section__tag mono">Final Year Project</span>
+      </header>
+
+      <article class="research reveal">
+        <div class="research__info">
+          <p class="status mono"><span class="dot dot--amber" aria-hidden="true"></span>In progress · 2026 → 2027</p>
+          <h3 class="research__title">Multimodal Federated Learning under Missing and Diverse Modalities</h3>
+          <p class="research__desc">
+            Hospitals rarely hold the same data. Some have X-rays and reports, some have only one of them.
+            I study how federated models can stay robust when every client has a different, incomplete set of modalities.
+          </p>
+          <dl class="research__people">
+            <div>
+              <dt class="mono">Co-supervisor (remote)</dt>
+              <dd>Prof. Abdelhamid Bouchachia, Bournemouth University, UK</dd>
+            </div>
+            <div>
+              <dt class="mono">Local supervisor</dt>
+              <dd>Dr. Soumaya Lakehal, ENSIA</dd>
+            </div>
+            <div>
+              <dt class="mono">Teammate</dt>
+              <dd>Ilyes Halimi</dd>
+            </div>
+          </dl>
+          <ul class="research__highlights">
+            <li><span class="mono">61</span>papers in a structured literature review</li>
+            <li><span class="mono">gap</span>research gap identified in missing-modality FL</li>
+            <li><span class="mono">HPC</span>chest X-ray experiments running on a cluster</li>
+          </ul>
+        </div>
+
+        <!-- Interactive federated-learning demo -->
+        <div class="fl" id="fl-demo">
+          <div class="fl__top">
+            <p class="mono fl__label">// interactive · federated round</p>
+            <div class="fl__presets" role="group" aria-label="Scenario presets">
+              <button type="button" class="chip-btn" data-preset="all">All modalities</button>
+              <button type="button" class="chip-btn" data-preset="random">Random missing</button>
+              <button type="button" class="chip-btn" data-preset="image">Image only</button>
+            </div>
           </div>
+          <div class="fl__stage">
+            <svg id="fl-svg" class="fl__svg" viewBox="0 0 400 400" role="img" aria-labelledby="fl-svg-title">
+              <title id="fl-svg-title">Five hospital clients connected to a central aggregation server</title>
+            </svg>
+          </div>
+          <div class="fl__meter">
+            <div class="fl__meter-head">
+              <span class="mono">global model accuracy</span>
+              <output id="fl-acc" class="fl__acc mono" aria-live="polite">--</output>
+            </div>
+            <div class="fl__bar" aria-hidden="true"><span id="fl-bar"></span></div>
+          </div>
+          <ul class="fl__clients" id="fl-clients" aria-label="Hospital clients and their modalities"></ul>
+          <p class="fl__disclaimer mono">⚠ Illustrative simulation, not real results. Made-up formula for intuition only.</p>
         </div>
-        <div class="main-footer__lower">
-          &copy; Copyright 2023. Made with ❤️ by Mahmoudi Mohamed Eyad
+      </article>
+    </section>
+
+    <!-- ============ 03 EXPERIENCE ============ -->
+    <section id="experience" class="section container" aria-labelledby="experience-title">
+      <header class="section__head reveal">
+        <span class="section__num mono">// 03</span>
+        <h2 id="experience-title">Experience</h2>
+      </header>
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <div class="timeline__when mono">Sep → Oct 2025</div>
+          <div class="card timeline__card">
+            <h3>Computer Vision Intern <span class="muted">· CNR (Caisse Nationale des Retraites)</span></h3>
+            <p>Built real-time computer vision systems from scratch, shipping one working project per topic: from OpenCV fundamentals to full detection, recognition and tracking pipelines on live camera feeds.</p>
+            <div class="builds">
+              <div>
+                <p class="builds__label mono">main builds</p>
+                <ul class="builds__list builds__list--major">
+                  <li><strong>Face-recognition attendance</strong> that detects, identifies and logs people in real time</li>
+                  <li><strong>Sign-language recognition</strong> that turns hand landmarks into letters live</li>
+                  <li><strong>License-plate recognition &amp; car tracking</strong> with detection, OCR and multi-object tracking</li>
+                </ul>
+              </div>
+              <div>
+                <p class="builds__label mono">side builds</p>
+                <ul class="builds__list">
+                  <li>Gesture volume control</li>
+                  <li>Real-time finger counter</li>
+                  <li>AI personal trainer (pose-based rep counting)</li>
+                </ul>
+              </div>
+            </div>
+            <ul class="tags" aria-label="Stack">
+              <li>OpenCV</li><li>YOLOv8</li><li>MediaPipe</li><li>EasyOCR</li><li>SORT tracking</li><li>DeepFace</li><li>CNNs</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 04 HACKATHONS ============ -->
+    <section id="hackathons" class="section container" aria-labelledby="hackathons-title">
+      <header class="section__head reveal">
+        <span class="section__num mono">// 04</span>
+        <h2 id="hackathons-title">Hackathons</h2>
+      </header>
+      <article class="card hack reveal">
+        <div class="hack__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+        </div>
+        <div>
+          <h3>Forsa TIC Hackathon <span class="section__tag mono">2026</span></h3>
+          <p>Built a multilingual RAG chatbot for Algérie Télécom that searches their offers straight from unstructured PDFs, with OCR to read scanned documents.</p>
+          <ul class="tags"><li>RAG</li><li>OCR</li><li>LLMs</li><li>Multilingual NLP</li></ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 05 ENSIA PROJECTS ============ -->
+    <section id="ensia-projects" class="section container" aria-labelledby="ensia-title">
+      <header class="section__head reveal">
+        <span class="section__num mono">// 05</span>
+        <h2 id="ensia-title">ENSIA Projects</h2>
+        <span class="section__tag mono">academic coursework</span>
+      </header>
+
+      <div class="grid">
+        <!-- Maze RL: wide card with playable demo -->
+        <article class="card project project--wide reveal">
+          <div class="project__body">
+            <p class="project__course mono">Reinforcement Learning · Prof. Aissa Boulmerka · team of 5</p>
+            <h3>Maze &amp; Path-Finding Visual Simulator</h3>
+            <p>A visual playground where agents learn to escape mazes. Below is a tiny version: a tabular Q-learning agent that starts out lost and learns the shortest route.</p>
+            <ul class="tags"><li>Q-learning</li><li>Python</li><li>Visualization</li></ul>
+          </div>
+
+          <div class="maze" id="maze-demo">
+            <div class="maze__board">
+              <canvas id="maze-canvas" width="440" height="440" role="img" aria-label="Maze grid. The agent starts top-left and the goal is bottom-right. Cell brightness shows learned value."></canvas>
+            </div>
+            <div class="maze__panel">
+              <div class="maze__controls">
+                <button type="button" class="btn btn--primary btn--sm" id="maze-train">▶ Train</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="maze-path" disabled>Follow path</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="maze-new">New maze</button>
+              </div>
+              <dl class="maze__stats mono">
+                <div><dt>episode</dt><dd id="maze-ep">0</dd></div>
+                <div><dt>steps (last)</dt><dd id="maze-steps">--</dd></div>
+                <div><dt>ε explore</dt><dd id="maze-eps">1.00</dd></div>
+              </dl>
+              <div class="maze__chart">
+                <span class="mono">steps per episode</span>
+                <canvas id="maze-chart" width="300" height="80" aria-hidden="true"></canvas>
+              </div>
+              <p class="maze__status mono" id="maze-status" aria-live="polite">Press Train to start learning.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project reveal">
+          <p class="project__course mono">Software Engineering · team of 4</p>
+          <h3>RecruitMe</h3>
+          <p>Full-stack recruitment platform with job postings, applicant profiles and interview scheduling.</p>
+          <ul class="tags"><li>React</li><li>Node.js</li></ul>
+        </article>
+
+        <article class="card project reveal">
+          <p class="project__course mono">Data Mining</p>
+          <h3>Thyroid Cancer Analysis</h3>
+          <p>Clustering and classification on medical data to support early detection.</p>
+          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>pandas</li></ul>
+        </article>
+
+        <article class="card project reveal">
+          <p class="project__course mono">Mobile Development · team of 3</p>
+          <h3>RateIt</h3>
+          <p>Cross-platform app for rating and reviewing items, with social features.</p>
+          <ul class="tags"><li>Flutter</li><li>Firebase</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 06 PERSONAL PROJECTS ============ -->
+    <section id="projects" class="section container" aria-labelledby="projects-title">
+      <header class="section__head reveal">
+        <span class="section__num mono">// 06</span>
+        <h2 id="projects-title">Personal Projects</h2>
+      </header>
+
+      <article class="feature reveal">
+        <div class="feature__media">
+          <picture>
+            <source srcset="assets/quran-reels.webp" type="image/webp">
+            <img src="assets/quran-reels.png" alt="Quran Reels Studio editor: studio controls for surah, verse range and reciter beside a 1080×1920 video preview" width="1913" height="922" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="feature__body">
+          <p class="status mono"><span class="dot dot--live" aria-hidden="true"></span>Live</p>
+          <h3>Quran Reels Studio</h3>
+          <p>Creates vertical 1080×1920 Quran recitation videos. Pick a surah and verse range, a reciter and a background, choose from 8 Arabic typefaces, add an optional translation and tafsir overlay, then export.</p>
+          <ul class="feature__points">
+            <li>Surah &amp; verse range picker</li>
+            <li>Multiple reciters &amp; backgrounds</li>
+            <li>8 Arabic typefaces</li>
+            <li>Translation &amp; tafsir overlay</li>
+          </ul>
+          <ul class="tags"><li>Next.js</li><li>Tailwind</li></ul>
+          <a class="btn btn--primary" href="https://www.quran-reels.tech" target="_blank" rel="noopener">Open quran-reels.tech <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 07 NOW ============ -->
+    <section id="now" class="section container" aria-labelledby="now-title">
+      <header class="section__head reveal">
+        <span class="section__num mono">// 07</span>
+        <h2 id="now-title">Now</h2>
+        <span class="section__tag mono">Last updated: December 2026</span>
+      </header>
+      <div class="now reveal">
+        <p class="now__prompt mono" aria-hidden="true">eyad@ensia:~$ cat now.txt</p>
+        <ul class="now__list">
+          <li><span class="now__i mono">01</span>Running missing-modality experiments for my PFE.</li>
+          <li><span class="now__i mono">02</span>Building a learning web app for a preschooler.</li>
+          <li><span class="now__i mono">03</span>Writing math exams and answer keys for a high school.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 08 SKILLS ============ -->
+    <section id="skills" class="section container" aria-labelledby="skills-title">
+      <header class="section__head reveal">
+        <span class="section__num mono">// 08</span>
+        <h2 id="skills-title">Skills</h2>
+      </header>
+      <div class="skills">
+        <div class="skills__group reveal">
+          <h3 class="mono">AI / ML</h3>
+          <ul class="chips">
+            <li>Machine Learning</li><li>Deep Learning</li><li>Computer Vision</li><li>NLP</li>
+            <li>Federated Learning</li><li>Reinforcement Learning</li><li>RAG</li>
+          </ul>
+        </div>
+        <div class="skills__group reveal">
+          <h3 class="mono">Languages</h3>
+          <ul class="chips"><li>Python</li><li>JavaScript</li><li>SQL</li><li>Java</li></ul>
+        </div>
+        <div class="skills__group reveal">
+          <h3 class="mono">Tools</h3>
+          <ul class="chips">
+            <li>PyTorch</li>
+            <li>scikit-learn</li><li>OpenCV</li><li>YOLOv8</li><li>MediaPipe</li><li>React</li><li>Next.js</li><li>Flutter</li><li>FastAPI</li><li>Firebase</li><li>Supabase</li><li>Git</li>
+          </ul>
+        </div>
+        <div class="skills__group reveal">
+          <h3 class="mono">Spoken</h3>
+          <ul class="langs">
+            <li><span>Arabic</span><span class="lvl" style="--w:100%"></span><span class="mono">native</span></li>
+            <li><span>English</span><span class="lvl" style="--w:75%"></span><span class="mono">B2</span></li>
+            <li><span>French</span><span class="lvl" style="--w:58%"></span><span class="mono">B1</span></li>
+          </ul>
         </div>
       </div>
-    </footer>
+    </section>
 
-    <script src="./index.js"></script>
-  </body>
+    <!-- ============ 09 EDUCATION ============ -->
+    <section id="education" class="section container" aria-labelledby="education-title">
+      <header class="section__head reveal">
+        <span class="section__num mono">// 09</span>
+        <h2 id="education-title">Education</h2>
+      </header>
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <div class="timeline__when mono">Sep 2022 → 2027</div>
+          <div class="card timeline__card">
+            <h3>ENSIA <span class="muted">· Engineering Degree in AI</span></h3>
+            <p>École Nationale Supérieure d'Intelligence Artificielle, Algiers.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <div class="timeline__when mono">2022</div>
+          <div class="card timeline__card">
+            <h3>Baccalauréat <span class="muted">· Technique Mathématique (Electrical Engineering)</span></h3>
+            <p>El Arkam El Makhzoumi high school · graduated with <strong class="accent">18.36/20</strong>.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 10 CONTACT ============ -->
+    <section id="contact" class="section container contact" aria-labelledby="contact-title">
+      <header class="section__head reveal">
+        <span class="section__num mono">// 10</span>
+      </header>
+      <h2 id="contact-title" class="contact__title reveal">Let's build <span class="grad">something.</span></h2>
+      <p class="contact__sub reveal">Research collaborations, remote roles, freelance work. My inbox is open.</p>
+      <ul class="contact__links reveal">
+        <li>
+          <a class="contact__link" href="mailto:eyadefootball1921@gmail.com">
+            <span class="mono">email</span><span>eyadefootball1921@gmail.com</span><span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="contact__link" href="https://github.com/eyadmahmoudi" target="_blank" rel="noopener">
+            <span class="mono">github</span><span>github.com/eyadmahmoudi</span><span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="contact__link" href="https://www.linkedin.com/in/eyad-mahmoudi" target="_blank" rel="noopener">
+            <span class="mono">linkedin</span><span>linkedin.com/in/eyad-mahmoudi</span><span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Mahmoudi Mohamed Eyad · Algiers</p>
+      <a class="mono" href="#top">back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+  <script src="demos/fl-demo.js" defer></script>
+  <script src="demos/maze-rl.js" defer></script>
+</body>
 </html>
