@@ -4,22 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mahmoudi Mohamed Eyad · AI Engineer</title>
-  <meta name="description" content="Eyad Mahmoudi: AI engineering student at ENSIA researching robust multimodal federated learning, and shipping real products.">
+  <meta name="description" content="Eyad Mahmoudi builds AI that keeps working when real-world data is messy or missing: federated learning for hospitals, real-time computer vision, and shipped products.">
   <meta name="author" content="Mahmoudi Mohamed Eyad">
-  <meta name="theme-color" content="#06080c">
+  <meta name="theme-color" content="#05070b">
   <link rel="canonical" href="https://eyadmahmoudi.me/">
 
-  <!-- Open Graph / social -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://eyadmahmoudi.me/">
   <meta property="og:title" content="Eyad Mahmoudi · AI Engineer">
-  <meta property="og:description" content="Researching robust multimodal federated learning. Shipping real products.">
+  <meta property="og:description" content="I build AI that keeps working when real-world data is messy or missing.">
   <meta property="og:image" content="https://eyadmahmoudi.me/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Eyad Mahmoudi · AI Engineer">
-  <meta name="twitter:description" content="Researching robust multimodal federated learning. Shipping real products.">
+  <meta name="twitter:description" content="I build AI that keeps working when real-world data is messy or missing.">
   <meta name="twitter:image" content="https://eyadmahmoudi.me/assets/og-image.png">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -29,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
 
   <script type="application/ld+json">
   {
@@ -49,393 +48,476 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-  <header class="nav">
-    <div class="nav__inner container">
-      <a class="nav__logo" href="#top" aria-label="Eyad Mahmoudi, back to top">
-        <span class="nav__mark" aria-hidden="true">E</span><span class="nav__name">eyad<span class="accent">.</span>mahmoudi</span>
-      </a>
-      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu">
-        <span class="sr-only">Menu</span><span class="nav__burger" aria-hidden="true"></span>
-      </button>
-      <nav id="nav-menu" class="nav__menu" aria-label="Primary">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#ensia-projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a class="nav__cv" href="assets/cv.pdf" target="_blank" rel="noopener">CV</a></li>
-          <li><a class="nav__cta" href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+  <!-- ambient background -->
+  <div class="bg" aria-hidden="true">
+    <canvas id="bg-canvas"></canvas>
+    <span class="blob blob--1"></span><span class="blob blob--2"></span><span class="blob blob--3"></span>
+  </div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <!-- mobile top bar (hidden on wide screens, where the left column has the nav) -->
+  <header class="mbar">
+    <a class="logo" href="#top" aria-label="Eyad Mahmoudi, back to top">
+      <span class="logo__mark" aria-hidden="true">E</span><span>eyad<span class="accent">.</span>mahmoudi</span>
+    </a>
+    <button class="mbar__toggle" aria-expanded="false" aria-controls="mbar-menu">
+      <span class="sr-only">Menu</span><span class="burger" aria-hidden="true"></span>
+    </button>
+    <nav id="mbar-menu" class="mbar__menu" aria-label="Primary (mobile)">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#notes">Notes</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="assets/cv.pdf" target="_blank" rel="noopener">CV ↗</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="container hero__inner">
+  <div class="layout">
+    <!-- ================= LEFT: sticky intro + nav ================= -->
+    <header class="side">
+      <div class="side__top">
         <p class="badge reveal"><span class="pulse" aria-hidden="true"></span>Open to remote roles &amp; freelance</p>
-        <h1 id="hero-title" class="hero__title reveal">Hey, I'm <span class="grad">Eyad.</span></h1>
-        <p class="hero__sub reveal">AI engineering student at ENSIA, researching robust multimodal learning.</p>
-        <p class="hero__meta mono reveal" aria-hidden="true">
-          <span>research</span><span class="sep">→</span><span>experiments</span><span class="sep">→</span><span>products</span>
+        <h1 class="side__title reveal">Hey, I'm <span class="grad grad--anim">Eyad.</span></h1>
+        <p class="side__sub reveal">AI engineering student at ENSIA, researching robust multimodal learning.</p>
+        <p class="side__pitch reveal">
+          I build AI that keeps working when real-world data is messy or missing, for
+          <span class="typer" aria-hidden="true"><span id="typer-text">hospitals with missing data</span><span class="typer__caret"></span></span>
+          <span class="sr-only">hospitals with missing data, real-time cameras, and products people actually use.</span>
         </p>
-        <div class="hero__actions reveal">
-          <a class="btn btn--primary" href="#research">See my research <span aria-hidden="true">↓</span></a>
-          <a class="btn btn--ghost" href="assets/cv.pdf" download>Download CV</a>
+        <div class="side__actions reveal">
+          <a class="btn btn--primary" href="#research"><span>See my research</span> <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="assets/cv.pdf" download><span>Download CV</span> <span aria-hidden="true">⤓</span></a>
         </div>
-        <ul class="socials reveal" aria-label="Elsewhere">
-          <li><a href="https://github.com/eyadmahmoudi" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a></li>
-          <li><a href="https://www.linkedin.com/in/eyad-mahmoudi" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
-          <li><a href="mailto:eyadefootball1921@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
-        </ul>
-      </div>
-      <a class="hero__scroll mono" href="#about" aria-label="Scroll to About">scroll</a>
-    </section>
 
-    <!-- ============ 01 ABOUT ============ -->
-    <section id="about" class="section container" aria-labelledby="about-title">
-      <header class="section__head reveal">
-        <span class="section__num mono">// 01</span>
-        <h2 id="about-title">About</h2>
-      </header>
-      <div class="about reveal">
-        <p class="about__lead">
+        <nav class="snav reveal" aria-label="Primary">
+          <ul>
+            <li><a href="#about"><span class="snav__num">01</span><span class="snav__line"></span><span class="snav__label">About</span></a></li>
+            <li><a href="#research"><span class="snav__num">02</span><span class="snav__line"></span><span class="snav__label">Research</span></a></li>
+            <li><a href="#experience"><span class="snav__num">03</span><span class="snav__line"></span><span class="snav__label">Experience</span></a></li>
+            <li><a href="#projects"><span class="snav__num">05</span><span class="snav__line"></span><span class="snav__label">Projects</span></a></li>
+            <li><a href="#news"><span class="snav__num">07</span><span class="snav__line"></span><span class="snav__label">News</span></a></li>
+            <li><a href="#notes"><span class="snav__num">08</span><span class="snav__line"></span><span class="snav__label">Notes</span></a></li>
+            <li><a href="#contact"><span class="snav__num">11</span><span class="snav__line"></span><span class="snav__label">Contact</span></a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <ul class="socials reveal" aria-label="Find me elsewhere">
+        <li><a class="social" href="https://github.com/eyadmahmoudi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.030 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span></a></li>
+        <li><a class="social" href="https://www.linkedin.com/in/eyad-mahmoudi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          <span>LinkedIn</span></a></li>
+        <li><a class="social" href="mailto:eyadefootball1921@gmail.com">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span>Email</span></a></li>
+      </ul>
+    </header>
+
+    <!-- ================= RIGHT: scrolling content ================= -->
+    <main id="main" class="content">
+
+      <!-- 01 ABOUT -->
+      <section id="about" class="section" aria-labelledby="about-title">
+        <header class="section__head reveal"><span class="section__num mono">// 01</span><h2 id="about-title">About</h2></header>
+        <p class="about__lead reveal">
           I'm a 5th-year AI engineering student at <strong>ENSIA</strong> (École Nationale Supérieure d'Intelligence Artificielle) in Algiers.
           I work across <span class="hl">ML research</span>, <span class="hl">computer vision</span> and <span class="hl">full-stack products</span>.
           Research comes first, and I still ship things people use.
         </p>
-        <ul class="about__facts mono" aria-label="Quick facts">
-          <li><span>based</span>Algiers, DZ</li>
-          <li><span>focus</span>Multimodal FL</li>
-          <li><span>status</span>PFE in progress</li>
+        <ul class="facts reveal" aria-label="Quick facts">
+          <li><span class="facts__k mono">based</span><span>Algiers, DZ</span></li>
+          <li><span class="facts__k mono">focus</span><span>Multimodal FL</span></li>
+          <li><span class="facts__k mono">shipping</span><span>quran-reels.tech</span></li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ 02 RESEARCH ============ -->
-    <section id="research" class="section container" aria-labelledby="research-title">
-      <header class="section__head reveal">
-        <span class="section__num mono">// 02</span>
-        <h2 id="research-title">Research</h2>
-        <span class="section__tag mono">Final Year Project</span>
-      </header>
+      <!-- 02 RESEARCH -->
+      <section id="research" class="section" aria-labelledby="research-title">
+        <header class="section__head reveal"><span class="section__num mono">// 02</span><h2 id="research-title">Research</h2><span class="pill mono">Final Year Project</span></header>
 
-      <article class="research reveal">
-        <div class="research__info">
-          <p class="status mono"><span class="dot dot--amber" aria-hidden="true"></span>In progress · 2026 → 2027</p>
-          <h3 class="research__title">Multimodal Federated Learning under Missing and Diverse Modalities</h3>
-          <p class="research__desc">
-            Hospitals rarely hold the same data. Some have X-rays and reports, some have only one of them.
-            I study how federated models can stay robust when every client has a different, incomplete set of modalities.
-          </p>
-          <dl class="research__people">
-            <div>
-              <dt class="mono">Co-supervisor (remote)</dt>
-              <dd>Prof. Abdelhamid Bouchachia, Bournemouth University, UK</dd>
+        <article class="cs glow reveal">
+          <div class="cs__head">
+            <p class="status mono"><span class="dot dot--amber" aria-hidden="true"></span>In progress · 2026 → 2027</p>
+            <h3 class="cs__title">Multimodal Federated Learning under Missing and Diverse Modalities</h3>
+            <p class="cs__meta mono">with Ilyes Halimi · co-supervised by Prof. Abdelhamid Bouchachia (Bournemouth University, UK) &amp; Dr. Soumaya Lakehal (ENSIA)</p>
+            <div class="cs__links">
+              <a class="link-chip link-chip--live" href="#fl-demo"><span class="dot dot--live" aria-hidden="true"></span>Live demo</a>
+              <a class="link-chip" href="#notes">Read the notes</a>
             </div>
-            <div>
-              <dt class="mono">Local supervisor</dt>
-              <dd>Dr. Soumaya Lakehal, ENSIA</dd>
-            </div>
-            <div>
-              <dt class="mono">Teammate</dt>
-              <dd>Ilyes Halimi</dd>
-            </div>
+          </div>
+
+          <dl class="cs__grid">
+            <div class="cs__cell"><dt class="mono">Problem</dt>
+              <dd>Federated learning lets hospitals train one model without sharing patient data. But hospitals don't hold the same data: one has X-rays and reports, another only images. Most methods assume every client has every modality.</dd></div>
+            <div class="cs__cell"><dt class="mono">My role</dt>
+              <dd>Co-researcher with Ilyes Halimi: literature review, framing the research gap, and running the experiments.</dd></div>
+            <div class="cs__cell"><dt class="mono">Key decisions</dt>
+              <dd><ul class="ticks">
+                <li>Read before building: a <strong><span class="count" data-to="61">61</span>-paper</strong> review came before any code.</li>
+                <li>Chest X-ray data as the test bed, where images and text naturally pair up.</li>
+                <li>Ran experiments on an HPC cluster to cover many missing-modality scenarios.</li>
+                <!-- TODO: add 1–2 of your own method decisions (what you chose and why) -->
+                <li><span class="todo">[YOUR METHOD DECISION + WHY]</span></li>
+              </ul></dd></div>
+            <div class="cs__cell"><dt class="mono">Result</dt>
+              <dd>Research gap identified and documented. Experiments are running now; results will appear here once they're ready.</dd></div>
           </dl>
-          <ul class="research__highlights">
-            <li><span class="mono">61</span>papers in a structured literature review</li>
-            <li><span class="mono">gap</span>research gap identified in missing-modality FL</li>
-            <li><span class="mono">HPC</span>chest X-ray experiments running on a cluster</li>
-          </ul>
-        </div>
 
-        <!-- Interactive federated-learning demo -->
-        <div class="fl" id="fl-demo">
-          <div class="fl__top">
-            <p class="mono fl__label">// interactive · federated round</p>
-            <div class="fl__presets" role="group" aria-label="Scenario presets">
-              <button type="button" class="chip-btn" data-preset="all">All modalities</button>
-              <button type="button" class="chip-btn" data-preset="random">Random missing</button>
-              <button type="button" class="chip-btn" data-preset="image">Image only</button>
-            </div>
-          </div>
-          <div class="fl__stage">
-            <svg id="fl-svg" class="fl__svg" viewBox="0 0 400 400" role="img" aria-labelledby="fl-svg-title">
-              <title id="fl-svg-title">Five hospital clients connected to a central aggregation server</title>
-            </svg>
-          </div>
-          <div class="fl__meter">
-            <div class="fl__meter-head">
-              <span class="mono">global model accuracy</span>
-              <output id="fl-acc" class="fl__acc mono" aria-live="polite">--</output>
-            </div>
-            <div class="fl__bar" aria-hidden="true"><span id="fl-bar"></span></div>
-          </div>
-          <ul class="fl__clients" id="fl-clients" aria-label="Hospital clients and their modalities"></ul>
-          <p class="fl__disclaimer mono">⚠ Illustrative simulation, not real results. Made-up formula for intuition only.</p>
-        </div>
-      </article>
-    </section>
-
-    <!-- ============ 03 EXPERIENCE ============ -->
-    <section id="experience" class="section container" aria-labelledby="experience-title">
-      <header class="section__head reveal">
-        <span class="section__num mono">// 03</span>
-        <h2 id="experience-title">Experience</h2>
-      </header>
-      <ol class="timeline">
-        <li class="timeline__item reveal">
-          <div class="timeline__when mono">Sep → Oct 2025</div>
-          <div class="card timeline__card">
-            <h3>Computer Vision Intern <span class="muted">· CNR (Caisse Nationale des Retraites)</span></h3>
-            <p>Built real-time computer vision systems from scratch, shipping one working project per topic: from OpenCV fundamentals to full detection, recognition and tracking pipelines on live camera feeds.</p>
-            <div class="builds">
-              <div>
-                <p class="builds__label mono">main builds</p>
-                <ul class="builds__list builds__list--major">
-                  <li><strong>Face-recognition attendance</strong> that detects, identifies and logs people in real time</li>
-                  <li><strong>Sign-language recognition</strong> that turns hand landmarks into letters live</li>
-                  <li><strong>License-plate recognition &amp; car tracking</strong> with detection, OCR and multi-object tracking</li>
-                </ul>
-              </div>
-              <div>
-                <p class="builds__label mono">side builds</p>
-                <ul class="builds__list">
-                  <li>Gesture volume control</li>
-                  <li>Real-time finger counter</li>
-                  <li>AI personal trainer (pose-based rep counting)</li>
-                </ul>
+          <!-- Interactive federated-learning demo -->
+          <div class="fl" id="fl-demo">
+            <div class="fl__top">
+              <p class="mono fl__label">// try it · federated round</p>
+              <div class="fl__presets" role="group" aria-label="Scenario presets">
+                <button type="button" class="chip-btn" data-preset="all">All modalities</button>
+                <button type="button" class="chip-btn" data-preset="random">Random missing</button>
+                <button type="button" class="chip-btn" data-preset="image">Image only</button>
               </div>
             </div>
-            <ul class="tags" aria-label="Stack">
-              <li>OpenCV</li><li>YOLOv8</li><li>MediaPipe</li><li>EasyOCR</li><li>SORT tracking</li><li>DeepFace</li><li>CNNs</li>
-            </ul>
+            <div class="fl__body">
+              <div class="fl__stage">
+                <svg id="fl-svg" class="fl__svg" viewBox="0 0 400 400" role="img" aria-labelledby="fl-svg-title">
+                  <title id="fl-svg-title">Five hospital clients connected to a central aggregation server</title>
+                </svg>
+              </div>
+              <div class="fl__side">
+                <div class="fl__meter">
+                  <div class="fl__meter-head">
+                    <span class="mono">global model accuracy</span>
+                    <output id="fl-acc" class="fl__acc mono" aria-live="polite">--</output>
+                  </div>
+                  <div class="fl__bar" aria-hidden="true"><span id="fl-bar"></span></div>
+                </div>
+                <ul class="fl__clients" id="fl-clients" aria-label="Hospital clients and their modalities"></ul>
+              </div>
+            </div>
+            <p class="fl__disclaimer mono">⚠ Illustrative simulation, not real results. Made-up formula for intuition only.</p>
           </div>
-        </li>
-      </ol>
-    </section>
+        </article>
+      </section>
 
-    <!-- ============ 04 HACKATHONS ============ -->
-    <section id="hackathons" class="section container" aria-labelledby="hackathons-title">
-      <header class="section__head reveal">
-        <span class="section__num mono">// 04</span>
-        <h2 id="hackathons-title">Hackathons</h2>
-      </header>
-      <article class="card hack reveal">
-        <div class="hack__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
-        </div>
-        <div>
-          <h3>Forsa TIC Hackathon <span class="section__tag mono">2026</span></h3>
-          <p>Built a multilingual RAG chatbot for Algérie Télécom that searches their offers straight from unstructured PDFs, with OCR to read scanned documents.</p>
+      <!-- 03 EXPERIENCE -->
+      <section id="experience" class="section" aria-labelledby="experience-title">
+        <header class="section__head reveal"><span class="section__num mono">// 03</span><h2 id="experience-title">Experience</h2></header>
+
+        <article class="cs reveal">
+          <div class="cs__head">
+            <p class="status mono"><span class="dot dot--cyan" aria-hidden="true"></span>Sep → Oct 2025 · 4 weeks</p>
+            <h3 class="cs__title">Computer Vision Intern <span class="muted">· CNR (Caisse Nationale des Retraites)</span></h3>
+          </div>
+          <dl class="cs__grid">
+            <div class="cs__cell"><dt class="mono">Problem</dt>
+              <dd>Go from zero to working, real-time computer vision on live camera feeds in four weeks.</dd></div>
+            <div class="cs__cell"><dt class="mono">My role</dt>
+              <dd>Intern building one working system per topic, guided by CNR's developers.</dd></div>
+            <div class="cs__cell"><dt class="mono">Key decisions</dt>
+              <dd><ul class="ticks">
+                <li>Built reusable hand-tracking and pose-estimation modules first, then reused them across projects.</li>
+                <li>Turned landmarks into controls with simple geometry: finger distance → volume, elbow angle → rep progress.</li>
+                <li>Chained detection, OCR and tracking for license plates (YOLOv8 → EasyOCR → SORT).</li>
+              </ul></dd></div>
+            <div class="cs__cell"><dt class="mono">Result</dt>
+              <dd><strong><span class="count" data-to="6">6</span> working systems</strong> running in real time at about 20–30 FPS on a webcam.</dd></div>
+          </dl>
+          <div class="builds">
+            <div>
+              <p class="builds__label mono">main builds</p>
+              <ul class="builds__list builds__list--major">
+                <li><strong>Face-recognition attendance</strong>: detects, identifies and logs people live</li>
+                <li><strong>Sign-language recognition</strong>: hand landmarks → letters in real time</li>
+                <li><strong>License-plate recognition &amp; car tracking</strong></li>
+              </ul>
+            </div>
+            <div>
+              <p class="builds__label mono">side builds</p>
+              <ul class="builds__list">
+                <li>Gesture volume control</li>
+                <li>Real-time finger counter</li>
+                <li>AI personal trainer (rep counting)</li>
+              </ul>
+            </div>
+          </div>
+          <ul class="tags" aria-label="Stack"><li>OpenCV</li><li>YOLOv8</li><li>MediaPipe</li><li>EasyOCR</li><li>SORT</li><li>DeepFace</li><li>CNNs</li></ul>
+        </article>
+      </section>
+
+      <!-- 04 HACKATHONS -->
+      <section id="hackathons" class="section section--tight" aria-labelledby="hackathons-title">
+        <header class="section__head reveal"><span class="section__num mono">// 04</span><h2 id="hackathons-title">Hackathons</h2></header>
+        <article class="cs reveal">
+          <div class="cs__head">
+            <p class="status mono"><span class="dot dot--cyan" aria-hidden="true"></span>2026</p>
+            <h3 class="cs__title">Forsa TIC Hackathon <span class="muted">· Algérie Télécom</span></h3>
+          </div>
+          <dl class="cs__grid">
+            <div class="cs__cell"><dt class="mono">Problem</dt>
+              <dd>Algérie Télécom's offers live in unstructured PDFs, so finding the right one is slow.</dd></div>
+            <div class="cs__cell"><dt class="mono">My role</dt>
+              <!-- TODO: your role + team size -->
+              <dd><span class="todo">[YOUR ROLE · TEAM SIZE]</span></dd></div>
+            <div class="cs__cell"><dt class="mono">Key decisions</dt>
+              <dd><ul class="ticks">
+                <li>Retrieval-augmented generation over the documents, so answers stay grounded in real offers.</li>
+                <li>OCR in the pipeline, so scanned PDFs become searchable.</li>
+                <li>Multilingual from day one.</li>
+              </ul></dd></div>
+            <div class="cs__cell"><dt class="mono">Result</dt>
+              <dd>A working multilingual chatbot that answers questions about the offers. <!-- TODO: placement/award if any --></dd></div>
+          </dl>
           <ul class="tags"><li>RAG</li><li>OCR</li><li>LLMs</li><li>Multilingual NLP</li></ul>
+        </article>
+      </section>
+
+      <!-- 05 ENSIA PROJECTS -->
+      <section id="projects" class="section" aria-labelledby="ensia-title">
+        <header class="section__head reveal"><span class="section__num mono">// 05</span><h2 id="ensia-title">ENSIA Projects</h2><span class="pill mono">academic coursework</span></header>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI / ML</button>
+          <button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button type="button" class="filter" data-filter="data" aria-pressed="false">Data</button>
         </div>
-      </article>
-    </section>
 
-    <!-- ============ 05 ENSIA PROJECTS ============ -->
-    <section id="ensia-projects" class="section container" aria-labelledby="ensia-title">
-      <header class="section__head reveal">
-        <span class="section__num mono">// 05</span>
-        <h2 id="ensia-title">ENSIA Projects</h2>
-        <span class="section__tag mono">academic coursework</span>
-      </header>
-
-      <div class="grid">
-        <!-- Maze RL: wide card with playable demo -->
-        <article class="card project project--wide reveal">
-          <div class="project__body">
+        <div class="grid" id="project-grid">
+          <!-- Maze RL -->
+          <article class="card project project--wide reveal" data-type="ai">
             <p class="project__course mono">Reinforcement Learning · Prof. Aissa Boulmerka · team of 5</p>
             <h3>Maze &amp; Path-Finding Visual Simulator</h3>
-            <p>A visual playground where agents learn to escape mazes. Below is a tiny version: a tabular Q-learning agent that starts out lost and learns the shortest route.</p>
-            <ul class="tags"><li>Q-learning</li><li>Python</li><li>Visualization</li></ul>
-          </div>
-
-          <div class="maze" id="maze-demo">
-            <div class="maze__board">
-              <canvas id="maze-canvas" width="440" height="440" role="img" aria-label="Maze grid. The agent starts top-left and the goal is bottom-right. Cell brightness shows learned value."></canvas>
+            <p class="project__desc">A visual playground where agents learn to escape mazes.</p>
+            <div class="project__links">
+              <a class="link-chip link-chip--live" href="#maze-demo"><span class="dot dot--live" aria-hidden="true"></span>Play it below</a>
+              <!-- TODO: GitHub link -->
             </div>
-            <div class="maze__panel">
-              <div class="maze__controls">
-                <button type="button" class="btn btn--primary btn--sm" id="maze-train">▶ Train</button>
-                <button type="button" class="btn btn--ghost btn--sm" id="maze-path" disabled>Follow path</button>
-                <button type="button" class="btn btn--ghost btn--sm" id="maze-new">New maze</button>
-              </div>
-              <dl class="maze__stats mono">
-                <div><dt>episode</dt><dd id="maze-ep">0</dd></div>
-                <div><dt>steps (last)</dt><dd id="maze-steps">--</dd></div>
-                <div><dt>ε explore</dt><dd id="maze-eps">1.00</dd></div>
+            <details class="cs-mini">
+              <summary>Case study</summary>
+              <dl>
+                <div><dt class="mono">Problem</dt><dd>Reinforcement learning is hard to see: a Q-table is just a grid of numbers.</dd></div>
+                <div><dt class="mono">My role</dt><dd><span class="todo">[YOUR PART IN THE TEAM OF 5]</span></dd></div>
+                <div><dt class="mono">Key decisions</dt><dd><span class="todo">[1–2 DECISIONS + WHY]</span></dd></div>
+                <div><dt class="mono">Result</dt><dd>An interactive simulator. Below is a mini version I rebuilt for this site.</dd></div>
               </dl>
-              <div class="maze__chart">
-                <span class="mono">steps per episode</span>
-                <canvas id="maze-chart" width="300" height="80" aria-hidden="true"></canvas>
+            </details>
+
+            <div class="maze" id="maze-demo">
+              <div class="maze__board">
+                <canvas id="maze-canvas" width="440" height="440" role="img" aria-label="Maze grid. The agent starts top-left and the goal is bottom-right. Cell brightness shows learned value."></canvas>
               </div>
-              <p class="maze__status mono" id="maze-status" aria-live="polite">Press Train to start learning.</p>
+              <div class="maze__panel">
+                <div class="maze__controls">
+                  <button type="button" class="btn btn--primary btn--sm" id="maze-train">▶ Train</button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="maze-path" disabled>Follow path</button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="maze-new">New maze</button>
+                </div>
+                <dl class="maze__stats mono">
+                  <div><dt>episode</dt><dd id="maze-ep">0</dd></div>
+                  <div><dt>steps (last)</dt><dd id="maze-steps">--</dd></div>
+                  <div><dt>ε explore</dt><dd id="maze-eps">1.00</dd></div>
+                </dl>
+                <div class="maze__chart">
+                  <span class="mono">steps per episode</span>
+                  <canvas id="maze-chart" width="300" height="80" aria-hidden="true"></canvas>
+                </div>
+                <p class="maze__status mono" id="maze-status" aria-live="polite">Press Train to start learning.</p>
+              </div>
             </div>
-          </div>
-        </article>
+            <ul class="tags"><li>Q-learning</li><li>Python</li><li>Visualization</li></ul>
+          </article>
 
-        <article class="card project reveal">
-          <p class="project__course mono">Software Engineering · team of 4</p>
-          <h3>RecruitMe</h3>
-          <p>Full-stack recruitment platform with job postings, applicant profiles and interview scheduling.</p>
-          <ul class="tags"><li>React</li><li>Node.js</li></ul>
-        </article>
+          <article class="card project tilt reveal" data-type="web">
+            <p class="project__course mono">Software Engineering · team of 4</p>
+            <h3>RecruitMe</h3>
+            <p class="project__desc">Full-stack recruitment platform with job postings, applicant profiles and interview scheduling.</p>
+            <details class="cs-mini">
+              <summary>Case study</summary>
+              <dl>
+                <div><dt class="mono">Problem</dt><dd>Hiring runs on scattered emails and spreadsheets: postings, profiles and interviews live in different places.</dd></div>
+                <div><dt class="mono">My role</dt><dd><span class="todo">[YOUR PART]</span></dd></div>
+                <div><dt class="mono">Key decisions</dt><dd><span class="todo">[1–2 DECISIONS + WHY]</span></dd></div>
+                <div><dt class="mono">Result</dt><dd>One platform covering the flow from posting to interview.</dd></div>
+              </dl>
+            </details>
+            <!-- TODO: GitHub / live link -->
+            <ul class="tags"><li>React</li><li>Node.js</li></ul>
+          </article>
 
-        <article class="card project reveal">
-          <p class="project__course mono">Data Mining</p>
-          <h3>Thyroid Cancer Analysis</h3>
-          <p>Clustering and classification on medical data to support early detection.</p>
-          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>pandas</li></ul>
-        </article>
+          <article class="card project tilt reveal" data-type="data ai">
+            <p class="project__course mono">Data Mining</p>
+            <h3>Thyroid Cancer Analysis</h3>
+            <p class="project__desc">Clustering and classification on medical data to support early detection.</p>
+            <details class="cs-mini">
+              <summary>Case study</summary>
+              <dl>
+                <div><dt class="mono">Problem</dt><dd>Spotting thyroid cancer early from patient records.</dd></div>
+                <div><dt class="mono">My role</dt><dd><span class="todo">[YOUR PART]</span></dd></div>
+                <div><dt class="mono">Key decisions</dt><dd><span class="todo">[1–2 DECISIONS + WHY]</span></dd></div>
+                <div><dt class="mono">Result</dt><dd><span class="todo">[WHAT YOU FOUND]</span></dd></div>
+              </dl>
+            </details>
+            <!-- TODO: GitHub / notebook link -->
+            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>pandas</li></ul>
+          </article>
 
-        <article class="card project reveal">
-          <p class="project__course mono">Mobile Development · team of 3</p>
-          <h3>RateIt</h3>
-          <p>Cross-platform app for rating and reviewing items, with social features.</p>
-          <ul class="tags"><li>Flutter</li><li>Firebase</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ 06 PERSONAL PROJECTS ============ -->
-    <section id="projects" class="section container" aria-labelledby="projects-title">
-      <header class="section__head reveal">
-        <span class="section__num mono">// 06</span>
-        <h2 id="projects-title">Personal Projects</h2>
-      </header>
-
-      <article class="feature reveal">
-        <div class="feature__media">
-          <picture>
-            <source srcset="assets/quran-reels.webp" type="image/webp">
-            <img src="assets/quran-reels.png" alt="Quran Reels Studio editor: studio controls for surah, verse range and reciter beside a 1080×1920 video preview" width="1913" height="922" loading="lazy" decoding="async">
-          </picture>
+          <article class="card project tilt reveal" data-type="mobile">
+            <p class="project__course mono">Mobile Development · team of 3</p>
+            <h3>RateIt</h3>
+            <p class="project__desc">Cross-platform app for rating and reviewing items, with social features.</p>
+            <details class="cs-mini">
+              <summary>Case study</summary>
+              <dl>
+                <div><dt class="mono">Problem</dt><dd>People want honest ratings from others like them, in one app on any phone.</dd></div>
+                <div><dt class="mono">My role</dt><dd><span class="todo">[YOUR PART]</span></dd></div>
+                <div><dt class="mono">Key decisions</dt><dd><span class="todo">[1–2 DECISIONS + WHY]</span></dd></div>
+                <div><dt class="mono">Result</dt><dd>One Flutter codebase for Android and iOS, backed by Firebase.</dd></div>
+              </dl>
+            </details>
+            <!-- TODO: GitHub / store link -->
+            <ul class="tags"><li>Flutter</li><li>Firebase</li></ul>
+          </article>
         </div>
-        <div class="feature__body">
-          <p class="status mono"><span class="dot dot--live" aria-hidden="true"></span>Live</p>
-          <h3>Quran Reels Studio</h3>
-          <p>Creates vertical 1080×1920 Quran recitation videos. Pick a surah and verse range, a reciter and a background, choose from 8 Arabic typefaces, add an optional translation and tafsir overlay, then export.</p>
-          <ul class="feature__points">
-            <li>Surah &amp; verse range picker</li>
-            <li>Multiple reciters &amp; backgrounds</li>
-            <li>8 Arabic typefaces</li>
-            <li>Translation &amp; tafsir overlay</li>
-          </ul>
-          <ul class="tags"><li>Next.js</li><li>Tailwind</li></ul>
-          <a class="btn btn--primary" href="https://www.quran-reels.tech" target="_blank" rel="noopener">Open quran-reels.tech <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-    </section>
+        <p class="grid__empty mono" id="grid-empty" hidden>No projects in this category yet.</p>
+      </section>
 
-    <!-- ============ 07 SKILLS ============ -->
-    <section id="skills" class="section container" aria-labelledby="skills-title">
-      <header class="section__head reveal">
-        <span class="section__num mono">// 07</span>
-        <h2 id="skills-title">Skills</h2>
-      </header>
-      <div class="skills">
-        <div class="skills__group reveal">
-          <h3 class="mono">AI / ML</h3>
-          <ul class="chips">
-            <li>Machine Learning</li><li>Deep Learning</li><li>Computer Vision</li><li>NLP</li>
-            <li>Federated Learning</li><li>Reinforcement Learning</li><li>RAG</li>
-          </ul>
-        </div>
-        <div class="skills__group reveal">
-          <h3 class="mono">Languages</h3>
-          <ul class="chips"><li>Python</li><li>JavaScript</li><li>SQL</li><li>Java</li></ul>
-        </div>
-        <div class="skills__group reveal">
-          <h3 class="mono">Tools</h3>
-          <ul class="chips">
-            <li>PyTorch</li>
-            <li>scikit-learn</li><li>OpenCV</li><li>YOLOv8</li><li>MediaPipe</li><li>React</li><li>Next.js</li><li>Flutter</li><li>FastAPI</li><li>Firebase</li><li>Supabase</li><li>Git</li>
-          </ul>
-        </div>
-        <div class="skills__group reveal">
-          <h3 class="mono">Spoken</h3>
-          <ul class="langs">
-            <li><span>Arabic</span><span class="lvl" style="--w:100%"></span><span class="mono">native</span></li>
-            <li><span>English</span><span class="lvl" style="--w:75%"></span><span class="mono">B2</span></li>
-            <li><span>French</span><span class="lvl" style="--w:58%"></span><span class="mono">B1</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+      <!-- 06 PERSONAL PROJECTS -->
+      <section id="personal" class="section" aria-labelledby="personal-title">
+        <header class="section__head reveal"><span class="section__num mono">// 06</span><h2 id="personal-title">Personal Projects</h2><span class="pill mono">built on my own time</span></header>
 
-    <!-- ============ 08 EDUCATION ============ -->
-    <section id="education" class="section container" aria-labelledby="education-title">
-      <header class="section__head reveal">
-        <span class="section__num mono">// 08</span>
-        <h2 id="education-title">Education</h2>
-      </header>
-      <ol class="timeline">
-        <li class="timeline__item reveal">
-          <div class="timeline__when mono">Sep 2022 → 2027</div>
-          <div class="card timeline__card">
-            <h3>ENSIA <span class="muted">· Engineering Degree in AI</span></h3>
-            <p>École Nationale Supérieure d'Intelligence Artificielle, Algiers.</p>
-          </div>
-        </li>
-        <li class="timeline__item reveal">
-          <div class="timeline__when mono">2022</div>
-          <div class="card timeline__card">
-            <h3>Baccalauréat <span class="muted">· Technique Mathématique (Electrical Engineering)</span></h3>
-            <p>El Arkam El Makhzoumi high school · graduated with <strong class="accent">18.36/20</strong>.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ============ 09 CONTACT ============ -->
-    <section id="contact" class="section container contact" aria-labelledby="contact-title">
-      <header class="section__head reveal">
-        <span class="section__num mono">// 09</span>
-      </header>
-      <h2 id="contact-title" class="contact__title reveal">Let's build <span class="grad">something.</span></h2>
-      <p class="contact__sub reveal">Research collaborations, remote roles, freelance work. My inbox is open.</p>
-      <ul class="contact__links reveal">
-        <li>
-          <div class="contact__row">
-            <a class="contact__link" href="mailto:eyadefootball1921@gmail.com">
-              <span class="mono">email</span><span>eyadefootball1921@gmail.com</span><span aria-hidden="true">↗</span>
-            </a>
-            <button type="button" class="copy-btn mono" data-copy="eyadefootball1921@gmail.com">copy</button>
-          </div>
-        </li>
-        <li>
-          <a class="contact__link" href="https://github.com/eyadmahmoudi" target="_blank" rel="noopener">
-            <span class="mono">github</span><span>github.com/eyadmahmoudi</span><span aria-hidden="true">↗</span>
+        <article class="feature glow reveal">
+          <a class="feature__media" href="https://www.quran-reels.tech" target="_blank" rel="noopener" aria-label="Open Quran Reels Studio">
+            <picture>
+              <source srcset="assets/quran-reels.webp" type="image/webp">
+              <img src="assets/quran-reels.png" alt="Quran Reels Studio editor: studio controls for surah, verse range and reciter beside a 1080×1920 video preview" width="1913" height="922" loading="lazy" decoding="async">
+            </picture>
           </a>
-        </li>
-        <li>
-          <a class="contact__link" href="https://www.linkedin.com/in/eyad-mahmoudi" target="_blank" rel="noopener">
-            <span class="mono">linkedin</span><span>linkedin.com/in/eyad-mahmoudi</span><span aria-hidden="true">↗</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-  </main>
+          <div class="feature__body">
+            <p class="status mono"><span class="dot dot--live" aria-hidden="true"></span>Live</p>
+            <h3>Quran Reels Studio</h3>
+            <p class="feature__lede">Creates vertical 1080×1920 Quran recitation videos: pick a surah, verses, reciter, background and one of 8 Arabic typefaces, add translation or tafsir, export.</p>
+            <dl class="cs__grid cs__grid--compact">
+              <div class="cs__cell"><dt class="mono">Problem</dt><dd>A short recitation video means juggling audio, verse text, fonts and a video editor.</dd></div>
+              <!-- TODO: confirm you built it solo -->
+              <div class="cs__cell"><dt class="mono">My role</dt><dd>Designed and built it end to end.</dd></div>
+              <div class="cs__cell"><dt class="mono">Key decisions</dt><dd><ul class="ticks">
+                <li>Vertical 1080×1920 output, ready for Reels, TikTok and Shorts.</li>
+                <li>Arabic-first, right-to-left interface with 8 Arabic typefaces.</li>
+                <li>Optional translation and tafsir so non-Arabic speakers can follow.</li>
+              </ul></dd></div>
+              <div class="cs__cell"><dt class="mono">Result</dt><dd>Live and free to use at quran-reels.tech.</dd></div>
+            </dl>
+            <ul class="tags"><li>Next.js</li><li>Tailwind</li></ul>
+            <a class="btn btn--primary" href="https://www.quran-reels.tech" target="_blank" rel="noopener"><span>Open quran-reels.tech</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </section>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div>
-        <p>© 2026 Mahmoudi Mohamed Eyad · Algiers</p>
-        <p class="footer__built mono">Built by hand with HTML, CSS &amp; vanilla JS · no trackers</p>
-      </div>
-      <a class="mono" href="#top">back to top ↑</a>
-    </div>
-  </footer>
+      <!-- 07 NEWS -->
+      <section id="news" class="section" aria-labelledby="news-title">
+        <header class="section__head reveal"><span class="section__num mono">// 07</span><h2 id="news-title">News</h2></header>
+        <ol class="news">
+          <li class="reveal"><time class="mono" datetime="2026-12">Dec 2026</time><p>Launched this site, with two live demos: federated learning and a Q-learning maze.</p></li>
+          <li class="reveal"><time class="mono" datetime="2026">2026</time><p>Started my final-year project on multimodal federated learning, co-supervised with Bournemouth University (UK).</p></li>
+          <li class="reveal"><time class="mono" datetime="2026">2026</time><p>Forsa TIC Hackathon: built a multilingual RAG chatbot for Algérie Télécom.</p></li>
+          <li class="reveal"><time class="mono" datetime="2025-10">Oct 2025</time><p>Wrapped up my computer vision internship at CNR with 6 real-time systems.</p></li>
+          <!-- TODO: add the Quran Reels launch date, e.g. <li class="reveal"><time class="mono">Mon YYYY</time><p>Launched quran-reels.tech.</p></li> -->
+          <li class="reveal"><time class="mono" datetime="2022-09">Sep 2022</time><p>Started the AI engineering degree at ENSIA.</p></li>
+        </ol>
+      </section>
 
-  <div class="spotlight" aria-hidden="true"></div>
+      <!-- 08 NOTES -->
+      <section id="notes" class="section" aria-labelledby="notes-title">
+        <header class="section__head reveal"><span class="section__num mono">// 08</span><h2 id="notes-title">Notes</h2></header>
+        <a class="note glow reveal" href="notes/missing-modalities.html">
+          <p class="note__meta mono"><span class="pill pill--amber">Draft</span> research note · ~6 min</p>
+          <h3>What 61 papers taught me about missing modalities</h3>
+          <p>Federated learning assumes every hospital has the same data. It doesn't. Here's a map of how the field tries to cope, and where it still falls short.</p>
+          <span class="note__cta mono">Read the note <span aria-hidden="true">→</span></span>
+        </a>
+      </section>
+
+      <!-- 09 SKILLS -->
+      <section id="skills" class="section" aria-labelledby="skills-title">
+        <header class="section__head reveal"><span class="section__num mono">// 09</span><h2 id="skills-title">Skills</h2></header>
+        <div class="skills">
+          <div class="skills__group reveal">
+            <h3 class="mono">AI / ML</h3>
+            <ul class="chips">
+              <li>Machine Learning</li><li>Deep Learning</li><li>Computer Vision</li><li>NLP</li>
+              <li>Federated Learning</li><li>Reinforcement Learning</li><li>RAG</li>
+            </ul>
+          </div>
+          <div class="skills__group reveal">
+            <h3 class="mono">Languages</h3>
+            <ul class="chips"><li>Python</li><li>JavaScript</li><li>SQL</li><li>Java</li></ul>
+          </div>
+          <div class="skills__group reveal">
+            <h3 class="mono">Tools</h3>
+            <ul class="chips">
+              <li>PyTorch</li><li>scikit-learn</li><li>OpenCV</li><li>YOLOv8</li><li>MediaPipe</li><li>React</li><li>Next.js</li><li>Flutter</li><li>FastAPI</li><li>Firebase</li><li>Supabase</li><li>Git</li>
+            </ul>
+          </div>
+          <div class="skills__group reveal">
+            <h3 class="mono">Spoken</h3>
+            <ul class="langs">
+              <li><span>Arabic</span><span class="lvl" style="--w:100%"></span><span class="mono">native</span></li>
+              <li><span>English</span><span class="lvl" style="--w:75%"></span><span class="mono">B2</span></li>
+              <li><span>French</span><span class="lvl" style="--w:58%"></span><span class="mono">B1</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 EDUCATION -->
+      <section id="education" class="section" aria-labelledby="education-title">
+        <header class="section__head reveal"><span class="section__num mono">// 10</span><h2 id="education-title">Education</h2></header>
+        <ol class="edu">
+          <li class="reveal">
+            <time class="mono">Sep 2022 → 2027</time>
+            <div><h3>ENSIA <span class="muted">· Engineering Degree in AI</span></h3><p>École Nationale Supérieure d'Intelligence Artificielle, Algiers.</p></div>
+          </li>
+          <li class="reveal">
+            <time class="mono">2022</time>
+            <div><h3>Baccalauréat <span class="muted">· Technique Mathématique (Electrical Engineering)</span></h3><p>El Arkam El Makhzoumi high school · graduated with <strong class="accent">18.36/20</strong>.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 11 CONTACT -->
+      <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <header class="section__head reveal"><span class="section__num mono">// 11</span></header>
+        <h2 id="contact-title" class="contact__title reveal">Let's build <span class="grad grad--anim">something.</span></h2>
+        <p class="contact__sub reveal">Research collaborations, remote roles, freelance work. My inbox is open.</p>
+        <ul class="contact__links reveal">
+          <li>
+            <div class="contact__row">
+              <a class="contact__link" href="mailto:eyadefootball1921@gmail.com"><span class="mono">email</span><span>eyadefootball1921@gmail.com</span><span aria-hidden="true">↗</span></a>
+              <button type="button" class="copy-btn mono" data-copy="eyadefootball1921@gmail.com">copy</button>
+            </div>
+          </li>
+          <li><a class="contact__link" href="https://github.com/eyadmahmoudi" target="_blank" rel="noopener"><span class="mono">github</span><span>github.com/eyadmahmoudi</span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="contact__link" href="https://www.linkedin.com/in/eyad-mahmoudi" target="_blank" rel="noopener"><span class="mono">linkedin</span><span>linkedin.com/in/eyad-mahmoudi</span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <div>
+          <p>© 2026 Mahmoudi Mohamed Eyad · Algiers</p>
+          <p class="footer__built mono">Built by hand with HTML, CSS &amp; vanilla JS · no trackers</p>
+        </div>
+        <a class="mono" href="#top">back to top ↑</a>
+      </footer>
+    </main>
+  </div>
+
   <div class="toast mono" role="status" aria-live="polite"></div>
-  <script src="main.js" defer></script>
-  <script src="demos/fl-demo.js" defer></script>
-  <script src="demos/maze-rl.js" defer></script>
+  <script src="main.js?v=5" defer></script>
+  <script src="demos/fl-demo.js?v=5" defer></script>
+  <script src="demos/maze-rl.js?v=5" defer></script>
 </body>
 </html>

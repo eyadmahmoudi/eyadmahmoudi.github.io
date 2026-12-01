@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What 61 papers taught me about missing modalities · Eyad Mahmoudi</title>
+  <meta name="description" content="A research note on multimodal federated learning when hospitals hold different, incomplete sets of modalities.">
+  <meta name="robots" content="noindex"><!-- TODO: remove noindex when the draft is finished -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <style>
+    .article { max-width: 720px; margin: 0 auto; padding: 96px var(--gutter) 64px; position: relative; z-index: 1; }
+    .article__back { display: inline-flex; gap: 8px; color: var(--muted); margin-bottom: 40px; }
+    .article__back:hover { color: var(--accent); }
+    .article h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.035em; margin: 14px 0 18px; }
+    .article__meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--dim); }
+    .article__lede { font-size: 1.2rem; color: #cdd6e2; margin: 26px 0 10px; line-height: 1.6; }
+    .article h2 { font-size: 1.55rem; font-weight: 600; margin: 52px 0 14px; }
+    .article h2 .mono { color: var(--accent); margin-right: 10px; }
+    .article p { color: #c5cfdb; margin: 0 0 16px; line-height: 1.75; }
+    .article ul.list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+    .article ul.list li { position: relative; padding-left: 22px; color: #c5cfdb; }
+    .article ul.list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-family: var(--font-mono); }
+    .draft { margin-top: 28px; padding: 14px 16px; border-radius: 12px; border: 1px dashed rgba(251,191,36,.6); background: rgba(251,191,36,.07); color: #f6dca0; font-size: .92rem; }
+    .family { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin: 0 0 12px; background: rgba(10,14,21,.85); }
+    .family h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: 6px; }
+    .family p { margin: 0 0 6px; }
+    .family .trade { font-size: .9rem; color: var(--muted); margin: 0; }
+    .family .trade b { color: var(--amber); font-weight: 500; font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; margin-right: 6px; }
+    .callout { border-left: 2px solid var(--accent); padding: 4px 0 4px 18px; margin: 24px 0; color: #dfe7f1; font-family: var(--font-head); font-size: 1.15rem; }
+    .end { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; color: var(--dim); }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob blob--1"></span><span class="blob blob--2"></span></div>
+  <main class="article">
+    <a class="article__back mono" href="../#notes">← back to eyad.mahmoudi</a>
+    <p class="article__meta mono"><span class="pill pill--amber">Draft</span> research note · multimodal federated learning</p>
+    <h1>What 61 papers taught me about <span class="grad grad--anim">missing modalities</span></h1>
+    <p class="article__lede">Federated learning assumes every hospital has the same kind of data. In practice, it doesn't. This note maps how the field tries to cope, and where it still falls short.</p>
+    <p class="draft">✎ Draft. The overview below is general background; the sections marked <span class="todo">TODO</span> are where my own findings from the review go.</p>
+
+    <h2><span class="mono">01</span>The setup</h2>
+    <p>In federated learning, each hospital trains on its own data and only shares model updates. A central server combines those updates into one global model, and patient data never leaves the hospital.</p>
+    <p>Medicine is multimodal: a chest X-ray usually comes with a written radiology report, and the two tell you more together than apart. The catch is that hospitals don't all have both. One site stores images and reports, another only images, a third only part of its reports. Equipment, workflows and privacy rules all differ.</p>
+    <p class="callout">The question: how do you train one good model when every participant is missing a different piece?</p>
+
+    <h2><span class="mono">02</span>Two kinds of "different"</h2>
+    <ul class="list">
+      <li><strong>Missing modalities:</strong> a client lacks a modality entirely, or for some of its patients.</li>
+      <li><strong>Diverse modalities:</strong> clients hold different combinations, so their local models learn different things.</li>
+      <li>Both stack on top of the usual federated problem: data that isn't identically distributed across sites.</li>
+    </ul>
+
+    <h2><span class="mono">03</span>Five families of approaches</h2>
+    <div class="family">
+      <h3>1 · Train the model to tolerate absence</h3>
+      <p>Randomly drop modalities during training so the model never relies on one input being there.</p>
+      <p class="trade"><b>trade-off</b>Simple and cheap, but it adds no new information about what's missing.</p>
+    </div>
+    <div class="family">
+      <h3>2 · Fill in the gap</h3>
+      <p>Reconstruct or generate the missing modality (or its features) from the ones that are present.</p>
+      <p class="trade"><b>trade-off</b>Costs extra compute, and a generated "report" can be confidently wrong.</p>
+    </div>
+    <div class="family">
+      <h3>3 · Share what each modality knows</h3>
+      <p>Use shared representations, prototypes or knowledge distillation so clients with one modality still benefit from clients with two.</p>
+      <p class="trade"><b>trade-off</b>Whatever is shared has to stay cheap to send and safe for privacy.</p>
+    </div>
+    <div class="family">
+      <h3>4 · Aggregate smarter</h3>
+      <p>Instead of plain averaging, the server weighs or groups updates according to which modalities each client actually has.</p>
+      <p class="trade"><b>trade-off</b>The server needs to know each client's modality profile.</p>
+    </div>
+    <div class="family">
+      <h3>5 · Adapt with small add-ons</h3>
+      <p>Keep a large pretrained model frozen and learn small prompts or adapters that tell it which modality is missing.</p>
+      <p class="trade"><b>trade-off</b>Light to train and send, but it depends on a strong pretrained backbone.</p>
+    </div>
+
+    <h2><span class="mono">04</span>What surprised me</h2>
+    <!-- TODO: 2–4 honest takeaways from your 61-paper review (patterns, weak spots in evaluation, assumptions everyone makes) -->
+    <p><span class="todo">TODO: 2–4 takeaways from the review in your own words.</span></p>
+
+    <h2><span class="mono">05</span>The gap we're working on</h2>
+    <!-- TODO: describe the gap you and Ilyes identified (no numeric results) -->
+    <p><span class="todo">TODO: the research gap, in two or three sentences.</span></p>
+
+    <h2><span class="mono">06</span>If you read five papers</h2>
+    <!-- TODO: your 5 must-read papers with links -->
+    <p><span class="todo">TODO: five papers with one line on why each matters.</span></p>
+
+    <div class="end">
+      <span class="mono">Eyad Mahmoudi · ENSIA · 2026</span>
+      <a class="btn btn--ghost btn--sm" href="../#contact"><span>Talk to me about this</span></a>
+    </div>
+  </main>
+</body>
+</html>
