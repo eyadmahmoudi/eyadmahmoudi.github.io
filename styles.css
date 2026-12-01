@@ -460,24 +460,6 @@ strong { font-weight: 600; color: var(--text); }
 .feature .tags { margin-top: 0; }
 @media (max-width: 420px) { .feature__points { grid-template-columns: 1fr; } }
 
-/* ---------- now ---------- */
-.now {
-  border: 1px solid var(--line-2); border-radius: var(--radius);
-  background: var(--bg-2);
-  padding: clamp(20px, 4vw, 36px);
-  position: relative; overflow: hidden;
-}
-.now::before {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-}
-.now__prompt { color: var(--green); margin-bottom: 18px; }
-.now__prompt::after { content: "▍"; color: var(--accent); margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.now__list { display: grid; gap: 14px; }
-.now__list li { display: flex; gap: 16px; align-items: baseline; font-size: clamp(1.02rem, 2vw, 1.2rem); }
-.now__i { color: var(--accent); flex: none; }
-
 /* ---------- skills ---------- */
 .skills { display: grid; gap: 20px; grid-template-columns: 1fr; }
 @media (min-width: 760px) { .skills { grid-template-columns: 1fr 1fr; } }
