@@ -55,7 +55,7 @@
     a.classList.toggle("is-active", on);
     if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
   });
-  const navTargets = { about: "about", research: "research", experience: "experience", hackathons: "experience", projects: "projects", personal: "projects", news: "news", notes: "notes", skills: "notes", education: "notes", contact: "contact" };
+  const navTargets = { about: "about", research: "research", experience: "experience", hackathons: "experience", projects: "projects", personal: "projects", news: "news", skills: "news", education: "news", contact: "contact" };
   if ("IntersectionObserver" in window) {
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) setActive(navTargets[e.target.id] || e.target.id); });

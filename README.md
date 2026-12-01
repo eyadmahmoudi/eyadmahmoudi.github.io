@@ -16,9 +16,11 @@ assets/                       cv.pdf, og-image.png, favicons, quran-reels.png/.w
 Run locally: `python3 -m http.server` then open http://localhost:8000.
 When you change CSS/JS, bump the `?v=` number in index.html so browsers fetch the new files.
 
-## TODO (search the code for `TODO`; each also shows on the page as an amber tag)
+## TODO (search the code for `TODO`; nothing is shown on the page until filled)
 - Research: one or two of your own method decisions
-- ENSIA projects: your part + 1–2 decisions for Maze, RecruitMe, Thyroid, RateIt; Thyroid result
+- ENSIA projects: your part + 1–2 decisions for Maze, RecruitMe, RateIt; Thyroid case study
+- Maze card: the original project's language/stack tag
 - GitHub links on project cards
-- Notes: "What surprised me", "The gap", "Five papers"; then remove `noindex`
-- Confirm Quran Reels "Designed and built it end to end"
+- News: months for the two "2026" entries
+- Notes: finish notes/missing-modalities.html, then restore the Notes card (see commit b13296c) and remove `noindex`
+- When a custom domain is live: update canonical/OG URLs, sitemap, robots and og-image, and add a CNAME file
