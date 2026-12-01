@@ -19,7 +19,6 @@ When you change CSS/JS, bump the `?v=` number in index.html so browsers fetch th
 ## TODO (search the code for `TODO`; nothing is shown on the page until filled)
 - Research: one or two of your own method decisions
 - ENSIA projects: your part + 1–2 decisions for Maze, RecruitMe, RateIt; Thyroid case study
-- Maze card: the original project's language/stack tag
 - GitHub links on project cards
 - News: months for the two "2026" entries
 - Notes: finish notes/missing-modalities.html, then restore the Notes card (see commit b13296c) and remove `noindex`
