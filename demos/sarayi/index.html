@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sarayi · Cuisine turque à Bab Ezzouar (démo)</title>
+<meta name="description" content="Sarayi, cuisine turque à Bab Ezzouar, Alger. Menu, horaires, adresse et réservation par téléphone ou WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#170b0e">
+<style>
+:root{--bg:#170b0e;--bg2:#24120f;--ink:#f8eee4;--mut:#cdb7a6;--acc:#c4122f;--acc2:#e6b85c;--card:#22110f;--line:#3c2420;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+a{color:inherit}
+svg{width:20px;height:20px;fill:currentColor;flex:none}
+.demo{background:var(--bg2);color:var(--mut);font-size:12px;text-align:center;padding:7px 12px;border-bottom:1px solid var(--line)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.hero{position:relative;overflow:hidden;padding:56px 0 40px;background:radial-gradient(120% 90% at 80% 0%,#6d0f1f 0%,#2a0d12 45%,#170b0e 100%)}
+header.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#e6b85c 0 1.6px,transparent 2.2px) 0 0/26px 26px,linear-gradient(45deg,transparent 46%,#e6b85c33 47% 53%,transparent 54%) 0 0/26px 26px,linear-gradient(-45deg,transparent 46%,#e6b85c33 47% 53%,transparent 54%) 0 0/26px 26px;opacity:.22;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--acc2);font-weight:700}
+.kicker i{width:28px;height:2px;background:var(--acc2);display:block}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:clamp(40px,11vw,76px);line-height:1;margin:14px 0 10px;letter-spacing:-.5px}
+.sub{font-size:clamp(17px,4.4vw,20px);color:var(--mut);max-width:34ch}
+.rating{display:inline-flex;align-items:center;gap:10px;margin:20px 0 26px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 10px;font-size:15px}
+.rating b{font-size:20px}
+.stars{display:flex;color:#f5b301} .stars svg{width:17px;height:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s ease,filter .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.call{background:var(--acc);color:#fff;flex:1 1 220px;font-size:19px}
+.btn.wa{background:#1faa53;color:#fff;flex:1 1 180px}
+.btn.ghost{border:1.5px solid var(--line);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+section{padding:46px 0;border-top:1px solid var(--line)}
+h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:clamp(28px,7vw,40px);margin-bottom:6px}
+.lead{color:var(--mut);margin-bottom:22px}
+.hl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:22px}
+.hl li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:600 14.5px/1 inherit;cursor:pointer}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.menu{display:none;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 18px}
+.menu.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.menu li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.menu li:last-child{border-bottom:0}
+.menu b{display:block;font-weight:650}
+.menu small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.menu span{white-space:nowrap;font-weight:700;color:var(--acc2)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1.25fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 4px;border-bottom:1px solid var(--line);font-weight:500}
+td{text-align:right;color:var(--mut)}
+tr.today th,tr.today td{color:var(--acc2);font-weight:800}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:12px;font-weight:600}
+.open i{width:9px;height:9px;border-radius:50%;background:#999;display:block}
+.open.yes i{background:#1faa53;box-shadow:0 0 0 4px #1faa5333}
+.addr{display:flex;gap:10px;margin-bottom:14px}
+.map{border:0;width:100%;height:300px;border-radius:var(--r);background:var(--bg2)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.row .btn{min-height:48px;font-size:15px;padding:0 18px}
+.ig{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ig .btn{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+footer{padding:28px 0 36px;text-align:center;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line)}
+footer a{font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;transform:translateY(110%);transition:transform .25s ease;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar .btn{flex:1;min-height:52px;font-size:16px;padding:0 10px}
+body.past .bar{transform:none}
+@media(min-width:760px){.bar{display:none}body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration, site non officiel · réalisée par ProgmaDZ</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker"><i></i>Cuisine turque · Bab Ezzouar</span>
+    <h1>Sarayi</h1>
+    <p class="sub">Grillades à la braise, pides cuites au four en pierre et katmer, au cœur du Centre Commercial de Bab Ezzouar.</p>
+    <div class="rating" aria-label="Note Google 4.8 sur 5, près de 2 000 avis">
+      <span class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg></span>
+      <b>4,8</b><span>sur Google · près de 2 000 avis</span>
+    </div>
+    <div class="cta">
+      <a class="btn call" href="tel:+213563029616"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
+      <a class="btn wa" href="https://wa.me/213563029616?text=Bonjour%20Sarayi%2C%20je%20souhaite%20r%C3%A9server%20une%20table." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.79.97-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.69 2.23.75 3.03.63.49-.07 1.47-.6 1.68-1.18s.21-1.08.15-1.18-.23-.16-.48-.28z"/></svg>WhatsApp</a>
+    </div>
+    <ul class="hl"><li>Grillades à la braise</li><li>Pides au four en pierre</li><li>Paiement par carte (TPE)</li><li>2e étage du centre commercial</li></ul>
+  </div>
+</header>
+
+<main>
+<section id="menu">
+  <div class="wrap">
+    <h2>La carte</h2>
+    <p class="lead">Une sélection de la carte : kebaps, pides, mezzés et desserts turcs.</p>
+    <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-t="c0">Grillades à la braise</button><button class="tab" role="tab" aria-selected="false" data-t="c1">Poulet</button><button class="tab" role="tab" aria-selected="false" data-t="c2">Pides</button><button class="tab" role="tab" aria-selected="false" data-t="c3">Mezzés</button><button class="tab" role="tab" aria-selected="false" data-t="c4">Desserts</button><button class="tab" role="tab" aria-selected="false" data-t="c5">Boissons</button></div>
+    <ul class="menu on" id="c0" role="tabpanel"><li><div><b>Urfa Kebap</b><small>Grillade de kebab marinée cuite à la braise.</small></div><span>2 310 DA</span></li><li><div><b>Köfte Turque</b><small>Galettes de viande hachée finement assaisonnée aux épices turques, grillées à la braise.</small></div><span>2 310 DA</span></li><li><div><b>Adana Kebap</b><small>Grillade de kebab marinée et épicée cuite à la braise.</small></div><span>2 310 DA</span></li><li><div><b>Osmanlı Kebap</b><small>Kebab de viande marinée, cuite à la braise, servie sur une onctueuse purée d&#x27;aubergines et garnie d&#x27;une sauce tomate relevée et de beurre fondu.</small></div><span>2 420 DA</span></li><li><div><b>Ali Nazik Kebap</b><small>Mélange de purée d&#x27;aubergine à l&#x27;ail servi avec des morceaux de viande de bœuf grillés et de beurre fondu.</small></div><span>2 475 DA</span></li><li><div><b>Sarayi Beyti</b><small>Grillade de kebab marinée à l&#x27;ail et au persil, enroulée dans une fine galette de pain turc et rehaussée de beurre et sauce rouge.</small></div><span>2 650 DA</span></li><li><div><b>Kuzu Pirzola</b><small>Côtelettes d&#x27;agneau cuites à la braise.</small></div><span>4 620 DA</span></li><li><div><b>Büyük Karışık 2P</b><small>Mélange de grillades à la braise.</small></div><span>7 590 DA</span></li></ul><ul class="menu" id="c1" role="tabpanel"><li><div><b>Adana Poulet</b><small>Grillade de kebab de poulet épicée et marinée cuite à la braise.</small></div><span>2 090 DA</span></li><li><div><b>Tavuk Bonfil</b><small>Tranches de filet de poulet marinées, cuites à la braise.</small></div><span>2 145 DA</span></li><li><div><b>Beyti Poulet</b><small>Grillade de kebab marinée à l&#x27;ail et au persil, enroulée dans une fine galette de pain ture et rehaussée de beurre et sauce rouge.</small></div><span>2 310 DA</span></li><li><div><b>Tavuk Şiş</b><small>Brochettes de poulet délicatement marinées et grillées à la braise.</small></div><span>2 310 DA</span></li><li><div><b>Tavuklu Ali Nazik</b><small>Mélange de purée d&#x27;aubergine à l&#x27;ail et de yaourt nature servi avec des morceaux de poulet grillés et de beurre fondu.</small></div><span>2 310 DA</span></li></ul><ul class="menu" id="c2" role="tabpanel"><li><div><b>Lahmacun</b><small>Feuille de pate mince avec de la viande hachée et des légumes finement découpés, cuite au four en pierre.</small></div><span>715 DA</span></li><li><div><b>Kaşarlı Pide</b><small>Pizza turque allongée, garnie au fromage irlandais, cuite au four en pierre.</small></div><span>1 210 DA</span></li><li><div><b>Karısık Pide</b><small>Pizza turque allongée, garnie au fromage, à la viande hachée et à la viande d&#x27;agneau, cuite au four en pierre.</small></div><span>1 210 DA</span></li><li><div><b>Kıymalı Pide</b><small>Pizza turque allongée, garnie avec de la viande hachée et des légumes finement découpés, cuite au four en pierre.</small></div><span>1 375 DA</span></li><li><div><b>Et Dönerli Pide</b><small>Pide fourré à la chawarma viande.</small></div><span>1 650 DA</span></li></ul><ul class="menu" id="c3" role="tabpanel"><li><div><b>Yoğurtlu Patlıcan</b><small>Purée d&#x27;aubergines à l&#x27;ail et au yaourt onctueux et très parfumé pour débuter un repas.</small></div><span>550 DA</span></li><li><div><b>Haydari</b><small>Yaourt à la menthe, relevé d&#x27;une touche d&#x27;huile d&#x27;olive, pour une fraîcheur intense et un délicat parfum de menthe.</small></div><span>550 DA</span></li><li><div><b>Soupe de Lentilles</b><small>La soupe de lentilles traditionnelle faite maison, réunit tous les critères pour vous réconforter sans vous user ni vous lasser.</small></div><span>550 DA</span></li><li><div><b>Icili Kofte</b><small>Kebba turque.</small></div><span>550 DA</span></li><li><div><b>Muhamara</b><small>Crème de poivrons rouges rôtis avec des noix, et mélasse de grenade.</small></div><span>660 DA</span></li><li><div><b>Houmous</b><small>Une délicieuse pâte crémeuse à base de pois chiche cuits, de jus de citron et tahini.</small></div><span>715 DA</span></li><li><div><b>Sarayi Mezzes 1/3P</b><small>Assortiment de cinq mezzés à partager.</small></div><span>1 760 DA</span></li></ul><ul class="menu" id="c4" role="tabpanel"><li><div><b>Künefe</b><small>Dessert chaud et croquant, préparé à base de ktayif, garni avec des pistaches et arrosé d&#x27;un sirop.</small></div><span>750 DA</span></li><li><div><b>Sarayi Katmer 1P</b><small>Délicat dessert croustillant à la pâte filo et aux pistaches, généreusement fourré au chocolat de Dubaï.</small></div><span>850 DA</span></li><li><div><b>Chocolat Katmer 1P</b><small>Dessert croustillant à la pâte filo et aux pistaches, cœur fondant au chocolat premium crémeux.</small></div><span>850 DA</span></li></ul><ul class="menu" id="c5" role="tabpanel"><li><div><b>Zesty Mojito Citron</b><small>Mojito citron, citron frais, menthe fraîche, sucre, jus de citron, eau gazeuse.</small></div><span>700 DA</span></li><li><div><b>Kiwi Vibe</b><small>Mojitos kiwi, kiwi, menthe verte, citron vert, sucre, jus de citron, eau gazeuse.</small></div><span>750 DA</span></li><li><div><b>Red Kiss</b><small>Mojitos fraise, fraise juteuse, menthe fraîche sucre, jus de citron, eau gazeuse.</small></div><span>750 DA</span></li><li><div><b>Ayran</b><small>Boisson laitière.</small></div><span>250 DA</span></li></ul>
+    <p class="note">Extrait de la carte. Prix relevés en décembre 2026 sur l&#x27;application de livraison Fast ; les prix en salle peuvent différer.</p>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="wrap grid">
+    <div class="card">
+      <h2>Horaires</h2>
+      <p class="open" id="open"><i></i><span>Horaires d'ouverture</span></p>
+      <table><tr data-d="1"><th>Lundi</th><td>11:30 – 22:30</td></tr><tr data-d="2"><th>Mardi</th><td>11:30 – 22:30</td></tr><tr data-d="3"><th>Mercredi</th><td>11:30 – 22:30</td></tr><tr data-d="4"><th>Jeudi</th><td>11:30 – 22:30</td></tr><tr data-d="5"><th>Vendredi</th><td>14:00 – 23:00</td></tr><tr data-d="6"><th>Samedi</th><td>11:30 – 22:30</td></tr><tr data-d="0"><th>Dimanche</th><td>11:30 – 22:30</td></tr></table>
+    </div>
+    <div class="card">
+      <h2>Nous trouver</h2>
+      <p class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg><span>Centre Commercial et de Loisirs de Bab Ezzouar, 2e étage, Bab Ezzouar, Alger</span></p>
+      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte : Sarayi" src="https://www.google.com/maps?q=Sarayi%20Restaurant%2C%20Centre%20Commercial%20Bab%20Ezzouar%2C%20Alger&z=16&output=embed"></iframe>
+      <div class="row">
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Sarayi%20Restaurant%2C%20Centre%20Commercial%20Bab%20Ezzouar%2C%20Alger" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z"/></svg>Itinéraire</a>
+        <a class="btn ghost" href="tel:+213563029616"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0563 02 96 16</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="instagram">
+  <div class="wrap ig">
+    <div>
+      <h2>Sur Instagram</h2>
+      <p class="lead" style="margin:0">Nouveautés, plats du jour et coulisses sur @sarayi.dz</p>
+    </div>
+    <a class="btn" href="https://www.instagram.com/sarayi.dz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8.2a5.4 5.4 0 0 0-1.5-3.8 5.5 5.5 0 0 0-3.8-1.5C15.1 2.8 8.9 2.8 7.4 2.9a5.5 5.5 0 0 0-3.8 1.5A5.5 5.5 0 0 0 2.1 8.2c-.1 1.5-.1 6.1 0 7.6a5.4 5.4 0 0 0 1.5 3.8 5.5 5.5 0 0 0 3.8 1.5c1.5.1 7.7.1 9.2 0a5.4 5.4 0 0 0 3.8-1.5 5.5 5.5 0 0 0 1.5-3.8c.1-1.5.1-6.1 0-7.6zm-2.2 9.4a3.1 3.1 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3.1 3.1 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3.1 3.1 0 0 1 6.7 5.3C7.9 4.8 10.7 4.9 12 4.9s4.1-.1 5.3.4A3.1 3.1 0 0 1 19 7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg>@sarayi.dz</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Sarayi · Centre Commercial et de Loisirs de Bab Ezzouar, 2e étage, Bab Ezzouar, Alger</p>
+    <p style="margin-top:6px">Démo réalisée par <a href="https://eyadmahmoudi.github.io/" rel="noopener">ProgmaDZ</a></p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Contact rapide">
+  <a class="btn call" href="tel:+213563029616"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
+  <a class="btn wa" href="https://wa.me/213563029616?text=Bonjour%20Sarayi%2C%20je%20souhaite%20r%C3%A9server%20une%20table." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.79.97-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.69 2.23.75 3.03.63.49-.07 1.47-.6 1.68-1.18s.21-1.08.15-1.18-.23-.16-.48-.28z"/></svg>WhatsApp</a>
+</nav>
+
+<script>
+// tabs
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
+  document.querySelectorAll('.menu').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');b.setAttribute('aria-selected','true');document.getElementById(b.dataset.t).classList.add('on');
+})});
+// sticky bar once hero buttons leave the screen
+(function(){var c=document.querySelector('.hero .cta');if(!('IntersectionObserver' in window)){document.body.classList.add('past');return}
+new IntersectionObserver(function(e){document.body.classList.toggle('past',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(c)})();
+// today + open now (Algiers time, UTC+1)
+(function(){
+  var H=[[[690, 1350]], [[690, 1350]], [[690, 1350]], [[690, 1350]], [[840, 1380]], [[690, 1350]], [[690, 1350]]];
+  var now=new Date(Date.now()+(60+new Date().getTimezoneOffset())*60000);
+  var d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+  var row=document.querySelector('tr[data-d="'+d+'"]');if(row)row.classList.add('today');
+  var idx=(d+6)%7,open=false;(H[idx]||[]).forEach(function(s){var a=s[0],b=s[1];if(b<=a)b+=1440;if(m>=a&&m<b)open=true});
+  var el=document.getElementById('open');el.classList.toggle('yes',open);
+  el.querySelector('span').textContent=open?'Ouvert maintenant':'Fermé pour le moment';
+})();
+</script>
+</body>
+</html>
