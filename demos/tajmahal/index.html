@@ -1,173 +1,435 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Taj Mahal · Cuisine indienne à Chéraga (démo)</title>
-<meta name="description" content="Taj Mahal, cuisine indienne à Chéraga, Alger. Menu, horaires, adresse et réservation par téléphone ou WhatsApp.">
+<title>Taj Mahal · Restaurant indien à Chéraga</title>
+<meta name="description" content="Taj Mahal Chéraga : tandoori au four d'argile, currys, biryanis au safran et naans. Restaurant indien à Alger, aussi à Ben Aknoun. Réservation par téléphone ou WhatsApp.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#120f24">
+<meta name="theme-color" content="#0a3234">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#120f24;--bg2:#1b1733;--ink:#f6f0e6;--mut:#b9b0c9;--acc:#e07a1f;--acc2:#f2c14e;--card:#1a1630;--line:#2e2848;--r:18px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
-a{color:inherit}
-svg{width:20px;height:20px;fill:currentColor;flex:none}
-.demo{background:var(--bg2);color:var(--mut);font-size:12px;text-align:center;padding:7px 12px;border-bottom:1px solid var(--line)}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-header.hero{position:relative;overflow:hidden;padding:56px 0 40px;background:radial-gradient(110% 85% at 80% 0%,#4a1f5c 0%,#1c1637 50%,#120f24 100%)}
-header.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 0,transparent 13px,#f2c14e 14px 15px,transparent 16px) 0 0/30px 30px,radial-gradient(circle at 15px 15px,#f2c14e 0 1.5px,transparent 2px) 0 0/30px 30px;opacity:.16;pointer-events:none}
-.hero .wrap{position:relative;z-index:1}
-.kicker{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--acc2);font-weight:700}
-.kicker i{width:28px;height:2px;background:var(--acc2);display:block}
-h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:clamp(40px,11vw,76px);line-height:1;margin:14px 0 10px;letter-spacing:-.5px}
-.sub{font-size:clamp(17px,4.4vw,20px);color:var(--mut);max-width:34ch}
-.rating{display:inline-flex;align-items:center;gap:10px;margin:20px 0 26px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 10px;font-size:15px}
-.rating b{font-size:20px}
-.stars{display:flex;color:#f5b301} .stars svg{width:17px;height:17px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s ease,filter .15s ease}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--f-body);font-size:16px;line-height:1.6;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:20px;height:20px;flex:none}
+
+/* demo ribbon */
+.ribbon{font:500 11.5px/1.4 var(--f-body);letter-spacing:.02em;text-align:center;padding:8px 16px;background:var(--ribbon-bg);color:var(--ribbon-ink)}
+.ribbon b{font-weight:700}
+
+/* buttons: instant press feedback */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:var(--r-btn);font:650 16px/1 var(--f-body);letter-spacing:.01em;transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms ease,color 200ms ease;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .btn:active{transform:scale(.97)}
-.btn.call{background:var(--acc);color:#fff;flex:1 1 220px;font-size:19px}
-.btn.wa{background:#1faa53;color:#fff;flex:1 1 180px}
-.btn.ghost{border:1.5px solid var(--line);background:transparent}
-.btn:hover{filter:brightness(1.08)}
-section{padding:46px 0;border-top:1px solid var(--line)}
-h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:clamp(28px,7vw,40px);margin-bottom:6px}
-.lead{color:var(--mut);margin-bottom:22px}
-.hl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:22px}
-.hl li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:600 14.5px/1 inherit;cursor:pointer}
-.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.menu{display:none;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 18px}
-.menu.on{display:block;animation:in .25s ease}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.menu li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
-.menu li:last-child{border-bottom:0}
-.menu b{display:block;font-weight:650}
-.menu small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
-.menu span{white-space:nowrap;font-weight:700;color:var(--acc2)}
-.note{font-size:13px;color:var(--mut);margin-top:12px}
-.grid{display:grid;gap:18px}
-@media(min-width:760px){.grid{grid-template-columns:1fr 1.25fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:9px 4px;border-bottom:1px solid var(--line);font-weight:500}
-td{text-align:right;color:var(--mut)}
-tr.today th,tr.today td{color:var(--acc2);font-weight:800}
-.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:12px;font-weight:600}
-.open i{width:9px;height:9px;border-radius:50%;background:#999;display:block}
-.open.yes i{background:#1faa53;box-shadow:0 0 0 4px #1faa5333}
-.addr{display:flex;gap:10px;margin-bottom:14px}
-.map{border:0;width:100%;height:300px;border-radius:var(--r);background:var(--bg2)}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.row .btn{min-height:48px;font-size:15px;padding:0 18px}
-.ig{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.ig .btn{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
-footer{padding:28px 0 36px;text-align:center;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line)}
-footer a{font-weight:700}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;transform:translateY(110%);transition:transform .25s ease;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-.bar .btn{flex:1;min-height:52px;font-size:16px;padding:0 10px}
-body.past .bar{transform:none}
-@media(min-width:760px){.bar{display:none}body{padding-bottom:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.btn .ico{width:19px;height:19px}
+
+/* reveal on scroll (marketing page: slower, elegant) */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 800ms var(--ease-out),transform 800ms var(--ease-out);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+/* menu: sticky category pills + scroll-spy */
+.mnav{position:sticky;top:0;z-index:20;background:var(--mnav-bg);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.mnav ul{display:flex;gap:6px;list-style:none;overflow-x:auto;scrollbar-width:none;padding:12px 20px;max-width:1120px;margin:0 auto;scroll-padding-inline:20px}
+.mnav ul::-webkit-scrollbar{display:none}
+.mnav a{display:block;white-space:nowrap;padding:9px 16px;border-radius:999px;font:600 14px/1 var(--f-body);color:var(--mnav-ink);transition:background-color 200ms ease,color 200ms ease}
+.mnav a.on{background:var(--acc);color:var(--acc-ink)}
+@media (hover:hover) and (pointer:fine){.mnav a:not(.on):hover{background:var(--hover)}}
+.mcat{padding-top:44px}
+.mcat h3{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.mlist{list-style:none}
+.mlist li{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line)}
+.mlist .nm{font-weight:650;display:flex;align-items:baseline;gap:10px;min-width:0}
+.mlist .nm::after{content:"";flex:1;border-bottom:1px dotted var(--dots);transform:translateY(-4px);min-width:16px}
+.mlist .pr{font-variant-numeric:tabular-nums;font-weight:700;color:var(--price);white-space:nowrap}
+.mlist .pr small{font-size:.72em;font-weight:600;margin-left:3px;opacity:.75}
+.mlist .ds{grid-column:1/-1;color:var(--mut);font-size:14px;line-height:1.5;margin-top:3px;max-width:62ch}
+@media(min-width:900px){.mcols{columns:2;column-gap:56px}.mcols .mcat{break-inside:avoid}}
+
+/* hours */
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:11px 0;border-bottom:1px solid var(--line);font-weight:500;text-align:left}
+.hours td{text-align:right;color:var(--mut)}
+.hours tr.today th,.hours tr.today td{color:var(--acc-strong);font-weight:750}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--chip)}
+.status i{width:8px;height:8px;border-radius:50%;background:#9ca3af;position:relative}
+.status.open i{background:#22c55e}
+.status.open i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #22c55e;opacity:.6;animation:pulse 2s var(--ease-out) infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:.7}to{transform:scale(1.8);opacity:0}}
+
+/* map */
+.map{width:100%;height:100%;min-height:300px;border:0;display:block;filter:var(--map-filter,none)}
+
+/* mobile quick-contact bar: appears once the hero buttons scroll away */
+.qbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;padding:8px;border-radius:calc(var(--r-btn) + 8px);background:var(--qbar-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -12px rgba(0,0,0,.45);border:1px solid var(--line);transform:translateY(calc(100% + 24px));transition:transform 420ms var(--ease-out)}
+.qbar .btn{flex:1;min-height:50px;padding:0 12px;font-size:15px}
+body.past .qbar{transform:none}
+@media(min-width:900px){.qbar{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{transform:none;transition:opacity 300ms ease}
+  *,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important}
+}
+/* ===== Taj Mahal · peacock teal, saffron, ivory, jali ===== */
+:root{
+  --f-disp:"Marcellus","Trajan Pro",Georgia,serif;
+  --f-body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#0a3234;--bg2:#072628;--ivory:#fbf4e6;--ivory2:#f3e7cf;--ink:#fbf4e6;--mut:#a9c3bd;
+  --saffron:#e8892b;--marigold:#f3b33d;--gold:#d4a24c;--rose:#c2416a;--teal:#0f4a4b;
+  --line:rgba(243,179,61,.2);--chip:rgba(243,179,61,.12);
+  --acc:#0f4a4b;--acc-ink:#fbf4e6;--acc-strong:#f3b33d;--price:#0f4a4b;--dots:rgba(15,74,75,.28);--hover:rgba(15,74,75,.07);
+  --r-btn:12px;--ribbon-bg:#061d1f;--ribbon-ink:#a9c3bd;
+  --mnav-bg:rgba(251,244,230,.9);--mnav-ink:#0f4a4b;--qbar-bg:rgba(10,50,52,.86);
+}
+.ribbon b{color:var(--marigold)}
+.ribbon{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.ribbon .rl{display:none}}
+.jali{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23f3b33d' stroke-width='.8'%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='0' cy='0' r='12'/%3E%3Ccircle cx='48' cy='0' r='12'/%3E%3Ccircle cx='0' cy='48' r='12'/%3E%3Ccircle cx='48' cy='48' r='12'/%3E%3Cpath d='M24 6l4 18-4 18-4-18z'/%3E%3Cpath d='M6 24l18-4 18 4-18 4z'/%3E%3C/g%3E%3C/svg%3E")}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:800 12px/1 var(--f-body);letter-spacing:.26em;text-transform:uppercase;color:var(--marigold)}
+.eyebrow svg{width:16px;height:16px}
+h2.title{font:400 clamp(36px,6.6vw,60px)/1.05 var(--f-disp);letter-spacing:.005em}
+h2.title em{font-style:normal;color:var(--saffron)}
+
+.top{position:absolute;inset:34px 0 auto;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font:400 22px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase}
+.brand svg{width:26px;height:26px;color:var(--marigold)}
+.top a.c{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font:700 14px/1 var(--f-body);color:var(--ivory);transition:background-color 200ms ease,transform 160ms var(--ease-out)}
+.top a.c:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.top a.c:hover{background:var(--chip)}}
+@media(max-width:600px){.top a.c span{display:none}.top a.c{width:44px;padding:0;justify-content:center}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:130px 0 80px;background:radial-gradient(70% 60% at 80% 40%,rgba(232,137,43,.18),transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(194,65,106,.16),transparent 60%),linear-gradient(180deg,#0a3234,#072628)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;-webkit-mask:linear-gradient(90deg,#000,transparent 70%);mask:linear-gradient(90deg,#000,transparent 70%)}
+.hgrid{position:relative;display:grid;gap:40px;align-items:center}
+@media(min-width:960px){.hgrid{grid-template-columns:1.1fr .9fr;gap:56px}.hero{padding:150px 0 110px}}
+.hero h1{font:400 clamp(66px,14vw,132px)/.92 var(--f-disp);letter-spacing:.01em;margin:22px 0 20px;color:var(--ivory)}
+.hero h1 span{display:block;color:var(--marigold)}
+.hero p.lead{font-size:clamp(16.5px,4.2vw,19px);color:var(--mut);max-width:40ch;line-height:1.65}
+.rating{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:26px}
+.rating .score{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.rating b{font:800 20px/1 var(--f-body);color:var(--ivory)}
+.stars{display:flex;color:var(--marigold)} .stars .ico{width:15px;height:15px}
+.since{font-size:13.5px;color:var(--mut)}
+.since b{color:var(--marigold);font-weight:800}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.b-call{background:linear-gradient(180deg,#f3b33d,#e8892b);color:#2b1404;box-shadow:0 16px 34px -14px rgba(232,137,43,.85);flex:1 1 220px;max-width:300px}
+.b-wa{border:1.5px solid rgba(251,244,230,.35);color:var(--ivory);flex:1 1 160px;max-width:220px}
+@media (hover:hover) and (pointer:fine){.b-call:hover{filter:brightness(1.06)}.b-wa:hover{background:rgba(255,255,255,.06)}}
+@media(max-width:600px){.cta .btn{max-width:none}}
+
+.window{position:relative;width:min(420px,86vw);justify-self:center;aspect-ratio:300/420}
+.window svg{position:absolute;inset:0;width:100%;height:100%}
+.window .glow{position:absolute;inset:10% 6% 0;border-radius:50% 50% 0 0;background:radial-gradient(closest-side,rgba(243,179,61,.45),transparent);filter:blur(30px);opacity:.8}
+.window .sunset{transform-origin:50% 100%;animation:rise 2.4s var(--ease-out) .2s both}
+@keyframes rise{from{transform:translateY(8%);opacity:0}to{transform:none;opacity:1}}
+.window .birds path{animation:fly 14s linear infinite}
+@keyframes fly{from{transform:translateX(-30px)}to{transform:translateX(320px)}}
+.hero-copy>*{opacity:0;transform:translateY(14px);animation:up 900ms var(--ease-out) forwards}
+.hero-copy>*:nth-child(1){animation-delay:.2s}.hero-copy>*:nth-child(2){animation-delay:.32s}.hero-copy>*:nth-child(3){animation-delay:.44s}.hero-copy>*:nth-child(4){animation-delay:.56s}.hero-copy>*:nth-child(5){animation-delay:.68s}
+@keyframes up{to{opacity:1;transform:none}}
+
+@media(max-width:959px){.window{order:-1;width:min(180px,46vw);margin-bottom:-14px}.hero{padding-top:100px}.hgrid{gap:28px}.hero h1{margin-top:16px}}
+/* stats band */
+.band{background:var(--ivory);color:#123b3b;border-bottom:1px solid #e8dcc2}
+.band .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
+@media(min-width:860px){.band .wrap{grid-template-columns:repeat(4,1fr)}}
+.band div.s{padding:28px 10px;text-align:center;border-right:1px solid #e8dcc2}
+.band div.s:nth-child(2n){border-right:0}
+@media(min-width:860px){.band div.s:nth-child(2n){border-right:1px solid #e8dcc2}.band div.s:last-child{border-right:0}}
+@media(max-width:859px){.band div.s:nth-child(-n+2){border-bottom:1px solid #e8dcc2}}
+.band b{display:block;font:400 clamp(30px,6vw,40px)/1 var(--f-disp);color:#0f4a4b}
+.band span{display:block;margin-top:8px;font-size:13px;color:#5d7470;font-weight:600}
+
+/* signatures */
+.sig{padding:110px 0 70px;background:linear-gradient(180deg,var(--ivory),var(--ivory2));color:#12302f}
+.sig .eyebrow{color:#c45f12}
+.sig h2.title em{color:#c45f12}
+.sig .head{text-align:center;margin-bottom:56px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.sig .head p{color:#5d7470;max-width:44ch}
+.dish{display:grid;gap:22px;align-items:center;margin-bottom:46px}
+@media(min-width:860px){.dish{grid-template-columns:1fr 1fr;gap:64px;margin-bottom:70px}.dish:nth-child(even) .plate{order:2}}
+.plate{position:relative;aspect-ratio:5/4;border-radius:200px 200px 24px 24px;background:radial-gradient(60% 60% at 50% 60%,#13585a,#0a3234);overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 60px -30px rgba(10,50,52,.6)}
+.plate::before{content:"";position:absolute;inset:0;opacity:.12}
+.plate svg{position:relative;width:76%;transition:transform 700ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.dish:hover .plate svg{transform:scale(1.04) rotate(-2deg)}}
+.dish .k{font:800 12px/1 var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:#c45f12}
+.dish h3{font:400 clamp(32px,5vw,46px)/1.05 var(--f-disp);margin:12px 0 12px;color:#0f3a3a}
+.dish p{color:#4d6662;font-size:16px;max-width:42ch}
+.dish .px{display:inline-flex;align-items:baseline;gap:6px;margin-top:20px;padding:10px 16px;border-radius:999px;background:#0f4a4b;color:var(--ivory);font:800 18px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.dish .px small{font-size:12px;opacity:.75}
+.steam path{animation:steam 3.4s ease-in-out infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:.7s}.steam path:nth-child(3){animation-delay:1.4s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-12px)}}
+
+/* tandoor story */
+.tandoor{position:relative;overflow:hidden;padding:100px 0;background:var(--bg)}
+.tandoor::before{content:"";position:absolute;inset:0;opacity:.06}
+.tgrid{position:relative;display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.tgrid{grid-template-columns:.9fr 1.1fr;gap:70px}}
+.tandoor .quote{font:400 clamp(28px,5vw,42px)/1.25 var(--f-disp);color:var(--ivory)}
+.tandoor .quote em{font-style:normal;color:var(--marigold)}
+.tlist{list-style:none;display:grid;gap:12px}
+.tlist li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}
+.tlist svg{width:34px;height:34px;color:var(--marigold)}
+.tlist b{display:block;font:400 22px/1.2 var(--f-disp);color:var(--ivory);margin-bottom:4px}
+.tlist span{color:var(--mut);font-size:14.5px}
+
+/* menu */
+.menu{background:var(--ivory);color:#12302f;padding:100px 0 90px}
+.menu .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:34px}
+.menu .eyebrow{color:#c45f12}.menu h2.title em{color:#c45f12}
+.menu .head p{color:#5d7470;max-width:38ch}
+.menu .mnav{border-color:#e8dcc2}
+.menu .mcat h3{font:400 30px/1 var(--f-disp);color:#0f3a3a;padding-bottom:12px;border-bottom:1px solid #d9c9a6;position:relative}
+.menu .mcat h3::before{content:"";width:10px;height:10px;background:var(--saffron);transform:rotate(45deg);flex:none;align-self:center}
+.menu .mlist li{border-color:#ecdfc6}
+.menu .mlist .ds{color:#5d7470}
+.note{margin-top:34px;font-size:13px;color:#5d7470}
+
+/* houses + visit */
+.visit{padding:110px 0;background:linear-gradient(180deg,#072628,#0a3234)}
+.visit .head{margin-bottom:40px;display:flex;flex-direction:column;gap:16px}
+.vgrid{display:grid;gap:16px}
+@media(min-width:960px){.vgrid{grid-template-columns:.9fr 1.3fr}}
+.panel{border:1px solid var(--line);border-radius:24px;padding:28px;background:rgba(255,255,255,.03)}
+.panel h3{font:400 30px/1 var(--f-disp);margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mapbox{border-radius:18px;overflow:hidden;height:320px;margin:18px 0;border:1px solid var(--line);background:#06201f}
+.addr{display:flex;gap:12px;font-size:16px;line-height:1.45}
+.addr svg{color:var(--marigold);margin-top:2px}
+.addr small{display:block;color:var(--mut);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.b-ghost{min-height:46px;font-size:14.5px;padding:0 18px;border:1px solid rgba(251,244,230,.3);color:var(--ivory)}
+@media (hover:hover) and (pointer:fine){.b-ghost:hover{background:var(--chip)}}
+.houses{display:grid;gap:12px;margin-top:16px}
+@media(min-width:760px){.houses{grid-template-columns:1fr 1fr}}
+.house{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:18px;border:1px dashed var(--line)}
+.house svg{width:30px;height:30px;color:var(--marigold);flex:none}
+.house b{display:block;font:400 21px/1.2 var(--f-disp)}
+.house span{color:var(--mut);font-size:14px}
+.house.cur{border-style:solid;background:rgba(243,179,61,.07)}
+
+.ig{background:var(--ivory);color:#0f3a3a;padding:70px 0}
+.ig .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.ig h3{font:400 clamp(30px,5vw,44px)/1.1 var(--f-disp)}
+.ig p{color:#5d7470;margin-top:6px}
+.b-ig{background:#0f4a4b;color:var(--ivory)}
+footer{padding:54px 0 120px;text-align:center;font-size:13.5px;color:var(--mut);background:var(--bg2)}
+footer .brand{justify-content:center;margin-bottom:14px;color:var(--ivory)}
+footer .credit{margin-top:20px;font-size:12.5px}
+footer .credit a{color:var(--marigold);font-weight:700}
+@media(min-width:900px){footer{padding-bottom:54px}}
+@media(prefers-reduced-motion:reduce){.birds{display:none}.hero-copy>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="demo">Maquette de démonstration, site non officiel · réalisée par ProgmaDZ</div>
+<div class="ribbon"><span class="rl">Maquette de démonstration · site non officiel · </span>Démo réalisée par <b>ProgmaDZ</b></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2c.6 2 2 3 2 4.5S17 8 16 8s-2-.5-2-1.5S15.4 4 16 2zM16 9c6 2 10 7 10 13H6c0-6 4-11 10-13zM5 24h22v3H5zM3 28h26v2H3z"/></svg>Taj Mahal</a>
+  <a class="c" href="tel:+21323141034"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>023 14 10 34</span></a>
+</div></header>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="kicker"><i></i>Cuisine indienne · Chéraga</span>
-    <h1>Taj Mahal</h1>
-    <p class="sub">Tandoori au four d&#x27;argile, currys, biryanis et naans : la cuisine indienne du Taj Mahal, à Chéraga.</p>
-    <div class="rating" aria-label="Note Google 4.4 sur 5, 663 avis">
-      <span class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg></span>
-      <b>4,4</b><span>sur Google · 663 avis</span>
-    </div>
-    <div class="cta">
-      <a class="btn call" href="tel:+21323141034"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
-      <a class="btn wa" href="https://wa.me/213657576737?text=Bonjour%20Taj%20Mahal%2C%20je%20souhaite%20r%C3%A9server%20une%20table%20%C3%A0%20Ch%C3%A9raga." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.79.97-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.69 2.23.75 3.03.63.49-.07 1.47-.6 1.68-1.18s.21-1.08.15-1.18-.23-.16-.48-.28z"/></svg>WhatsApp</a>
-    </div>
-    <ul class="hl"><li>Four d&#x27;argile (tandoor)</li><li>Biryanis au safran</li><li>Plats végétariens</li><li>Aussi à Ben Aknoun</li></ul>
-  </div>
-</header>
-
-<main>
-<section id="menu">
-  <div class="wrap">
-    <h2>La carte</h2>
-    <p class="lead">Une sélection de la carte : tandoori, currys, biryanis et pains indiens.</p>
-    <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-t="c0">Tandoori</button><button class="tab" role="tab" aria-selected="false" data-t="c1">Poulet en sauce</button><button class="tab" role="tab" aria-selected="false" data-t="c2">Agneau</button><button class="tab" role="tab" aria-selected="false" data-t="c3">Biryani &amp; riz</button><button class="tab" role="tab" aria-selected="false" data-t="c4">Végétarien</button><button class="tab" role="tab" aria-selected="false" data-t="c5">Naans</button><button class="tab" role="tab" aria-selected="false" data-t="c6">Desserts</button></div>
-    <ul class="menu on" id="c0" role="tabpanel"><li><div><b>Murg tandoori</b></div><span>2 600 DA</span></li><li><div><b>Nawabi murg tikka</b><small>Morceaux de poulet désossés marinés dans une sauce aux herbes et aux épices exotiques et rôtis dans le…</small></div><span>2 500 DA</span></li><li><div><b>Murg malai kabab</b><small>Morceaux de poulet désossés, apprêtés au fromage et rôtis dans un four d&#x27;argile.</small></div><span>2 500 DA</span></li><li><div><b>Murg reshmi kabab</b><small>Morceaux de poulet désossés enduits d&#x27;une savoureuse crème aux épices et rôtis dans le four d&#x27;argile.</small></div><span>2 500 DA</span></li><li><div><b>Mutton Seekh Kebab</b></div><span>2 950 DA</span></li><li><div><b>Assortiment de kebab (Sizzler)</b><small>Murg tikka, murg reshmi, murg hariyali, murg lassoni, murg seekh et mutton seekh.</small></div><span>3 900 DA</span></li></ul><ul class="menu" id="c1" role="tabpanel"><li><div><b>Murg makhani</b><small>Poulet désossé doré au tandoor et apprêté avec une sauce épaisse de tomate à la crème et au beurre.</small></div><span>2 800 DA</span></li><li><div><b>Murg tikka masala</b><small>Tranches de poulet désossé, dorées au tandoor et apprêtées avec une sauce tomate aux oignons et aux…</small></div><span>2 600 DA</span></li><li><div><b>Murg korma</b><small>Préparation traditionnelle de morceaux de poulet désossé, préparés dans un subtil mélange d&#x27;épices,…</small></div><span>2 600 DA</span></li><li><div><b>Murg badami</b><small>Morceaux de poulet désossés apprêtés avec une délicieuse sauce à base d’amandes et de crème parfumés aux…</small></div><span>2 800 DA</span></li><li><div><b>Chicken jalfrezi</b><small>Morceaux de poulet désossé, sautés aux oignons, tomate et poivrons, parfumés aux épices, un soupçon…</small></div><span>2 600 DA</span></li></ul><ul class="menu" id="c2" role="tabpanel"><li><div><b>Mutton roghan josh</b><small>Alliance osée d&#x27;agneau et de yaourt maison, le tout revenu dans une savoureuse sauce curry, au…</small></div><span>2 900 DA</span></li><li><div><b>Mutton korma</b><small>Morceaux d&#x27;agneau préparés dans un subtil mélange d&#x27;épices, d&#x27;aromates, d&#x27;amandes et de noix de cajou.</small></div><span>2 900 DA</span></li><li><div><b>Mutton saag gosht</b><small>Morceaux d&#x27;agneau cuits aux épinards et parfumés aux épices exotiques.</small></div><span>2 900 DA</span></li><li><div><b>Mutton karahi</b><small>Sauté de morceaux d&#x27;agneau désossés aux herbes fraîches, préparé aux poivrons verts et à la tomate.</small></div><span>3 100 DA</span></li></ul><ul class="menu" id="c3" role="tabpanel"><li><div><b>Biryani spécialité Taj Mahal</b><small>Plat royal de riz basmati au safran, accommodé d&#x27;une friture de poulet et de viande d’agneau, amandes…</small></div><span>3 400 DA</span></li><li><div><b>Chicken biryani</b><small>Poulet désossé, mijoté avec du riz basmati aux épices indiennes et parfumé au curry.</small></div><span>2 500 DA</span></li><li><div><b>Mutton biryani</b><small>Morceaux de viande d&#x27;agneau mijotés avec du riz basmati aux épices indiennes et parfumé au curry.</small></div><span>2 700 DA</span></li><li><div><b>Végétable dum biryani</b><small>Riz basmati aux épices indiennes avec des légumes coupés en dés et parfumés au curry.</small></div><span>1 500 DA</span></li><li><div><b>Jeera rice</b><small>Riz basmati cuit à la vapeur et parfumé au cumin.</small></div><span>1 400 DA</span></li></ul><ul class="menu" id="c4" role="tabpanel"><li><div><b>Saag paneer</b><small>Purée d&#x27;épinards aux épices et fromage blanc fait maison.</small></div><span>1 700 DA</span></li><li><div><b>Paneer lababdar</b><small>Fromage blanc roussi au four d&#x27;argile et préparé dans une sauce riche en épices exotiques.</small></div><span>1 700 DA</span></li><li><div><b>Channa masala</b><small>Plat de pois chiches, parfumés aux épices exotiques.</small></div><span>1 600 DA</span></li><li><div><b>Daal makhani</b><small>Soupe épaisse de lentilles indiennes aux haricots rouges.</small></div><span>1 800 DA</span></li></ul><ul class="menu" id="c5" role="tabpanel"><li><div><b>Plain naan</b><small>Galette indienne à pâte levée et aux graines de sésame cuite dans le four d&#x27;argile.</small></div><span>250 DA</span></li><li><div><b>Butter naan</b><small>Galette à pâte levée cuite dans le four d&#x27;argile et enduite de beurre.</small></div><span>350 DA</span></li><li><div><b>Garlic naan</b><small>Pain indien à l&#x27;ail cuit dans le four d&#x27;argile.</small></div><span>350 DA</span></li><li><div><b>Cheese naan</b></div><span>500 DA</span></li><li><div><b>Keema naan</b><small>Pain indien farci à la viande hachée et cuit dans le four d&#x27;argile.</small></div><span>700 DA</span></li></ul><ul class="menu" id="c6" role="tabpanel"><li><div><b>Kheer</b></div><span>700 DA</span></li><li><div><b>Gajar ka Halwa</b></div><span>700 DA</span></li></ul>
-    <p class="note">Extrait de la carte. Prix relevés en décembre 2026 sur l&#x27;application de livraison Fast ; les prix en salle peuvent différer.</p>
-  </div>
-</section>
-
-<section id="infos">
-  <div class="wrap grid">
-    <div class="card">
-      <h2>Horaires</h2>
-      <p class="open" id="open"><i></i><span>Horaires d'ouverture</span></p>
-      <table><tr data-d="1"><th>Lundi</th><td>11:30 – 23:30</td></tr><tr data-d="2"><th>Mardi</th><td>11:30 – 23:30</td></tr><tr data-d="3"><th>Mercredi</th><td>11:30 – 23:30</td></tr><tr data-d="4"><th>Jeudi</th><td>11:30 – 23:30</td></tr><tr data-d="5"><th>Vendredi</th><td>12:30 – 23:30</td></tr><tr data-d="6"><th>Samedi</th><td>11:30 – 23:30</td></tr><tr data-d="0"><th>Dimanche</th><td>11:30 – 23:30</td></tr></table>
-    </div>
-    <div class="card">
-      <h2>Nous trouver</h2>
-      <p class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg><span>43 Route de Chéraga, Chéraga, Alger</span></p>
-      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte : Taj Mahal" src="https://www.google.com/maps?q=TAJ%20MAHAL%20Ch%C3%A9raga%2C%2043%20Route%20de%20Ch%C3%A9raga%2C%20Alger&z=16&output=embed"></iframe>
-      <div class="row">
-        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=TAJ%20MAHAL%20Ch%C3%A9raga%2C%2043%20Route%20de%20Ch%C3%A9raga%2C%20Alger" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z"/></svg>Itinéraire</a>
-        <a class="btn ghost" href="tel:+21323141034"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>023 14 10 34</a>
+<main id="top">
+<section class="hero">
+  <div class="hero-jali jali" aria-hidden="true" style="position:absolute;inset:0;opacity:.08;-webkit-mask:linear-gradient(90deg,#000,transparent 65%);mask:linear-gradient(90deg,#000,transparent 65%)"></div>
+  <div class="wrap hgrid">
+    <div class="hero-copy">
+      <span class="eyebrow"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2c.6 2 2 3 2 4.5S17 8 16 8s-2-.5-2-1.5S15.4 4 16 2zM16 9c6 2 10 7 10 13H6c0-6 4-11 10-13zM5 24h22v3H5zM3 28h26v2H3z"/></svg>Cuisine indienne · Chéraga</span>
+      <h1>Taj<span>Mahal</span></h1>
+      <p class="lead">Tandoori rôti au four d'argile, currys, biryanis au safran et naans. Une référence de la cuisine indienne à Alger depuis plus de vingt ans.</p>
+      <div class="rating"><span class="score" aria-label="Note Google 4,4 sur 5, 663 avis"><span class="stars" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg></span><b>4,4</b>663 avis Google</span><span class="since">Aussi à <b>Ben Aknoun</b></span></div>
+      <div class="cta" data-cta>
+        <a class="btn b-call" href="tel:+21323141034"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Réserver une table</a>
+        <a class="btn b-wa" href="https://wa.me/213657576737?text=Bonjour%20Taj%20Mahal%2C%20je%20souhaite%20r%C3%A9server%20une%20table." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.79.97-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.69 2.23.75 3.03.63.49-.07 1.47-.6 1.68-1.18s.21-1.08.15-1.18-.23-.16-.48-.28z"/></svg>WhatsApp</a>
       </div>
     </div>
+    <div class="window" aria-hidden="true">
+      <div class="glow"></div>
+      <svg viewBox="0 0 300 420">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5d63"/><stop offset=".45" stop-color="#c2416a"/><stop offset=".72" stop-color="#e8892b"/><stop offset="1" stop-color="#f3b33d"/></linearGradient>
+          <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b33d" stop-opacity=".55"/><stop offset="1" stop-color="#0a3234"/></linearGradient>
+          <clipPath id="win"><path d="M30 420 V170.0 A31.5 31.5 0 0 0 38.6 118.2 A31.5 31.5 0 0 0 63.5 72.0 A31.5 31.5 0 0 0 102.0 36.4 A31.5 31.5 0 0 0 150.0 15.1 A31.5 31.5 0 0 0 198.0 36.4 A31.5 31.5 0 0 0 236.5 72.0 A31.5 31.5 0 0 0 261.4 118.2 A31.5 31.5 0 0 0 270.0 170.0 V420 Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#win)">
+          <rect width="300" height="420" fill="url(#sky)"/>
+          <circle class="sunset" cx="150" cy="250" r="54" fill="#ffd27a" opacity=".9"/>
+          <g class="birds" fill="none" stroke="#0a3234" stroke-width="1.6" stroke-linecap="round"><path d="M20 110q5-5 10 0q5-5 10 0"/><path d="M-20 140q4-4 8 0q4-4 8 0" style="animation-delay:-6s"/></g>
+          <!-- generic Mughal silhouette: dome, drum, minarets -->
+          <g fill="#0a3234">
+            <path d="M150 150c2 6 6 8 6 12s-3 5-6 5-6-1-6-5 4-6 6-12z"/>
+            <path d="M150 168c30 6 50 30 50 58v6H100v-6c0-28 20-52 50-58z"/>
+            <rect x="96" y="232" width="108" height="16"/>
+            <path d="M70 248h160v70H70z"/>
+            <path d="M128 318v-40a22 22 0 0 1 44 0v40z" fill="#e8892b" opacity=".55"/>
+            <g><rect x="36" y="196" width="10" height="122"/><path d="M34 196h14l-7-16z"/><rect x="33" y="226" width="16" height="3"/><rect x="33" y="262" width="16" height="3"/></g>
+            <g><rect x="254" y="196" width="10" height="122"/><path d="M252 196h14l-7-16z"/><rect x="251" y="226" width="16" height="3"/><rect x="251" y="262" width="16" height="3"/></g>
+            <path d="M84 248c8-2 14 4 14 12H70c0-8 6-14 14-12zM216 248c8-2 14 4 14 12h-28c0-8 6-14 14-12z"/>
+            <rect x="0" y="318" width="300" height="10"/>
+          </g>
+          <rect y="328" width="300" height="92" fill="url(#pool)"/>
+          <g stroke="#fbf4e6" stroke-opacity=".35" stroke-width="1.2"><path d="M100 350h100M120 366h60M134 382h32"/></g>
+        </g>
+        <path d="M30 420 V170.0 A31.5 31.5 0 0 0 38.6 118.2 A31.5 31.5 0 0 0 63.5 72.0 A31.5 31.5 0 0 0 102.0 36.4 A31.5 31.5 0 0 0 150.0 15.1 A31.5 31.5 0 0 0 198.0 36.4 A31.5 31.5 0 0 0 236.5 72.0 A31.5 31.5 0 0 0 261.4 118.2 A31.5 31.5 0 0 0 270.0 170.0 V420" fill="none" stroke="#f3b33d" stroke-width="3"/>
+        <path d="M46 420 V178.0 A27.3 27.3 0 0 0 53.5 133.1 A27.3 27.3 0 0 0 75.0 93.1 A27.3 27.3 0 0 0 108.4 62.2 A27.3 27.3 0 0 0 150.0 43.8 A27.3 27.3 0 0 0 191.6 62.2 A27.3 27.3 0 0 0 225.0 93.1 A27.3 27.3 0 0 0 246.5 133.1 A27.3 27.3 0 0 0 254.0 178.0 V420" fill="none" stroke="#f3b33d" stroke-opacity=".5" stroke-width="1.2" transform="translate(0 -6)"/>
+      </svg>
+    </div>
   </div>
 </section>
 
-<section id="instagram">
-  <div class="wrap ig">
-    <div>
-      <h2>Sur Instagram</h2>
-      <p class="lead" style="margin:0">Nouveautés, plats du jour et coulisses sur @algiers.tajmahal</p>
+<section class="band" aria-label="En bref">
+  <div class="wrap">
+    <div class="s rv"><b>4,4 ★</b><span>663 avis Google</span></div>
+    <div class="s rv" style="--d:70ms"><b>84</b><span>plats à la carte</span></div>
+    <div class="s rv" style="--d:140ms"><b>2</b><span>maisons : Chéraga & Ben Aknoun</span></div>
+    <div class="s rv" style="--d:210ms"><b>7j/7</b><span>dès 11h30 · vendredi 12h30</span></div>
+  </div>
+</section>
+
+<section class="sig">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2c.6 2 2 3 2 4.5S17 8 16 8s-2-.5-2-1.5S15.4 4 16 2zM16 9c6 2 10 7 10 13H6c0-6 4-11 10-13zM5 24h22v3H5zM3 28h26v2H3z"/></svg>La sélection du chef</span><h2 class="title">Trois plats <em>pour commencer</em></h2><p>Le biryani royal, le classique murg makhani et l'assortiment de kebabs servi sur plaque chaude.</p></div>
+    <article class="dish rv">
+      <div class="plate"><div class="jali" style="position:absolute;inset:0;opacity:.12"></div><svg viewBox="0 0 200 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="steam" stroke="#fbf4e6" stroke-opacity=".7" stroke-width="2"><path d="M80 28c-5-8 5-12 0-20"/><path d="M100 22c-5-8 5-12 0-20"/><path d="M120 28c-5-8 5-12 0-20"/></g><ellipse cx="100" cy="140" rx="74" ry="10" fill="#000" opacity=".25"/><path d="M42 74c0 44 26 66 58 66s58-22 58-66z" fill="#b5652b"/><path d="M42 74c0 44 26 66 58 66s58-22 58-66" stroke="#f3b33d" stroke-width="2"/><path d="M54 100c14 8 78 8 92 0" stroke="#f3b33d" stroke-width="2" stroke-dasharray="2 6"/><ellipse cx="100" cy="74" rx="62" ry="14" fill="#f6d27a"/><ellipse cx="100" cy="74" rx="62" ry="14" stroke="#d4a24c" stroke-width="3"/><g fill="#fff8e2"><ellipse cx="78" cy="72" rx="4" ry="1.6"/><ellipse cx="92" cy="68" rx="4" ry="1.6"/><ellipse cx="110" cy="70" rx="4" ry="1.6"/><ellipse cx="124" cy="75" rx="4" ry="1.6"/><ellipse cx="98" cy="78" rx="4" ry="1.6"/><ellipse cx="84" cy="79" rx="4" ry="1.6"/></g><g fill="#e8892b"><ellipse cx="102" cy="73" rx="4" ry="1.6"/><ellipse cx="70" cy="76" rx="4" ry="1.6"/><ellipse cx="116" cy="79" rx="4" ry="1.6"/></g><path d="M106 64c6-6 14-6 18-2-6 4-12 5-18 2z" fill="#6aa35a"/><rect x="30" y="66" width="18" height="8" rx="4" fill="#b5652b" stroke="#f3b33d" stroke-width="2"/><rect x="152" y="66" width="18" height="8" rx="4" fill="#b5652b" stroke="#f3b33d" stroke-width="2"/></svg></div>
+      <div><span class="k">Spécialité de la maison</span><h3>Biryani spécialité Taj Mahal</h3><p>Plat royal de riz basmati au safran, accommodé d&#39;une friture de poulet et de viande d’agneau, amandes noix de cajou et raisins secs, parfumés aux épices exotiques.</p><span class="px">3 400<small>DA</small></span></div>
+    </article>
+    <article class="dish rv">
+      <div class="plate"><div class="jali" style="position:absolute;inset:0;opacity:.12"></div><svg viewBox="0 0 200 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="steam" stroke="#fbf4e6" stroke-opacity=".7" stroke-width="2"><path d="M82 36c-5-8 5-12 0-20"/><path d="M100 30c-5-8 5-12 0-20"/><path d="M118 36c-5-8 5-12 0-20"/></g><ellipse cx="100" cy="136" rx="76" ry="10" fill="#000" opacity=".25"/><path d="M28 74c4 40 34 60 72 60s68-20 72-60z" fill="#c9cfcf"/><path d="M28 74c4 40 34 60 72 60s68-20 72-60" stroke="#fbf4e6" stroke-width="2"/><ellipse cx="100" cy="74" rx="72" ry="16" fill="#d9a5a0"/><ellipse cx="100" cy="74" rx="66" ry="13" fill="#e2733a"/><path d="M62 72c16-10 40 8 56-2s22-4 26 2" stroke="#fff3df" stroke-width="5"/><g fill="#a8401a"><rect x="70" y="66" width="12" height="9" rx="3"/><rect x="96" y="76" width="12" height="9" rx="3"/><rect x="118" y="64" width="12" height="9" rx="3"/></g><path d="M134 72c6-6 12-6 16-2-6 4-11 5-16 2zM60 78c6-4 12-3 14 1-6 3-10 3-14-1z" fill="#6aa35a"/></svg></div>
+      <div><span class="k">Poulet en sauce</span><h3>Murg makhani</h3><p>Poulet désossé doré au tandoor et apprêté avec une sauce épaisse de tomate à la crème et au beurre.</p><span class="px">2 800<small>DA</small></span></div>
+    </article>
+    <article class="dish rv">
+      <div class="plate"><div class="jali" style="position:absolute;inset:0;opacity:.12"></div><svg viewBox="0 0 200 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="steam" stroke="#fbf4e6" stroke-opacity=".7" stroke-width="2"><path d="M60 40c-5-8 5-12 0-20"/><path d="M100 34c-5-8 5-12 0-20"/><path d="M140 40c-5-8 5-12 0-20"/></g><ellipse cx="100" cy="114" rx="88" ry="28" fill="#7a4a24"/><ellipse cx="100" cy="106" rx="80" ry="24" fill="#2b2b2b"/><ellipse cx="100" cy="104" rx="72" ry="19" fill="#3a3a3a"/><g fill="#d9622b"><rect x="44" y="92" width="22" height="13" rx="6" transform="rotate(-12 55 98)"/><rect x="70" y="86" width="22" height="13" rx="6"/><rect x="98" y="88" width="24" height="13" rx="6" fill="#e9c16a"/><rect x="128" y="90" width="22" height="13" rx="6" transform="rotate(10 139 96)" fill="#6f9a4a"/><rect x="62" y="104" width="24" height="12" rx="6" fill="#b84a22"/><rect x="104" y="106" width="26" height="12" rx="6" fill="#d9622b"/></g><g stroke="#f6e6c8" stroke-width="3"><ellipse cx="144" cy="110" rx="10" ry="5"/><ellipse cx="50" cy="110" rx="9" ry="4.5"/></g><path d="M150 96c6-6 12-6 16-2-6 4-11 5-16 2z" fill="#6aa35a"/></svg></div>
+      <div><span class="k">Tandoori</span><h3>Assortiment de kebab sur plaque</h3><p>Murg tikka, murg reshmi, murg hariyali, murg lassoni, murg seekh et mutton seekh.</p><span class="px">3 900<small>DA</small></span></div>
+    </article>
+  </div>
+</section>
+
+<section class="tandoor">
+  <div class="jali" style="position:absolute;inset:0;opacity:.06" aria-hidden="true"></div>
+  <div class="wrap tgrid">
+    <p class="quote rv">Le <em>tandoor</em>, four d'argile, donne au poulet, aux kebabs et aux naans leur goût fumé.</p>
+    <ul class="tlist">
+      <li class="rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14c0-4 5-7 12-7s12 3 12 7v16c0 3-5 5-12 5s-12-2-12-5z"/><ellipse cx="20" cy="14" rx="12" ry="4"/><path d="M16 22c2 3 6 3 8 0"/></svg><div><b>Tandoori khazana</b><span>Murg tikka, reshmi, malai ou hariyali, marinés puis rôtis au four d'argile.</span></div></li>
+      <li class="rv" style="--d:80ms"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6c8 0 14 10 14 18 0 6-6 10-14 10S6 30 6 24C6 16 12 6 20 6z"/><circle cx="16" cy="20" r="1.4" fill="currentColor"/><circle cx="23" cy="16" r="1.4" fill="currentColor"/><circle cx="24" cy="25" r="1.4" fill="currentColor"/></svg><div><b>Naans & parathas</b><span>Nature, beurre, ail, fromage ou keema, cuits contre la paroi du four.</span></div></li>
+      <li class="rv" style="--d:160ms"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 34V18M20 18c0-6 4-10 10-10 0 6-4 10-10 10zM20 22c0-5-3-8-8-8 0 5 3 8 8 8z"/></svg><div><b>Carte végétarienne</b><span>Saag paneer, channa masala, daal makhani et paneer maison.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="menu" id="carte">
+  <div class="wrap"><div class="head rv">
+    <div style="display:flex;flex-direction:column;gap:14px"><span class="eyebrow"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2c.6 2 2 3 2 4.5S17 8 16 8s-2-.5-2-1.5S15.4 4 16 2zM16 9c6 2 10 7 10 13H6c0-6 4-11 10-13zM5 24h22v3H5zM3 28h26v2H3z"/></svg>La carte</span><h2 class="title">84 plats, <em>du tandoor au kheer</em></h2></div>
+    <p>Tandoori, currys de poulet et d'agneau, biryanis, plats végétariens et pains indiens, avec les prix.</p>
+  </div></div>
+  <nav class="mnav" aria-label="Catégories de la carte"><ul><li><a href="#m0" class="on">Tandoori</a></li><li><a href="#m1">Grillades</a></li><li><a href="#m2">Poulet en sauce</a></li><li><a href="#m3">Agneau en sauce</a></li><li><a href="#m4">Biryanis &amp; riz</a></li><li><a href="#m5">Végétarien</a></li><li><a href="#m6">Pains indiens</a></li><li><a href="#m7">Desserts</a></li></ul></nav>
+  <div class="wrap"><div class="mcols"><section class="mcat" id="m0" data-spy>
+  <h3><span>Tandoori</span></h3>
+  <ul class="mlist">    <li><span class="nm">Assortiment de kebab (Sizzler)</span><span class="pr">3 900<small>DA</small></span><span class="ds">Murg tikka, murg reshmi, murg hariyali, murg lassoni, murg seekh et mutton seekh.</span></li>    <li><span class="nm">Murg tandoori</span><span class="pr">2 600<small>DA</small></span></li>    <li><span class="nm">Nawabi murg tikka</span><span class="pr">2 500<small>DA</small></span><span class="ds">Morceaux de poulet désossés marinés dans une sauce aux herbes et aux épices exotiques et rôtis dans le four d&#39;argile.</span></li>    <li><span class="nm">Murg reshmi kabab</span><span class="pr">2 500<small>DA</small></span><span class="ds">Morceaux de poulet désossés enduits d&#39;une savoureuse crème aux épices et rôtis dans le four d&#39;argile.</span></li>    <li><span class="nm">Murg hariyali kabab</span><span class="pr">2 500<small>DA</small></span><span class="ds">Morceaux de poulet désossés, marinés dans une sauce à base de menthe fraîche puis rôtis dans le four d&#39;argile .</span></li>    <li><span class="nm">Murg kalmi kabab</span><span class="pr">2 500<small>DA</small></span><span class="ds">Cuisses entiéres de poulet, marinées dans une sauce épicée à l&#39;indienne et rôtis dans un four d&#39;argile.</span></li>    <li><span class="nm">Murg malai kabab</span><span class="pr">2 500<small>DA</small></span><span class="ds">Morceaux de poulet désossés, apprêtés au fromage et rôtis dans un four d&#39;argile.</span></li>    <li><span class="nm">Murg lassoni kabab</span><span class="pr">2 500<small>DA</small></span><span class="ds">Morceaux de poulet désossés accommodés d&#39;une sauce à l&#39;ail et rôtis dans le four d&#39;argile.</span></li>    <li><span class="nm">Murg seekh kabab</span><span class="pr">2 700<small>DA</small></span><span class="ds">Hachis de poulet assaisonné aux fines herbes et épices exotiques et rôti dans un four d&#39;argile.</span></li>    <li><span class="nm">Mutton Seekh Kebab</span><span class="pr">2 950<small>DA</small></span></li>    <li><span class="nm">Chicken afghani</span><span class="pr">2 600<small>DA</small></span><span class="ds">Poulet mariné dans un subtil mélange de yaourt, crème fraîche, noix de cajou, fromage et épices douces puis rôti dans le four d&#39;argile.</span></li>    <li><span class="nm">Chicken pakora</span><span class="pr">2 900<small>DA</small></span><span class="ds">Friture de morceaux de poulet désossés, coupés en dés et enrobés d&#39;une pâte à base de pois chiches. Plat servi toute la semaine sauf le Jeudi</span></li>  </ul>
+</section><section class="mcat" id="m1" data-spy>
+  <h3><span>Grillades</span></h3>
+  <ul class="mlist">    <li><span class="nm">Mustard Murg Tikka</span><span class="pr">2 600<small>DA</small></span><span class="ds">Morceaux de poulet désossés marinés dans une préparation à base de moutarde, yaourt, ail, gingembre, et épices indiennes, puis grillés au tandoor.</span></li>    <li><span class="nm">Spéciale Tikka Tajmahal</span><span class="pr">2 600<small>DA</small></span></li>    <li><span class="nm">Murg Pakiza Kebab</span><span class="pr">2 600<small>DA</small></span></li>    <li><span class="nm">Murg Shahi Kebab</span><span class="pr">2 650<small>DA</small></span></li>  </ul>
+</section><section class="mcat" id="m2" data-spy>
+  <h3><span>Poulet en sauce</span></h3>
+  <ul class="mlist">    <li><span class="nm">Murg makhani</span><span class="pr">2 800<small>DA</small></span><span class="ds">Poulet désossé doré au tandoor et apprêté avec une sauce épaisse de tomate à la crème et au beurre.</span></li>    <li><span class="nm">Ginger chicken</span><span class="pr">2 800<small>DA</small></span><span class="ds">Morceaux de poulet apprêtés avec une sauce à base de gingembre oignons frits et parfumés aux épices indiennes.</span></li>    <li><span class="nm">Murg pudhina</span><span class="pr">2 750<small>DA</small></span><span class="ds">Morceaux de poulet préparés dans une délicieuse sauce à base de la menthe parfumée aux épices exotique.</span></li>    <li><span class="nm">Chicken jaïpuri</span><span class="pr">2 750<small>DA</small></span><span class="ds">Morceaux de poulet désossés apprêtés avec une délicieuse sauce spécial Massala parfumés aux épices exotiques légèrement relevé.</span></li>    <li><span class="nm">Murg badami</span><span class="pr">2 800<small>DA</small></span><span class="ds">Morceaux de poulet désossés apprêtés avec une délicieuse sauce à base d’amandes et de crème parfumés aux épices exotique.</span></li>    <li><span class="nm">Murg curry</span><span class="pr">2 600<small>DA</small></span><span class="ds">Poulet désossé aux épices, servi dans une sauce au curry spécial maison TAJ MAHAL.</span></li>    <li><span class="nm">Murg mughlai</span><span class="pr">2 600<small>DA</small></span><span class="ds">Morceaux de Poulet préparés dans une délicieuse sauce à base de tomates et oignons, parfumée aux épices et agrémentée de lamelles d’œufs durs et fromage râpé.</span></li>    <li><span class="nm">Murg handi</span><span class="pr">2 600<small>DA</small></span><span class="ds">Morceaux de poulet en sauce aux épices douces et noix de cajou.</span></li>    <li><span class="nm">Murg bhuna</span><span class="pr">2 600<small>DA</small></span><span class="ds">Morceaux de poulet désossé, préparés avec un subtil mélange de tomate, oignons et aromates.</span></li>    <li><span class="nm">Murg saag</span><span class="pr">2 600<small>DA</small></span><span class="ds">Morceaux de poulet désossé, préparés avec une purée d&#39;épinards aux épices exotiques.</span></li>    <li><span class="nm">Chicken do piyaza</span><span class="pr">2 600<small>DA</small></span><span class="ds">Morceaux de poulet désossé, sautés dans un mélange riche en oignons et épices exotiques.</span></li>    <li><span class="nm">Murg karahi</span><span class="pr">2 600<small>DA</small></span><span class="ds">Sauté de morceaux de poulet désossés aux herbes fraîches, préparés au poivron vert et à la tomate.</span></li>    <li><span class="nm">Murg tikka masala</span><span class="pr">2 600<small>DA</small></span><span class="ds">Tranches de poulet désossé, dorées au tandoor et apprêtées avec une sauce tomate aux oignons et aux herbes fraîches.</span></li>    <li><span class="nm">Murg korma</span><span class="pr">2 600<small>DA</small></span><span class="ds">Préparation traditionnelle de morceaux de poulet désossé, préparés dans un subtil mélange d&#39;épices, d&#39;aromates, d&#39;amandes et de noix de cajou.</span></li>    <li><span class="nm">Chicken jalfrezi</span><span class="pr">2 600<small>DA</small></span><span class="ds">Morceaux de poulet désossé, sautés aux oignons, tomate et poivrons, parfumés aux épices, un soupçon pimenté au gingembre et fines herbes.</span></li>    <li><span class="nm">Cream chicken</span><span class="pr">2 800<small>DA</small></span><span class="ds">Désossé de poulet accommodé de la fameuse épice shahi masala, lait, crème et beurre.</span></li>    <li><span class="nm">Murg lababdar</span><span class="pr">2 600<small>DA</small></span><span class="ds">Poulet désossé précuit, mijoté dans une délicieuse sauce à la tomate, gingembre et épices exotiques.</span></li>    <li><span class="nm">Chicken methi malai</span><span class="pr">2 800<small>DA</small></span><span class="ds">Morceaux de poulet désossé accommodés à la fameuse épice shahi masala et relevés à la crème fraîche fenugrec et noix de cajou.</span></li>    <li><span class="nm">Chilly chicken</span><span class="pr">3 500<small>DA</small></span><span class="ds">Préparation aux épices pimentées de poulet désossé,coupé en dés, oignons, poivrons et piments verts,accompagné de riz.</span></li>    <li><span class="nm">Chicken manchurian</span><span class="pr">3 500<small>DA</small></span><span class="ds">Boulettes frites de poulet, revenues dans une sauce à l&#39;ail, gingembre et épices exotiques, accompagnées de riz .</span></li>  </ul>
+</section><section class="mcat" id="m3" data-spy>
+  <h3><span>Agneau en sauce</span></h3>
+  <ul class="mlist">    <li><span class="nm">Mutton handi</span><span class="pr">2 900<small>DA</small></span><span class="ds">Morceaux d&#39;agneau en sauce, aux épices douces et noix de cajou.</span></li>    <li><span class="nm">Mutton Pudhina</span><span class="pr">2 900<small>DA</small></span><span class="ds">Morceaux d’agneau préparés dans une délicieuse sauce à base de menthe parfumée aux épices exotiques.</span></li>    <li><span class="nm">Mutton badami</span><span class="pr">2 900<small>DA</small></span><span class="ds">Morceaux d’agneau apprêtés avec une délicieuse sauce à base d’amandes et de crème parfumés aux épices exotiques.</span></li>    <li><span class="nm">Ginger mutton</span><span class="pr">2 900<small>DA</small></span><span class="ds">Morceaux d’agneau apprêtés avec une sauce à base de Gingembre, oignons frits et parfumés aux épices indiennes.</span></li>    <li><span class="nm">Mutton jaipuri</span><span class="pr">3 100<small>DA</small></span></li>    <li><span class="nm">Mutton saag gosht</span><span class="pr">2 900<small>DA</small></span><span class="ds">Morceaux d&#39;agneau cuits aux épinards et parfumés aux épices exotiques.</span></li>    <li><span class="nm">Mutton korma</span><span class="pr">2 900<small>DA</small></span><span class="ds">Morceaux d&#39;agneau préparés dans un subtil mélange d&#39;épices, d&#39;aromates, d&#39;amandes et de noix de cajou.</span></li>    <li><span class="nm">Mutton bhuna gosht</span><span class="pr">2 900<small>DA</small></span><span class="ds">Tranches d&#39;agneau préparées avec une sauce épaisse à la tomate aux oignons et épices indiennes à profusion.</span></li>    <li><span class="nm">Mutton roghan josh</span><span class="pr">2 900<small>DA</small></span><span class="ds">Alliance osée d&#39;agneau et de yaourt maison, le tout revenu dans une savoureuse sauce curry, au gingembre, ail et une pincée de safran.</span></li>    <li><span class="nm">Mutton masala</span><span class="pr">2 900<small>DA</small></span><span class="ds">Morceaux d&#39;agneau en tranches, préparés dans un subtil mélange d&#39;épices exotiques à la tomate et œufs durs.</span></li>    <li><span class="nm">Mutton rahra gosht</span><span class="pr">2 900<small>DA</small></span><span class="ds">Morceaux d&#39;agneau cuits, associés à la viande hachée poêlée et aux épices exotiques.</span></li>    <li><span class="nm">Mutton do piyaza</span><span class="pr">2 900<small>DA</small></span><span class="ds">Morceaux d&#39;agneau sautés aux oignons et épices exotiques.</span></li>    <li><span class="nm">Mutton jal frezi</span><span class="pr">3 100<small>DA</small></span><span class="ds">Morceaux d&#39;agneau désossés, sautés aux oignons, tomates et poivrons, parfumés aux épices, un soupçon pimenté, gingembre et fines herbes.</span></li>    <li><span class="nm">Mutton karahi</span><span class="pr">3 100<small>DA</small></span><span class="ds">Sauté de morceaux d&#39;agneau désossés aux herbes fraîches, préparé aux poivrons verts et à la tomate.</span></li>    <li><span class="nm">Saag keema</span><span class="pr">3 100<small>DA</small></span><span class="ds">Purée d&#39;épinards à la viande hachée et aux épices exotiques.</span></li>    <li><span class="nm">Mutton Seekh Massala</span><span class="pr">2 900<small>DA</small></span></li>    <li><span class="nm">Mutton keema mutter</span><span class="pr">3 100<small>DA</small></span><span class="ds">Viande hachée d&#39;agneau aux petits pois, préparée au curry.</span></li>  </ul>
+</section><section class="mcat" id="m4" data-spy>
+  <h3><span>Biryanis &amp; riz</span></h3>
+  <ul class="mlist">    <li><span class="nm">Biryani spécialité Taj Mahal</span><span class="pr">3 400<small>DA</small></span><span class="ds">Plat royal de riz basmati au safran, accommodé d&#39;une friture de poulet et de viande d’agneau, amandes noix de cajou et raisins secs, parfumés aux épices exotiques.</span></li>    <li><span class="nm">Jeera rice</span><span class="pr">1 400<small>DA</small></span><span class="ds">Riz basmati cuit à la vapeur et parfumé au cumin.</span></li>    <li><span class="nm">Peas pulao</span><span class="pr">1 400<small>DA</small></span><span class="ds">Riz basmati aux petits pois frais, parfumés à la cannelle et au safran.</span></li>    <li><span class="nm">Végétable dum biryani</span><span class="pr">1 500<small>DA</small></span><span class="ds">Riz basmati aux épices indiennes avec des légumes coupés en dés et parfumés au curry.</span></li>    <li><span class="nm">Chicken biryani</span><span class="pr">2 500<small>DA</small></span><span class="ds">Poulet désossé, mijoté avec du riz basmati aux épices indiennes et parfumé au curry.</span></li>    <li><span class="nm">Mutton biryani</span><span class="pr">2 700<small>DA</small></span><span class="ds">Morceaux de viande d&#39;agneau mijotés avec du riz basmati aux épices indiennes et parfumé au curry.</span></li>    <li><span class="nm">Steam rice</span><span class="pr">1 300<small>DA</small></span><span class="ds">Riz basmati cuit à la vapeur.</span></li>  </ul>
+</section><section class="mcat" id="m5" data-spy>
+  <h3><span>Végétarien</span></h3>
+  <ul class="mlist">    <li><span class="nm">Sauce curry</span><span class="pr">1 500<small>DA</small></span><span class="ds">Sauce curry contenant des épices indiennes (spécial Taj Mahal).</span></li>    <li><span class="nm">Butter grevy</span><span class="pr">1 600<small>DA</small></span><span class="ds">Sauce indienne à base de purée de tomate assaisonnée au beurre, à la crème fraîche et noix de cajou.</span></li>    <li><span class="nm">Mix vegetable</span><span class="pr">1 600<small>DA</small></span><span class="ds">Palette de légumes frais et de fromage coupé en dés à la sauce curry.</span></li>    <li><span class="nm">Aloo jeera</span><span class="pr">1 600<small>DA</small></span><span class="ds">Sauté de pomme de terre coupée en dés, aux graines de cumin à la façon indienne.</span></li>    <li><span class="nm">Channa masala</span><span class="pr">1 600<small>DA</small></span><span class="ds">Délicieux plat de pois chiches, parfumés aux épices exotiques.</span></li>    <li><span class="nm">Saag paneer</span><span class="pr">1 700<small>DA</small></span><span class="ds">Purée d&#39;épinards aux épices et fromage blanc fait maison.</span></li>    <li><span class="nm">Paneer lababdar</span><span class="pr">1 700<small>DA</small></span><span class="ds">Fromage blanc roussi au four d&#39;argile et préparé dans une sauce riche en épices exotiques.</span></li>    <li><span class="nm">Karahi paneer</span><span class="pr">1 700<small>DA</small></span><span class="ds">Fromage blanc cuit, préparé au poivron vert et tomates, parfumé aux épices exotiques.</span></li>    <li><span class="nm">Shahi paneer</span><span class="pr">1 700<small>DA</small></span><span class="ds">Fromage blanc fait maison, préparé dans une sauce tomate à la crème et au beurre.</span></li>    <li><span class="nm">Daal makhani</span><span class="pr">1 800<small>DA</small></span><span class="ds">Soupe épaisse de lentilles indiennes aux haricots rouges.</span></li>  </ul>
+</section><section class="mcat" id="m6" data-spy>
+  <h3><span>Pains indiens</span></h3>
+  <ul class="mlist">    <li><span class="nm">Tandoori roti</span><span class="pr">200<small>DA</small></span><span class="ds">Galette indienne de blé complet, cuite dans un four d&#39;argile.</span></li>    <li><span class="nm">Plain naan</span><span class="pr">250<small>DA</small></span><span class="ds">Galette indienne à pâte levée et aux graines de sésame cuite dans le four d&#39;argile.</span></li>    <li><span class="nm">Butter naan</span><span class="pr">350<small>DA</small></span><span class="ds">Galette à pâte levée cuite dans le four d&#39;argile et enduite de beurre.</span></li>    <li><span class="nm">Pudhina parantha</span><span class="pr">350<small>DA</small></span><span class="ds">Pain pétri avec de la menthe fraîche et cuit dans le four d&#39;argile.</span></li>    <li><span class="nm">Stuffed parantha</span><span class="pr">350<small>DA</small></span><span class="ds">Pain fourré à la pomme de terre et aux oignons et cuit dans le four d&#39;argile.</span></li>    <li><span class="nm">Paneer kulcha</span><span class="pr">400<small>DA</small></span><span class="ds">Pain indien fourré au fromage blanc et cuit dans le four d&#39;argile.</span></li>    <li><span class="nm">Onion kulcha</span><span class="pr">350<small>DA</small></span><span class="ds">Pain indien fourré aux oignons et cuit dans le four d&#39;argile.</span></li>    <li><span class="nm">Chilly parantha</span><span class="pr">350<small>DA</small></span><span class="ds">Pain indien à pâte pimentée cuit dans le four d&#39;argile.</span></li>    <li><span class="nm">Parantha</span><span class="pr">350<small>DA</small></span><span class="ds">Pain traditionnel aux fines herbes cuit dans le four d&#39;argile</span></li>    <li><span class="nm">Garlic naan</span><span class="pr">350<small>DA</small></span><span class="ds">Pain indien à l&#39;ail cuit dans le four d&#39;argile.</span></li>    <li><span class="nm">Cheese naan</span><span class="pr">500<small>DA</small></span></li>    <li><span class="nm">Keema naan</span><span class="pr">700<small>DA</small></span><span class="ds">Pain indien farci à la viande hachée et cuit dans le four d&#39;argile.</span></li>  </ul>
+</section><section class="mcat" id="m7" data-spy>
+  <h3><span>Desserts</span></h3>
+  <ul class="mlist">    <li><span class="nm">Kheer</span><span class="pr">700<small>DA</small></span></li>    <li><span class="nm">Gajar ka Halwa</span><span class="pr">700<small>DA</small></span></li>  </ul>
+</section></div><p class="note">Prix relevés en décembre 2026 sur l&#39;application de livraison Fast. Les prix en salle peuvent différer.</p></div>
+</section>
+
+<section class="visit" id="infos">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2c.6 2 2 3 2 4.5S17 8 16 8s-2-.5-2-1.5S15.4 4 16 2zM16 9c6 2 10 7 10 13H6c0-6 4-11 10-13zM5 24h22v3H5zM3 28h26v2H3z"/></svg>Nous rendre visite</span><h2 class="title">Chéraga, <em>route de Dely Brahim</em></h2></div>
+    <div class="vgrid">
+      <div class="panel rv"><h3>Horaires <span class="status" data-status><i></i><span>Horaires</span></span></h3><table class="hours"><tr data-d="1"><th scope="row">Lundi</th><td>11:30 – 23:30</td></tr><tr data-d="2"><th scope="row">Mardi</th><td>11:30 – 23:30</td></tr><tr data-d="3"><th scope="row">Mercredi</th><td>11:30 – 23:30</td></tr><tr data-d="4"><th scope="row">Jeudi</th><td>11:30 – 23:30</td></tr><tr data-d="5"><th scope="row">Vendredi</th><td>12:30 – 23:30</td></tr><tr data-d="6"><th scope="row">Samedi</th><td>11:30 – 23:30</td></tr><tr data-d="0"><th scope="row">Dimanche</th><td>11:30 – 23:30</td></tr></table></div>
+      <div class="panel rv" style="--d:90ms">
+        <h3>Adresse</h3>
+        <p class="addr"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>43 Route de Chéraga<small>Chéraga, Alger</small></span></p>
+        <div class="mapbox"><iframe class="map" loading="lazy" title="Carte : Taj Mahal Chéraga" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=TAJ%20MAHAL%20Ch%C3%A9raga%2C%2043%20Route%20de%20Ch%C3%A9raga%2C%20Alger&amp;z=16&amp;output=embed"></iframe></div>
+        <div class="row"><a class="btn b-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=TAJ%20MAHAL%20Ch%C3%A9raga%2C%2043%20Route%20de%20Ch%C3%A9raga%2C%20Alger" target="_blank" rel="noopener">Itinéraire <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-ghost" href="tel:+21323141034"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>023 14 10 34</a></div>
+      </div>
     </div>
-    <a class="btn" href="https://www.instagram.com/algiers.tajmahal/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8.2a5.4 5.4 0 0 0-1.5-3.8 5.5 5.5 0 0 0-3.8-1.5C15.1 2.8 8.9 2.8 7.4 2.9a5.5 5.5 0 0 0-3.8 1.5A5.5 5.5 0 0 0 2.1 8.2c-.1 1.5-.1 6.1 0 7.6a5.4 5.4 0 0 0 1.5 3.8 5.5 5.5 0 0 0 3.8 1.5c1.5.1 7.7.1 9.2 0a5.4 5.4 0 0 0 3.8-1.5 5.5 5.5 0 0 0 1.5-3.8c.1-1.5.1-6.1 0-7.6zm-2.2 9.4a3.1 3.1 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3.1 3.1 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3.1 3.1 0 0 1 6.7 5.3C7.9 4.8 10.7 4.9 12 4.9s4.1-.1 5.3.4A3.1 3.1 0 0 1 19 7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg>@algiers.tajmahal</a>
+    <div class="houses">
+      <div class="house cur rv"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2c.6 2 2 3 2 4.5S17 8 16 8s-2-.5-2-1.5S15.4 4 16 2zM16 9c6 2 10 7 10 13H6c0-6 4-11 10-13zM5 24h22v3H5zM3 28h26v2H3z"/></svg><div><b>Taj Mahal Chéraga</b><span>43 Route de Chéraga, Chéraga</span></div></div>
+      <div class="house rv" style="--d:80ms"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2c.6 2 2 3 2 4.5S17 8 16 8s-2-.5-2-1.5S15.4 4 16 2zM16 9c6 2 10 7 10 13H6c0-6 4-11 10-13zM5 24h22v3H5zM3 28h26v2H3z"/></svg><div><b>Taj Mahal Ben Aknoun</b><span>7 Rue Idir Toumi, Ben Aknoun</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ig">
+  <div class="wrap rv">
+    <div><h3>Le Taj Mahal sur Instagram</h3><p>Plats du moment, soirées et coulisses de la cuisine.</p></div>
+    <a class="btn b-ig" href="https://www.instagram.com/algiers.tajmahal/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>@algiers.tajmahal</a>
   </div>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>Taj Mahal · 43 Route de Chéraga, Chéraga, Alger</p>
-    <p style="margin-top:6px">Démo réalisée par <a href="https://eyadmahmoudi.github.io/" rel="noopener">ProgmaDZ</a></p>
-  </div>
-</footer>
-
-<nav class="bar" aria-label="Contact rapide">
-  <a class="btn call" href="tel:+21323141034"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
-  <a class="btn wa" href="https://wa.me/213657576737?text=Bonjour%20Taj%20Mahal%2C%20je%20souhaite%20r%C3%A9server%20une%20table%20%C3%A0%20Ch%C3%A9raga." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.79.97-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.69 2.23.75 3.03.63.49-.07 1.47-.6 1.68-1.18s.21-1.08.15-1.18-.23-.16-.48-.28z"/></svg>WhatsApp</a>
+<footer><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2c.6 2 2 3 2 4.5S17 8 16 8s-2-.5-2-1.5S15.4 4 16 2zM16 9c6 2 10 7 10 13H6c0-6 4-11 10-13zM5 24h22v3H5zM3 28h26v2H3z"/></svg>Taj Mahal</div>
+  <p>43 Route de Chéraga, Chéraga, Alger · <a href="tel:+21323141034">023 14 10 34</a></p>
+  <p class="credit">Démo réalisée par <a href="https://eyadmahmoudi.github.io/">ProgmaDZ</a> · illustrations génériques, non contractuelles</p>
+</div></footer>
+<nav class="qbar" aria-label="Contact rapide">
+  <a class="btn b-call" href="tel:+21323141034"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
+  <a class="btn b-wa" href="https://wa.me/213657576737?text=Bonjour%20Taj%20Mahal%2C%20je%20souhaite%20r%C3%A9server%20une%20table." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.79.97-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.69 2.23.75 3.03.63.49-.07 1.47-.6 1.68-1.18s.21-1.08.15-1.18-.23-.16-.48-.28z"/></svg>WhatsApp</a>
 </nav>
-
 <script>
-// tabs
-document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
-  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
-  document.querySelectorAll('.menu').forEach(function(x){x.classList.remove('on')});
-  b.classList.add('on');b.setAttribute('aria-selected','true');document.getElementById(b.dataset.t).classList.add('on');
-})});
-// sticky bar once hero buttons leave the screen
-(function(){var c=document.querySelector('.hero .cta');if(!('IntersectionObserver' in window)){document.body.classList.add('past');return}
-new IntersectionObserver(function(e){document.body.classList.toggle('past',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(c)})();
-// today + open now (Algiers time, UTC+1)
+document.documentElement.classList.remove('no-js');
 (function(){
+  /* reveal on scroll, once */
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  /* quick-contact bar once the hero CTA leaves the screen */
+  var cta=document.querySelector('[data-cta]');
+  if(cta&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(e){document.body.classList.toggle('past',!e[0].isIntersecting)}).observe(cta);
+  }
+
+  /* menu scroll-spy */
+  var links=[].slice.call(document.querySelectorAll('.mnav a'));
+  var bar=document.querySelector('.mnav ul');
+  function setOn(id){links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on&&bar){bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}})}
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setOn(e.target.id)})},{rootMargin:'-30% 0px -60% 0px'});
+    [].forEach.call(document.querySelectorAll('[data-spy]'),function(s){spy.observe(s)});
+  }
+
+  /* open now, Algiers time (UTC+1, no DST) */
   var H=[[[690, 1410]], [[690, 1410]], [[690, 1410]], [[690, 1410]], [[750, 1410]], [[690, 1410]], [[690, 1410]]];
   var now=new Date(Date.now()+(60+new Date().getTimezoneOffset())*60000);
-  var d=now.getDay(),m=now.getHours()*60+now.getMinutes();
-  var row=document.querySelector('tr[data-d="'+d+'"]');if(row)row.classList.add('today');
-  var idx=(d+6)%7,open=false;(H[idx]||[]).forEach(function(s){var a=s[0],b=s[1];if(b<=a)b+=1440;if(m>=a&&m<b)open=true});
-  var el=document.getElementById('open');el.classList.toggle('yes',open);
-  el.querySelector('span').textContent=open?'Ouvert maintenant':'Fermé pour le moment';
+  var d=now.getDay(),m=now.getHours()*60+now.getMinutes(),prev=(d+6)%7;
+  var row=document.querySelector('.hours tr[data-d="'+d+'"]');if(row)row.classList.add('today');
+  function within(dayIdx,min){return (H[dayIdx]||[]).some(function(s){var a=s[0],b=s[1]<=s[0]?s[1]+1440:s[1];return min>=a&&min<b})}
+  var idx=(d+6)%7, pidx=(prev+6)%7;
+  var open=within(idx,m)||within(pidx,m+1440);
+  [].forEach.call(document.querySelectorAll('[data-status]'),function(el){
+    el.classList.toggle('open',open);
+    el.querySelector('span').textContent=open?'Ouvert maintenant':'Fermé pour le moment';
+  });
 })();
 </script>
 </body>
