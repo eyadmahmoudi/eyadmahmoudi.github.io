@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WestBurger assistant de commande</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4efe8,#121110);--ink:light-dark(#1d1a17,#f1ece6);--mute:light-dark(#6d655c,#a59c92);
+  --char:#201d1b;--org:#f08a1c;--org2:#ffb35c;
+  --chat:light-dark(#ffffff,#000000);--line:light-dark(#e6e1db,#262626);--in:light-dark(#efefef,#262626);--inInk:light-dark(#111,#f5f5f5);
+  --chip:light-dark(#ffffff,#121212);--chipLine:light-dark(#dbdbdb,#363636);--blue:#3d6bf5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,.ex:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:40px;max-width:1180px;margin:0 auto;padding:32px 24px;min-height:100dvh;align-items:center}
+/* pitch panel */
+.side{background:var(--char);color:#f6efe7;border-radius:28px;padding:36px 36px 30px;position:relative;overflow:hidden}
+.side::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:34px solid var(--org);opacity:.9}
+.kick{font-size:14px;color:var(--org2);font-weight:600;margin:0 0 14px;position:relative}
+.side h1{font:600 clamp(34px,4.4vw,50px)/1.05 Oswald,Impact,sans-serif;margin:0 0 16px;letter-spacing:.2px;position:relative;max-width:12ch}
+.side p{margin:0 0 18px;color:#e2d8cd;max-width:52ch}
+.side h2{font:500 20px/1.2 Oswald,sans-serif;margin:26px 0 10px;color:var(--org2)}
+.exs{display:flex;flex-wrap:wrap;gap:8px}
+.ex{background:#2f2a27;border:1px solid #4a423c;color:#fff;border-radius:999px;padding:10px 14px;font-size:15px;min-height:44px;text-align:start}
+.ex:hover{border-color:var(--org)}
+.ticket{margin-top:8px;background:#fbf6ef;color:#1d1a17;border-radius:14px;padding:16px 18px;font-size:15px;box-shadow:0 10px 0 -4px #3a342f}
+.ticket .tt{display:flex;justify-content:space-between;gap:10px;font:600 17px/1.2 Oswald,sans-serif;margin-bottom:8px}
+.ticket .st{color:#1f8a4c;font:600 13px Inter,sans-serif;align-self:center}
+.ticket ul{list-style:none;padding:0;margin:0 0 8px;border-top:1px dashed #c9bcae}
+.ticket li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #c9bcae}
+.ticket .tot{display:flex;justify-content:space-between;font-weight:600;font-size:17px;margin:8px 0}
+.ticket .who{color:#5b5148;font-size:14px}
+.ticket .empty{color:#6d655c;margin:0}
+.fine{font-size:13px;color:#b9ad9f;margin:20px 0 0}
+/* phone */
+.phone{background:var(--chat);border:1px solid var(--line);border-radius:30px;height:min(820px,calc(100dvh - 64px));display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.top{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--char);color:#fff;font:600 13px/1 Oswald,sans-serif;letter-spacing:.3px;box-shadow:0 0 0 2px var(--chat),0 0 0 4px var(--org)}
+.av.sm{width:28px;height:28px;font-size:10px;box-shadow:none;align-self:flex-end}
+.who1{flex:1}.who1 b{display:block;font-size:16px}.who1 span{font-size:13px;color:var(--mute)}
+.reset{background:none;border:1px solid var(--chipLine);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font-size:14px}
+.log{flex:1;overflow-y:auto;padding:16px 12px 8px;display:flex;flex-direction:column;gap:3px;overscroll-behavior:contain}
+.intro{text-align:center;padding:14px 0 22px;color:var(--mute);font-size:14px}
+.intro .av{width:84px;height:84px;font-size:22px;margin:0 auto 10px}
+.intro b{display:block;color:var(--ink);font-size:18px}
+.row{display:flex;gap:8px;align-items:flex-end}
+.row.me{justify-content:flex-end}
+.row.bot .av.sm{visibility:hidden}.row.bot.last .av.sm{visibility:visible}
+.b{max-width:78%;padding:9px 14px;border-radius:22px;white-space:pre-line;overflow-wrap:anywhere;font-size:15.5px;line-height:1.4}
+.bot .b{background:var(--in);color:var(--inInk)}
+.me .b{background:linear-gradient(135deg,#7b3ff2,#3d6bf5);color:#fff}
+.row+.row.me,.row+.row.bot{margin-top:0}
+.row.me+.row.bot,.row.bot+.row.me{margin-top:10px}
+.b[dir=rtl]{text-align:right}
+.typing .b{display:flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:var(--chip);color:var(--ink);border:1px solid var(--chipLine);border-radius:999px;padding:0 14px;min-height:38px;font-size:14px;font-weight:500}
+.chips button:hover{border-color:var(--blue);color:var(--blue)}
+form{display:flex;gap:8px;align-items:center;margin:6px 12px 12px;border:1px solid var(--chipLine);border-radius:24px;padding:4px 6px 4px 16px}
+form input{flex:1;border:0;background:transparent;color:var(--ink);font:16px Inter,system-ui,sans-serif;min-height:40px;outline:none}
+form button{background:none;border:0;color:var(--blue);font-weight:600;min-height:40px;padding:0 10px}
+form button:disabled{opacity:.35}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+  .phone{order:-1;border-radius:0;border:0;height:100dvh}
+  .side{border-radius:0;padding:28px 20px 34px}
+}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="side" aria-label="À propos de la démo">
+    <p class="kick">Démo préparée pour WestBurger par ProgmaDZ</p>
+    <h1>Votre assistant de commande en DM</h1>
+    <p>Il répond à chaque client sur Instagram, en français ou en darija, avec votre menu et vos prix. Il construit la commande, calcule le total et demande le nom, l'adresse et le téléphone. Vous recevez la commande complète, prête à préparer.</p>
+    <h2>Essayez ces messages</h2>
+    <div class="exs" id="exs"></div>
+    <h2>Ce que vous recevez</h2>
+    <div class="ticket" id="ticket" aria-live="polite"><p class="empty">Confirmez une commande dans le chat : elle s'affiche ici comme un bon de cuisine.</p></div>
+    <p class="fine">Démo : aucune commande n'est envoyée et rien n'est enregistré. Les frais de livraison et les horaires détaillés restent à compléter avec vous.</p>
+  </section>
+
+  <section class="phone" aria-label="Conversation avec WestBurger">
+    <div class="top">
+      <div class="av" aria-hidden="true">WB</div>
+      <div class="who1"><b>WestBurger</b><span>Répond tout de suite</span></div>
+      <button class="reset" id="reset" type="button">Recommencer</button>
+    </div>
+    <div class="log" id="log" aria-live="polite">
+      <div class="intro"><div class="av" aria-hidden="true">WEST<br>BURGER</div><b>WestBurger</b>westburger21 · Restaurant · Skikda</div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <form id="f" autocomplete="off">
+      <input id="msg" name="msg" placeholder="Votre message…" aria-label="Votre message" enterkeyhint="send">
+      <button id="send" type="submit" disabled>Envoyer</button>
+    </form>
+  </section>
+</main>
+<script>
+/* WestBurger demo order assistant. Rule-based engine, no network.
+   Menu read from WestBurger's own menu photos. Prices in DA. */
+(function (root) {
+  'use strict';
+
+  /* ---------- Menu ---------- */
+  const PIZZAS = [
+    ['pizzarita', 'Pizzarita', 450, 'sauce tomate, mozzarella'],
+    ['pizzaroni', 'Pizzaroni', 600, 'sauce tomate, mozzarella, pepperoni'],
+    ['pizzapignons', 'Pizzapignons', 600, 'sauce tomate, mozzarella, champignons'],
+    ['pizztuna', 'Pizztuna', 650, 'sauce tomate, mozzarella, thon'],
+    ['pizzeto', 'Pizzeto', 600, 'sauce pesto, mozzarella, noix'],
+    ['pizzomage', 'Pizzomage', 700, 'sauce fromagère, mozzarella, camembert, fromage fondu'],
+    ['pizziande', 'Pizziande', 650, 'sauce tomate, mozzarella, viande hachée'],
+    ['pizzoulet', 'Pizzoulet', 600, 'sauce tomate, mozzarella, escalope de poulet'],
+    ['pizzvette', 'Pizzvette', 800, 'bisque de crevettes, mozzarella, crevettes'],
+    ['pizzetarien', 'Pizzétarien', 600, 'sauce tomate, mozzarella, légumes grillés'],
+    ['pizzaveg', 'Pizzaveg', 600, 'sauce tomate, légumes grillés, champignons']
+  ];
+  const BURGERS = [
+    ['cosmic', 'Cosmic', 500, 'fromage fondu, steak haché, salade, oeuf'],
+    ['dolores', 'Dolores', 500, 'camembert, steak haché, salade, oeuf'],
+    ['omega', 'Omega', 500, 'gruyère, steak haché, salade, oeuf'],
+    ['daenerys', 'Daenerys', 550, 'roquefort, steak haché, salade, oeuf'],
+    ['ivern', 'Ivern', 550, 'champignon, fromage ail et fines herbes, steak haché, salade, oeuf'],
+    ['galio', 'Galio', 500, 'chicken tenders'],
+    ['fromagio', 'Fromagio', 650, 'gruyère, camembert, fromage fondu, steak haché, oeuf'],
+    ['gragas', 'Gragas', 700, '2 fromages au choix, 2 steaks hachés, salade, oeuf']
+  ];
+  const SMASH = { double: 600, triple: 850, quadruple: 1100 };
+  const TACOS = { poulet: 500, viande: 550, abat: 550, merguez: 550, crispy: 550 };
+  const POUTINE = {
+    poulet: [500, 700], abat: [550, 750], viande: [550, 750],
+    merguez: [550, 750], tenders: [600, 800], crevette: [750, 950]
+  };
+  const BANKAI = { poulet: 700, viande: 800, abat: 800 };
+  const SANDWICH = { poulet: 600, viande: 650 };
+  const PANINI_MEATS = ['poulet', 'abat', 'viande'];
+  const PANINI_CHEESES = ['fondu', 'camembert', 'gruyere'];
+  const paniniPrice = (c, m) => (c === 'fondu' && m === 'poulet' ? 250 : 300);
+  const SINGLES = {
+    galiofc: ['Galio FC (tenders + frites)', 600, 'classiques'],
+    fishchips: ['Fish and chips', 850, 'classiques'],
+    fishburger: ['Fishburger', 500, 'burgers'],
+    panini3f: ['Panini 3 fromages + frites', 300, 'panini']
+  };
+
+  const INFO = {
+    city: 'Skikda',
+    street: 'rue Passerieu',
+    phone: '0658539166',
+    deliveryUntil: '00h',
+    fridayOpen: '17h'
+  };
+
+  /* ---------- Text helpers ---------- */
+  const AR = /[\u0600-\u06FF]/;
+  function norm(s) {
+    return String(s || '')
+      .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x660))
+      .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x6F0))
+      .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ڨ/g, 'ق').replace(/ڤ/g, 'ف')
+      .replace(/['’`]/g, ' ')
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function findAll(t, kw, pref) {
+    // Spans of kw in t. Long keywords match as substrings; short ones need
+    // word edges (food words in Arabic may carry a prefix like ب, و, ال).
+    const out = [];
+    const ar = AR.test(kw);
+    const loose = ar ? kw.length >= 4 : kw.length >= 6;
+    const re = loose ? new RegExp(esc(kw), 'g')
+      : new RegExp('(^|\\s)' + (ar && pref ? '(?:و|ب|ال|بال|وال|ف|فال|لل)?' : '') + esc(kw) + '(?=\\s|$)', 'g');
+    let m;
+    while ((m = re.exec(t))) {
+      const start = m.index + m[0].length - kw.length;
+      out.push([start, start + kw.length]);
+      if (re.lastIndex === m.index) re.lastIndex++;
+    }
+    return out;
+  }
+  const has = (t, list, pref) => list.some(k => findAll(t, k, pref).length > 0);
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + ' DA';
+
+  /* ---------- Vocabulary ---------- */
+  const V = {
+    poulet: ['poulet', 'poulets', 'escalope', 'escalop', 'scalope', 'chicken', 'djaj', 'djej', 'dajaj', 'دجاج', 'اسكالوب', 'سكالوب', 'بولي'],
+    viande: ['viande', 'viandes', 'viand', 'beef', 'meat', 'minced', 'l7am', 'lham', 'lhem', 'l7em', 'hachee', 'hache', 'kefta', 'لحم', 'فياند', 'كفتة'],
+    abat: ['abat', 'abats', 'ابا', 'اباط', 'ابات', 'عبات'],
+    merguez: ['merguez', 'merguaz', 'mergez', 'merguez', 'مرقاز', 'مرقيز', 'مركاز', 'مرغاز'],
+    crispy: ['crispy', 'crispi', 'krispy', 'كريسبي'],
+    tenders: ['tenders', 'tender', 'tendres', 'tendre', 'tandar', 'tandars', 'تندرز', 'تندر'],
+    crevette: ['crevette', 'crevettes', 'shrimp', 'shrimps', 'prawn', 'prawns', 'crevete', 'crvette', 'gambas', 'كروفات', 'كروفيت', 'قمبري', 'جمبري', 'كروفيط'],
+    fondu: ['fondu', 'fromage fondu', 'فوندو'],
+    camembert: ['camembert', 'camambert', 'kamambir', 'كاممبير', 'كامومبير', 'كاممبار', 'كامامبير'],
+    gruyere: ['gruyere', 'gruyer', 'gruiere', 'غرويار', 'قرويار', 'غروير'],
+    gratine: ['gratine', 'gratinee', 'gratin', 'gratinne', 'fromage', 'cheese', 'cheesy', 'jben', 'جبن', 'فروماج', 'غراتيني', 'قراتيني', 'غراتان', 'قراتان'],
+    mixte: ['mixte', 'mixt', 'mix', 'ميكست', 'ميكس'],
+    xl: ['xl', 'x l', 'grand', 'grande', 'kbir', 'kbira', 'كبير', 'كبيرة'],
+    l: ['l', 'large', 'normal', 'normale', 'petit', 'petite', 'sghir', 'sghira', 'صغير', 'صغيرة', 'نورمال'],
+    double: ['double', 'doubl', 'dobl', 'دوبل'],
+    triple: ['triple', 'tripl', 'تريبل', 'تريبل'],
+    quadruple: ['quadruple', 'quadrible', 'quadriple', 'quad', 'كوادريبل', 'كوادروبل']
+  };
+  const PIZZA_ING = [
+    ['pizzvette', V.crevette],
+    ['pizztuna', ['thon', 'ton', 'tuna', 'tonn', 'تون', 'تونة', 'تونا']],
+    ['pizziande', V.viande],
+    ['pizzoulet', V.poulet],
+    ['pizzaroni', ['pepperoni', 'peperoni', 'pepironi', 'pepperonni', 'بيبروني']],
+    ['pizzeto', ['pesto', 'noix', 'بيستو']],
+    ['pizzomage', ['fromage', 'fromages', 'fromagere', '4 fromages', 'جبن', 'فروماج']],
+    ['pizzaveg', ['veg', 'vege', 'vegan']],
+    ['pizzetarien', ['vegetarien', 'vegetarienne', 'legume', 'legumes', 'خضرة', 'خضار']],
+    ['pizzapignons', ['champignon', 'champignons', 'champi', 'شومبينيون', 'فطر', 'شامبينيون']],
+    ['pizzarita', ['margherita', 'margarita', 'marguerite', 'marguerita', 'simple', 'normal', 'normale', 'nature', 'mozzarella', 'مارغريتا']]
+  ];
+
+  // keyword -> occurrence type. Longest keywords are matched first and masked.
+  const KW = [];
+  const addKw = (type, words) => words.forEach(w => KW.push([norm(w), type]));
+  addKw('smash:double', ['double smash', 'smash double', 'دوبل سماش']);
+  addKw('smash:triple', ['triple smash', 'smash triple', 'تريبل سماش']);
+  addKw('smash:quadruple', ['quadruple smash', 'quadrible smash', 'smash quadruple', 'smash quadrible']);
+  addKw('fam:smash', ['smash', 'smash burger', 'smashs', 'smach', 'smatch', 'smache', 'سماش']);
+  addKw('single:fishburger', ['fish burger', 'fishburger', 'فيش برغر', 'فيش برقر']);
+  addKw('single:fishchips', ['fish and chips', 'fish n chips', 'fish chips', 'fish an chips', 'فيش اند شيبس', 'فيش شيبس']);
+  addKw('single:galiofc', ['galio fc', 'galiofc', 'galio f c', 'assiette tenders', 'tenders frites', 'tenders + frites', 'قاليو اف سي']);
+  addKw('single:panini3f', ['panini 3 fromages', '3 fromages', 'trois fromages', '3 fromage', 'بانيني 3 فروماج']);
+  PIZZAS.forEach(p => addKw('pizza:' + p[0], [p[0], p[1]]));
+  addKw('pizza:pizzetarien', ['pizzetarien', 'pizzaterien']);
+  addKw('pizza:pizztuna', ['pizzatuna', 'pizza tuna']);
+  BURGERS.forEach(b => addKw('burger:' + b[0], [b[0]]));
+  addKw('burger:cosmic', ['cosmique', 'cosmik', 'كوزميك', 'كوسميك']);
+  addKw('burger:daenerys', ['denerys', 'daeneris', 'deneris', 'daenaris', 'دينيريس']);
+  addKw('burger:fromagio', ['fromagio burger', 'فروماجيو']);
+  addKw('burger:galio', ['قاليو', 'غاليو']);
+  addKw('burger:gragas', ['قراقاس', 'غراغاس']);
+  addKw('burger:omega', ['اوميقا', 'اوميغا']);
+  addKw('burger:dolores', ['دولوريس']);
+  addKw('burger:ivern', ['ايفرن']);
+  addKw('fam:tacos', ['tacos', 'taco', 'tacoss', 'takos', 'طاكوس', 'تاكوس']);
+  addKw('fam:poutine', ['fake poutine', 'poutine', 'poutines', 'poutin', 'putine', 'بوتين']);
+  addKw('fam:panini', ['panini', 'paninis', 'panni', 'paninni', 'pannini', 'panine', 'bannini', 'بانيني']);
+  addKw('fam:bankai', ['bankai', 'bankay', 'banka', 'بانكاي']);
+  addKw('fam:sandwich', ['sandwich', 'sandwitch', 'sandwiches', 'sandwech', 'sandouich', 'sandwish', 'سندويتش', 'سندويش', 'صندويتش', 'صندويش']);
+  addKw('fam:burger', ['burger', 'burgers', 'burgr', 'cheeseburger', 'cheese burger', 'hamburger', 'hamburgers', 'cheeseburgers', 'برغر', 'برقر', 'برجر', 'بورغر']);
+  addKw('fam:pizza', ['pizza', 'pizzas', 'pitza', 'piza', 'بيتزا', 'بيزا', 'بيتza']);
+  KW.sort((a, b) => b[0].length - a[0].length);
+
+  const NUMS = [
+    [1, ['1', 'un', 'une', 'one', 'a', 'an', 'wa7ed', 'wahed', 'wahd', 'wa7da', 'wahda', 'واحد', 'وحدة', 'واحدة']],
+    [2, ['2', 'deux', 'two', 'zouj', 'zoudj', 'zoj', 'zouja', 'juj', 'زوج', 'جوج']],
+    [3, ['3', 'trois', 'three', 'tlata', 'tlatha', 'ثلاثة', 'تلاتة', 'ثلاث', 'تلاثة']],
+    [4, ['4', 'quatre', 'four', 'rab3a', 'arba', 'arb3a', 'اربعة', 'ربعة']],
+    [5, ['5', 'cinq', 'five', 'khamsa', 'خمسة']],
+    [6, ['6', 'six', 'setta', 'ستة']],
+    [7, ['7', 'sept', 'sab3a', 'سبعة']],
+    [8, ['8', 'huit', 'tmanya', 'ثمانية']],
+    [9, ['9', 'neuf', 'tes3a', 'تسعة']],
+    [10, ['10', 'dix', 'dizaine', '3achra', 'ten', 'عشرة']],
+    [12, ['douzaine', 'dozen']]
+  ];
+  function lastNumber(win) {
+    const toks = win.trim().split(' ').filter(Boolean).slice(-3).reverse();
+    for (const tk of toks) {
+      if (/^\d+$/.test(tk)) { const n = +tk; if (n > 0 && n < 1e7) return n; }
+      for (const [n, ws] of NUMS) if (ws.includes(tk)) return n;
+      if (/^\d+$/.test(tk.replace(/x$/, '')) && tk.endsWith('x')) return +tk.slice(0, -1);
+    }
+    return 0;
+  }
+
+  const W = {
+    price: ['shhal', 'b9adach', 'bqadach', 'b9edach', 'bch7al', 'combien', 'prix', 'tarif', 'coute', 'chhal', 'ch7al', 'chehal', 'chhel', 'bch7al', 'bchhal', 'bechhal', 'b9edach', '9edach', 'qadach', 'bqadach', 'how much', 'price', 'prices', 'cost', 'بشحال', 'شحال', 'قداش', 'بقداش', 'السعر', 'الثمن', 'سعر', 'كم سعر', 'بكم'],
+    menu: ['menu', 'carte', 'la carte', 'el menu', 'lmenu', 'l menu', 'what do you have', 'what do you sell', 'منيو', 'المنيو', 'القائمة', 'قائمة الطعام', 'ماذا لديكم', 'wach 3andkom', 'wach andkom', 'chnou kayen', 'wach kayen', 'واش عندكم', 'واش كاين', 'شنو كاين'],
+    wait: ['combien de temps', 'ca prend combien', 'temps d attente', 'temps de livraison', 'delai', 'quand pret', 'quand c est pret', 'c est quand pret', 'quand est ce que', 'dans combien', 'quand ca arrive', 'ch7al twa9et', 'chhal twa9et', 'ch7al ttawel', 'chhal ttawel', 'wa9tach twasel', 'wa9tach tewsel', 'wa9tach tkoun', 'wa9tach toslha', 'how long', 'waiting time', 'when will', 'how much time', 'قداش تطول', 'قداش يطول', 'وقتاش توصل', 'وقتاش تكون', 'كم من الوقت', 'متى تصل', 'وقت التوصيل', 'وقت الانتظار', 'متى يصل'],
+    pay: ['paye', 'payes', 'paie', 'payable', 'khlass', 'dfa3', 'payer', 'paiement', 'payement', 'acceptez la carte', 'accepte la carte', 'par carte', 'carte bancaire', 'carte cib', 'cib', 'edahabia', 'dahabia', 'baridimob', 'baridi mob', 'cash', 'espece', 'especes', 'ccp', 'nkhalas', 'nkhales', 'nkhelles', 'nkhalass', 'pay', 'payment', 'card', 'الدفع', 'ندفع', 'نخلص', 'بطاقة', 'الذهبية', 'كاش', 'بريدي موب'],
+    delivery: ['livraison', 'livrer', 'livrez', 'livre', 'livreur', 'delivery', 'deliver', 'tawsil', 'twasel', 'twaslou', 'twaslo', 'توصيل', 'توصلو', 'توصلوا', 'توصلون', 'ليفريزون', 'تليفري', 'تليفريو'],
+    hours: ['horaire', 'horaires', 'heure', 'ouvert', 'ouverte', 'ouvre', 'ouvrez', 'ferme', 'fermez', 'fermeture', 'wa9tach', 'waqtach', 'wektah', 'wa9tah', 'm7loul', 'mahloul', 'm7loulin', 'tsakrou', 'tsekrou', 'tsakro', 'tsakrouh', 't7ellou', 'open', 'close', 'closing', 'opening', 'hours', 'what time', 'وقتاش', 'محلول', 'محلولين', 'تحلو', 'تغلقو', 'تسكرو', 'الوقت', 'أوقات', 'اوقات', 'ساعات', 'تفتحون', 'تغلقون', 'متى تفتح', 'حتى متى', 'لوقتاش', 'مفتوح'],
+    address: ['maps', 'google maps', 'map', 'gps', 'adresse', 'adress', 'ou etes vous', 'ou vous etes', 'vous etes ou', 'c est ou', 'cest ou', 'ou se trouve', 'ou vous trouvez', 'ou est le restaurant', 'ou etes', 't es ou', 'localisation', 'emplacement', 'win rakom', 'win rakoum', 'fin rakom', 'fin rakoum', 'win kaynin', 'win jaya', 'fin jaya', 'where are you', 'where is', 'location', 'وين راكم', 'وين كاينين', 'وين جاية', 'العنوان', 'عنوان', 'لادريس', 'أين', 'اين', 'موقعكم', 'بلاصتكم'],
+    phone: ['parler a quelqu', 'quelqu un', 'un humain', 'une personne', 'appelle moi', 'appelez moi', 'rappelez', 'me rappeler', '3ayetli', '3aytli', 'aytli', 'nahder m3a', 'call me', 'talk to someone', 'عيطلي', 'نهدر مع', 'numero', 'telephone', 'tel', 'whatsapp', 'watsap', 'whatsap', 'appeler', 'nemrou', 'nmra', 'phone number', 'call you', 'الرقم', 'رقم', 'نومرو', 'واتساب', 'هاتف'],
+    drink: ['boisson', 'boissons', 'coca', 'cocacola', 'coca cola', 'cola', 'pepsi', 'fanta', 'sprite', 'jus', 'eau', 'soda', 'limonade', 'gazouz', 'gazoz', 'hamoud', 'selecto', 'drink', 'drinks', 'water', 'juice', 'مشروب', 'مشروبات', 'قازوز', 'كوكا', 'عصير', 'ماء', 'مياه', 'حمود'],
+    promo: ['promo', 'promos', 'promotion', 'reduction', 'remise', 'code promo', 'offre', 'solde', 'discount', 'تخفيض', 'برومو', 'عرض'],
+    allergy: ['allergie', 'allergique', 'allergies', 'gluten', 'arachide', 'arachides', 'cacahuete', 'lactose', 'intolerant', 'intolerance', 'allergy', 'allergic', 'peanut', 'peanuts', 'حساسية', 'غلوتين'],
+    veg: ['vegetarien', 'vegetarienne', 'vegetariens', 'vegan', 'vegetalien', 'sans viande', 'bla l7am', 'vegetarian', 'no meat', 'نباتي', 'بلا لحم', 'بدون لحم'],
+    bye: ['bslama', 'beslama', 'b slama', 'au revoir', 'bonne nuit', 'bonne soiree', 'a plus', 'bye', 'goodbye', 'good night', 'see you', 'مع السلامة', 'تصبح على خير', 'بالسلامة'],
+    hold: ['attends', 'attendez', 'je reviens', 'un instant', 'une minute', '2 min', 'deux minutes', 'peut etre', 'maybe', 'wait', 'hold on', 'later', 'plus tard', 'stenna', 'sber', 'شوية', 'استنى', 'نشوف', 'nchouf', 'ba3d'],
+    fine: ['hmdlh', 'hmdl', 'hamdlh', 'hamdoullah', 'hamdoulah', 'hamdoulilah', 'hamdolah', 'hamdullah', 'lhamdoulah', 'lhamdoullah', 'l7amdoulah', 'l7amdoullah', 'el hamdoulilah', 'alhamdulillah', 'alhamdoulillah', 'hamdo', 'hmd', 'labas', 'la bas', 'labes', 'bien', 'tres bien', 'bien merci', 'super', 'nickel', 'impec', 'cv', 'ca va', 'mli7', 'mlih', 'bikhir', 'b5ir', 'bkhir', 'ghaya', 'chabba', 'fine', 'good', 'great', 'not bad', 'all good', 'الحمد لله', 'الحمدلله', 'حمدلله', 'لاباس', 'بخير', 'مليح', 'هايل', 'الحمد'],
+    notwell: ['pas trop', 'pas bien', 'pas terrible', 'bof', 'moyen', 'fatigue', 'fatiguee', 'malade', 'mouch mlih', 'machi mlih', 'mechi mlih', 'ta3ban', 'ta3bana', 'mrid', 'not good', 'not great', 'not well', 'meh', 'tired', 'sick', 'ماشي مليح', 'تعبان', 'تعبانة', 'مريض', 'مقلق'],
+    inshallah: ['inshallah', 'inchallah', 'nchallah', 'nchalah', 'inchalah', 'insha allah', 'in sha allah', 'ان شاء الله', 'إن شاء الله', 'انشاء الله', 'نشالله', 'إنشاء الله'],
+    halal: ['halal', '7lal', 'hlal', 'porc', 'haram', 'حلال', 'حرام'],
+    spicy: ['piquant', 'piquante', 'pimente', 'pimentee', 'harissa', 'epice', 'epicee', '7ar', 'spicy', 'حار', 'حارة', 'هريسة', 'فلفل'],
+    fish: ['poisson', 'poissons', 'fruits de mer', 'hout', '7out', 'seafood', 'fish', 'حوت', 'سمك', 'السمك'],
+    dessert: ['dessert', 'desserts', 'gateau', 'gateaux', 'glace', 'tiramisu', 'crepe', 'crepes', 'sucre', 'حلوى', 'حلويات', 'تحلية', 'كريب'],
+    fries: ['frite', 'frites', 'fries', 'chips', 'frit', 'french fries', 'بطاطا', 'فريت', 'فريتس'],
+    identity: ['robot', 'bot', 'humain', 'human', 'qui es tu', 't es qui', 'tu es qui', 'vous etes qui', 'who are you', 'are you real', 'ia', 'intelligence artificielle', 'chkoun nta', 'chkon nta', 'chkoun enta', 'شكون نتا', 'شكون انت', 'من انت', 'روبوت'],
+    smalltalk: ['ca va', 'cava', 'cv', 'sava', 'sa va', 'ca va ou quoi', 'comment ca va', 'comment vas tu', 'comment allez vous', 'vous allez bien', 'tu vas bien', 'labes', 'labess', 'labas alik', 'labas 3lik', 'kirakom', 'wach raki', 'wach rakom', 'kifach rakom', 'kifah rak', 'how r u', 'how are u', 'hru', 'wassup', 'whats up', 'what s up', 'كيفاش راك', 'لاباس عليك', 'شخبارك', 'كيف الحال', 'واش راكم', 'كيراكم', 'labas', 'la bas', 'kifech rak', 'kifach rak', 'kirak', 'ki rak', 'wach rak', 'kirakom', 'how are you', 'كيراك', 'كي راك', 'لاباس', 'واش راك', 'كيف حالك'],
+    insult: ['nul', 'nulle', 'con', 'connard', 'idiot', 'idiote', 'debile', 'merde', 'bhim', '7mar', 'hmar', 'kelb', 'zebi', 'nik', 'tfou', 'stupid', 'fuck', 'shit', 'حمار', 'كلب', 'بهيم', 'تفو', 'يلعن', 'زبي'],
+    group: ['personnes', 'famille', 'groupe', 'pour nous tous', 'people', 'persons', 'family', 'group', 'nfar', 'أشخاص', 'اشخاص', 'عايلة', 'عائلة', 'جماعة', 'انفار'],
+    cheap: ['moins cher', 'pas cher', 'cheapest', 'cheap', 'budget', 'rkhis', 'arkhes', 'rkhisa', 'أرخص', 'ارخص', 'رخيص'],
+    recommend: ['conseille', 'conseiller', 'conseil', 'conseillez', 'recommande', 'recommandez', 'recommandation', 'suggere', 'suggestion', 'populaire', 'meilleur', 'meilleure', 'moins cher', 'pas cher', 'le plus vendu', 'specialite', 'specialites', 'je sais pas', 'sais pas', 'ne sais pas', 'j sais pas', 'nas7ni', 'tnas7ni', 'tnasa7ni', 'wach mlih', 'wach a7sen', 'wach ahsen', 'a7sen haja', 'ma3labalich', 'ma nedrich', 'recommend', 'suggest', 'popular', 'cheapest', 'cheap', 'best', 'i don t know', 'dunno', 'شنو تنصحني', 'واش تنصحني', 'نصيحة', 'تنصحني', 'الأفضل', 'الافضل', 'أرخص', 'ارخص', 'واش احسن', 'ما علاباليش', 'ما نعرفش', 'لا أعرف', 'لا اعرف'],
+    cancel: ['annule', 'annuler', 'annulez', 'annulation', 'cancel', 'laisse tomber', 'oublie', 'blach', 'nkansli', 'kansli', 'ilghi', 'الغي', 'ألغي', 'نلغي', 'إلغاء', 'الغاء', 'ما نحبش'],
+    change: ['en fait', 'plutot', 'mets', 'mettez', 'mettre', 'change', 'changer', 'changez', 'remplace', 'remplacer', 'au lieu', 'finalement', 'modifie', 'instead', 'actually', 'make it', 'rather', 'badel', 'baddel', 'bedel', 'khalliha', 'khliha', 'dirha', 'dirli', 'بدل', 'بدلها', 'خليها', 'بلاصة', 'عوض', 'ديرها', 'ديرلي'],
+    addOpt: ['ajoute', 'ajouter', 'rajoute', 'rajouter', 'avec', 'zid', 'zidli', 'add', 'with', 'زيد', 'زيدلي'],
+    greet: ['bjr', 'bsr', 'bonjr', 'slt', 'salaam', 'salamo alaykom', 'salam alaykoum', 'salam 3likom', 'salam alikom', 'sbah lkhir', 'sba7 lkhir', 'sbah el khir', 'msa lkhir', 'masa lkhir', 'msa el khir', 'ahlan', 'marhba', 'hii', 'heyy', 'yo', 'wesh', 'wech', 'slt', 'salem', 'cc', 'salam', 'slm', 'salut', 'bonjour', 'bonsoir', 'hello', 'hi', 'hey', 'cc', 'coucou', 'good evening', 'good morning', 'salam alikoum', 'salam aleykoum', 'assalamu alaikum', 'السلام', 'سلام', 'صحة', 'مرحبا', 'أهلا', 'اهلا', 'مساء الخير', 'صباح الخير'],
+    thanks: ['mrc', 'merciii', 'mercii', 'mrci', 'sahit', 'sa7it', 'saha', 'y3tik sa7a', 'ya3tik saha', 'yaatik saha', 'tnx', 'tks', 'صحيت', 'merci', 'saha', 'sa7a', 'yaatik saha', 'ya3tik sa7a', 'thanks', 'thank you', 'thx', 'ty', 'يعطيك الصحة', 'شكرا', 'بارك الله', 'جزاك الله'],
+    done: ['c est tout', 'c tout', 'cest tout', 'ce sera tout', 'ca sera tout', 'ca ira', 'rien d autre', 'rien dautre', 'c bon', 'c est bon', 'cest bon', 'terminer', 'valider', 'valide', 'confirmer la commande', 'passer la commande', 'finaliser', 'that s all', 'that is all', 'nothing else', 'that s it', 'checkout', 'safi', 'brk', 'berk', 'barka', 'barka hakda', 'hadak barka', 'kml', 'kammel', 'خلاص', 'صافي', 'بركا', 'بركة', 'برك', 'هذا كل شي', 'هذا كل شيء', 'هذا هو', 'كملت', 'نكمل الطلب', 'نأكد', 'ناكد', 'لا شيء آخر'],
+    yes: ['oui', 'ajoute', 'ajoutez', 'ajouter', 'zid', 'zidli', 'zidhouli', 'zidhali', 'زيد', 'زيدلي', 'زيدهولي', 'ouais', 'ok', 'okay', 'oki', 'okey', 'd accord', 'daccord', 'parfait', 'confirme', 'confirmer', 'je confirme', 'vas y', 'go', 'ih', 'iyeh', 'eh', 'wah', 'wa', 'ah', 'yes', 'yeah', 'yep', 'sure', 'mlih', 'sah', 'nconfirmi', 'confirmi', 'confirm', 'ايه', 'اه', 'نعم', 'واه', 'اكيد', 'مليح', 'نأكد', 'ناكد', 'صح', 'اوكي', 'أجل', 'حسنا'],
+    no: ['non', 'non merci', 'nn', 'no', 'nope', 'no thanks', 'la', 'lala', 'la la', 'la merci', 'la saha', 'walou', 'walo', 'لا', 'لالا', 'والو', 'لا شكرا'],
+    modify: ['modifier', 'changer', 'corriger', 'nbadel', 'badel', 'baddel', 'change', 'edit', 'modify', 'نبدل', 'بدل', 'تبديل', 'تعديل'],
+    remove: ['enleve', 'enlever', 'enlevez', 'retire', 'retirer', 'retirez', 'supprime', 'supprimer', 'supprimez', 'pas de', 'pas d', 'plus de', 'n7i', 'na7i', 'nahi', 'n7ili', 'na7ili', 'nahili', 'hayed', '7ayed', 'remove', 'delete', 'no more', 'نحي', 'نحيلي', 'حيد', 'حيدلي', 'احذف', 'أحذف'],
+    clear: ['vider', 'vide le panier', 'tout annuler', 'annuler tout', 'annule tout', 'recommencer', 'nouvelle commande', 'n3awed', 'commande jdida', 'start over', 'restart', 'new order', 'طلب جديد', 'نعاود', 'ابدا من جديد'],
+    cart: ['panier', 'ma commande', 'recap', 'recapitulatif', 'total', 'commande ta3i', 'commande taai', 'my order', 'cart', 'basket', 'الطلبية', 'الطلب نتاعي', 'الطوطال', 'المجموع'],
+    takeaway: ['emporter', 'a emporter', 'sur place', 'je passe', 'je viens', 'recuperer', 'nji', 'nji nedih', 'nji ndih', 'nedih', 'ndih', 'nji nediha', 'neddiha', 'njiw', 'takeaway', 'take away', 'pick up', 'pickup', 'collect', 'نجي', 'ندي', 'نديها', 'نديه', 'نجي ندي', 'نفوت', 'استلام', 'سآتي'],
+    want: ['commander', 'commande', 'je veux', 'je voudrais', 'ncommandi', 'nheb ncommandi', 'n7eb ncommandi', 'i want', 'i would like', 'i d like', 'order', 'manger', 'faim', 'nakoul', 'ja3an', 'نطلب', 'نحب نطلب', 'نكوموندي', 'طلبية', 'أريد', 'اريد', 'أرغب', 'ناكل', 'جيعان'],
+    deliverMode: ['livraison', 'livrer', 'livrez', 'a domicile', 'domicile', 'delivery', 'deliver', 'home', 'tawsil', 'توصيل', 'وصلوها', 'وصلوه', 'ليفريزون']
+  };
+  Object.keys(W).forEach(k => { W[k] = W[k].map(norm); });
+  Object.keys(V).forEach(k => { V[k] = V[k].map(norm); });
+  PIZZA_ING.forEach(p => { p[1] = p[1].map(norm); });
+
+  /* ---------- Language ---------- */
+  const DZ = ['kifech', 'kifach', 'labas', 'rak', 'rakom', 'rakoum', 'nchallah', 'inchallah', 'hamdoullah', 'ya3tik', 'nheb', 'n7eb', 'nhab', 'n7ab', 'nhabb', 'n7ebb', 'bghit', 'bgheet', 'chhal', 'ch7al', 'chehal', 'bch7al', 'bchhal', 'wach', 'wech', 'wesh', '3andkom', '3ndkom', 'kayen', 'kayn', 'khouya', 'khoya', 'kho', 'sahbi', 'brk', 'berk', 'barka', 'safi', 'zouj', 'zoudj', 'wa7ed', 'wahed', 'rani', 'rahi', 'raho', 'yaatik', 'ya3tik', 'sa7a', '3afak', 'hadi', 'hadak', 'fin', 'win', 'tawsil', 'twasel', 'l7am', 'djaj', 'djej', 'mlih', 'ndir', '3tini', 'atini', 'jibli', 'jibelna', 'b9edach', '9edach', 'qadach', 'tcommandi', 'ncommandi', 'nchri', 'n9der', 'ih', 'wah', 'daba', 'dork', 'drk', 'ana', 'smiti', 'nta', 'nti', 'm3a', 'w', 'ta3i', 'taai', 'nta3i', 'ntaai', 'lala', 'walou', 'nji', 'nedih', 'ndih', 'kifach', 'kifah', 'chouf', 'zid', 'zidli', 'n7i', 'na7i', 'kml', 'bla', 'hakda', 'ya', 'yaw', 'njib', 'b', 'f', 'tlata', 'brabi', 'saha', 'chwiya', 'bezaf', 'lyoum', 'ghodwa', 'rakom', 'rakoum', 'tji', 'tjib', 'ndirlek', 'nzid'];
+  const FR = ['me', 'tu', 'te', 'qu', 'ce', 'vous', 'avez', 'etes', 'ou', 'pas', 'sais', 'je', 'j', 'veux', 'voudrais', 'aimerais', 'bonjour', 'bonsoir', 'svp', 'stp', 'merci', 'combien', 'avec', 'et', 'est', 'une', 'des', 'le', 'les', 'pour', 'moi', 'vous', 'prix', 'livraison', 'commande', 'commander', 'plait', 'sans', 'oui', 'non', 'mon', 'ma', 'nom', 'adresse', 'quoi', 'quel', 'quelle', 'quels', 'avez', 'faites', 'c', 'tout', 'du', 'de', 'au', 'aux'];
+  const EN = ['i', 'want', 'do', 'you', 'have', 'how', 'much', 'the', 'please', 'pls', 'what', 'time', 'is', 'are', 'my', 'name', 'it', 'that', 'and', 'with', 'can', 'get', 'would', 'like', 'deliver', 'yes', 'yeah', 'thanks', 'thank', 'hi', 'hello', 'hey', 'open', 'close', 'where', 'order', 'all', 'some', 'for', 'me', 'any', 'your', 'need', 'want', 'one', 'two', 'three', 'of', 'to', 'who', 'weather', 'today', 'cheap', 'best', 'fries', 'drinks', 'pick', 'up', 'no', 'nope', 'remove', 'add', 'instead', 'cancel', 'there', 'we', 'us', 'our', 'will', 'be', 'when', 'long', 'food', 'hungry'];
+  function detectLang(raw, prev) {
+    if (AR.test(raw)) return 'ar';
+    const t = norm(raw);
+    const toks = t.split(' ');
+    let dz = 0, fr = 0, en = 0;
+    toks.forEach(tk => {
+      if (DZ.includes(tk)) dz++;
+      if (FR.includes(tk)) fr++;
+      if (EN.includes(tk)) en++;
+      if (/[a-z][3796][a-z]|^[3796][a-z]{2}/.test(tk)) dz++;
+    });
+    if (en > fr && en > dz) return 'en';
+    if (dz > 0 && dz >= fr) return 'dz';
+    if (fr > 0) return 'fr';
+    if (en > 0) return 'en';
+    return prev || 'fr';
+  }
+
+  /* ---------- Phrases ---------- */
+  const T = {
+    fr: {
+      upsellGratine: p => 'Tacos gratiné ? (+' + p + ' DA)',
+      upsellXL: p => 'La poutine en XL ? (+' + p + ' DA)',
+      upsellOk: 'C\'est fait ✅',
+      handoff: 'Je comprends pas bien 😅 Le plus simple : appelez-nous au 0658539166.',
+      glad: 'Hamdoullah 🙏',
+      notwell: 'Allah ysahel 🙏',
+      inshallah: 'Inchallah 🙏',
+      greet: 'Salam 👋 je vous sers quoi ?',
+      added: lines => 'Noté ✅\n' + lines,
+      totalNow: t => 'Total : ' + t,
+      more: 'Avec ça ?',
+      menu: 'Voilà la carte :',
+      pickCat: '',
+      ask: {
+        tacos: 'Tacos à quoi ?', tacosExtra: 'Mixte +100, gratiné +150.',
+        poutineMeat: 'Fake Poutine à quoi ?', poutineSize: m => 'Fake Poutine ' + m + ', en L ou en XL ?',
+        paniniCheese: 'Panini avec quel fromage ? Fondu, camembert ou gruyère.', paniniMeat: 'Et avec quoi ? Escalope, abat ou viande.',
+        bankai: 'Bankai à quoi ?', sandwich: 'Sandwich escalope ou viande ? (avec frites)',
+        smash: 'Quel smash burger ?', burger: 'Quel burger ?', pizza: 'Quelle pizza ?'
+      },
+      price: 'Voici les prix :',
+      addIt: 'Je vous le mets ?',
+      unknown: 'Désolé, j\'ai pas compris 😅 Vous voulez commander quoi ?',
+      emptyCart: 'Votre panier est vide pour l\'instant.',
+      recap: 'Votre commande :',
+      total: 'Total',
+      feeNote: '+ frais de livraison selon le quartier',
+      mode: 'Livraison ou à emporter ?',
+      name: 'C\'est à quel nom ?',
+      address: 'Votre adresse ? (quartier, rue)',
+      phone: 'Et votre numéro ?',
+      phonePickup: 'Et votre numéro ?',
+      badPhone: 'Le numéro est incomplet, vous pouvez le renvoyer ?',
+      badName: 'Juste le prénom, ça suffit 🙂',
+      badAddress: 'Le quartier et la rue svp ?',
+      confirmQ: 'C\'est bon pour vous ?',
+      sentDel: n => 'Merci ' + n + ', c\'est validé ✅ On vous appelle pour les frais de livraison.',
+      sentPick: n => 'Merci ' + n + ', c\'est validé ✅ On vous prévient quand c\'est prêt.',
+      after: 'Bon appétit !',
+      modify: 'Pas de souci, je change quoi ?',
+      removed: l => 'C\'est retiré : ' + l + '.',
+      removeWhich: 'Je retire quoi ?',
+      cleared: 'C\'est vidé. Je vous sers quoi ?',
+      delivery: 'Oui, on livre sur Skikda jusqu\'à minuit. Les frais dépendent du quartier.',
+      hours: 'On livre jusqu\'à minuit. Le vendredi on ouvre à 17h.',
+      address_: 'On est à Skikda, rue Passerieu.',
+      phone_: 'Vous pouvez nous appeler au 0658539166 (appel ou WhatsApp).',
+      drink: 'Pour les boissons, l\'équipe vous dira ce qu\'il y a.',
+      thanks: 'Avec plaisir 😊',
+      promo: 'Pas de promo pour le moment sur la carte.',
+      allergy: 'C\'est noté pour la cuisine ✅',
+      veg: 'Sans viande : Pizzarita, Pizzapignons, Pizzeto, Pizzétarien ou Pizzaveg.',
+      bye: 'Merci, à bientôt ! 👋',
+      hold: 'Pas de souci, prenez votre temps 🙂',
+      wait: 'Ça dépend du rush, on vous dit le délai en confirmant.',
+      pay: 'Pour le paiement, l\'équipe vous confirme ça avec la commande.',
+      halal: 'L\'équipe vous confirme ça avec la commande.',
+      spicy: 'Dites-moi juste « piquant » et je le note 🌶',
+      fish: 'On a le Fishburger 500 DA, le Fish and chips 850 DA et la Pizzvette aux crevettes 800 DA.',
+      dessert: 'Pas de desserts sur la carte, désolé.',
+      fries: 'Pas de frites seules, elles viennent avec le Galio FC, le Fish and chips, les sandwichs et le Panini 3 fromages.',
+      identity: 'Je suis l\'assistant automatique de WestBurger 🙂 Pour parler à quelqu\'un : 0658539166.',
+      smalltalk: 'Ça va hamdoullah, et vous ? 😊',
+      insult: 'Désolé si ça va pas. Je peux vous aider pour la commande ?',
+      group: 'Avec plaisir ! Dites-moi combien de chaque.',
+      recommend: 'Je vous conseille la Fake Poutine, le Bankai ou le Triple Smash 🔥',
+      recommendIn: (name, l) => 'Le moins cher : ' + l + '.',
+      bigOrder: n => 'Pour ' + n + ' pièces, appelez-nous au 0658539166 et on organise ça.',
+      cancelled: 'C\'est annulé, pas de souci.',
+      changed: l => 'C\'est changé ✅\n' + l,
+      noted: (l, n) => 'Noté : ' + n + ' ✅',
+      modeBoth: 'Livraison sur Skikda (frais selon le quartier) ou à emporter rue Passerieu ?',
+      phoneNoted: 'Numéro noté 👍',
+      nothing: 'Ça n\'est pas dans votre commande.',
+      tellMe: 'Je vous sers quoi ?',
+      sizeL: 'L', sizeXL: 'XL', del: 'Livraison', take: 'À emporter',
+      chips: { menu: 'Voir le menu', validate: 'Valider la commande', confirm: 'Confirmer', modify: 'Modifier', newOrder: 'Nouvelle commande', yes: 'Oui', no: 'Non merci', delivery: 'Livraison', takeaway: 'À emporter' },
+      cats: { burgers: 'Burgers', smash: 'Smash', pizzas: 'Pizzas', tacos: 'Tacos', poutine: 'Fake Poutine', panini: 'Panini', bankai: 'Bankai', sandwich: 'Sandwich', classiques: 'Classiques' },
+      mixteOf: 'mixte', gratine: 'gratiné', with: 'avec frites', modeLabel: 'Mode', modeDel: 'livraison', modeTake: 'à emporter', nameL: 'Nom', addrL: 'Adresse', phoneL: 'Téléphone'
+    },
+    dz: {
+      upsellGratine: p => 'Tacos gratiné ? (+' + p + ' DA)',
+      upsellXL: p => 'Poutine XL ? (+' + p + ' DA)',
+      upsellOk: 'Mlih ✅',
+      handoff: 'Ma fhemtch mlih 😅 3ayetlna 3la 0658539166 khir.',
+      glad: 'Hamdoullah 🙏',
+      notwell: 'Allah ysahel 🙏',
+      inshallah: 'Inchallah 🙏',
+      greet: 'Salam 👋 wach t7eb ?',
+      added: lines => 'Mlih ✅\n' + lines,
+      totalNow: t => 'Total : ' + t,
+      more: 'Haja okhra ?',
+      menu: 'Hada l\'menu :',
+      pickCat: '',
+      ask: {
+        tacos: 'Tacos b wach ?', tacosExtra: 'Mixte +100, gratiné +150.',
+        poutineMeat: 'Fake Poutine b wach ?', poutineSize: m => 'Fake Poutine ' + m + ', L wela XL ?',
+        paniniCheese: 'Panini b ani fromage ? Fondu, camembert wela gruyère.', paniniMeat: 'W b wach ? Escalope, abat wela viande.',
+        bankai: 'Bankai b wach ?', sandwich: 'Sandwich escalope wela viande ? (b frites)',
+        smash: 'Ani smash t7eb ?', burger: 'Ani burger t7eb ?', pizza: 'Ani pizza t7eb ?'
+      },
+      price: 'Hadou les prix :',
+      addIt: 'Nzidhoulek ?',
+      unknown: 'Smahli ma fhemtch 😅 wach t7eb ?',
+      emptyCart: 'Mazal ma zedt walou.',
+      recap: 'L\'commande ta3ek :',
+      total: 'Total',
+      feeNote: '+ frais livraison 3la 7sab l\'quartier',
+      mode: 'Livraison wela tji teddiha ?',
+      name: 'Smitek ?',
+      address: 'L\'adresse ? (quartier, rue)',
+      phone: 'W numéro ta3ek ?',
+      phonePickup: 'W numéro ta3ek ?',
+      badPhone: 'Numéro mahouch kamel, 3awdou ?',
+      badName: 'Smitek berk 🙂',
+      badAddress: 'L\'quartier w rue 3afak ?',
+      confirmQ: 'Mlih hakda ?',
+      sentDel: n => 'Saha ' + n + ', tconfirmat ✅ N3aytoulek 3la frais ta3 livraison.',
+      sentPick: n => 'Saha ' + n + ', tconfirmat ✅ N3aytoulek ki tkoun wajda.',
+      after: 'Bsaha !',
+      modify: 'Machi mochkil, wach nbadel ?',
+      removed: l => 'N7itha : ' + l + '.',
+      removeWhich: 'Wach n7i ?',
+      cleared: 'Fareght l\'panier. Wach t7eb ?',
+      delivery: 'Ih nwasslou f Skikda 7ata l nos lil. Frais 3la 7sab l\'quartier.',
+      hours: 'Nwasslou 7ata l nos lil. Nhar jem3a n7ellou 17h.',
+      address_: 'Rana f Skikda, rue Passerieu.',
+      phone_: '3ayetlna 3la 0658539166 (appel wela WhatsApp).',
+      drink: 'Les boissons, l\'équipe tqollek wach kayen.',
+      thanks: 'Bla mziya 😊',
+      promo: 'Ma kanch promo f l\'menu dork.',
+      allergy: 'Ktebtha l cuisine ✅',
+      veg: 'Bla l7am : Pizzarita, Pizzapignons, Pizzeto, Pizzétarien wela Pizzaveg.',
+      bye: 'Saha, nchoufouk ! 👋',
+      hold: 'Machi mochkil, khoud wa9tek 🙂',
+      wait: '3la 7sab l\'rush, nqoloulek l\'wa9t ki nconfirmiw.',
+      pay: 'L\'khlass, l\'équipe t2akedlek m3a l\'commande.',
+      halal: 'L\'équipe t2akedlek hadi m3a l\'commande.',
+      spicy: 'Qolli « piquant » w nktebha 🌶',
+      fish: 'Kayen Fishburger 500 DA, Fish and chips 850 DA w Pizzvette b crevettes 800 DA.',
+      dessert: 'Ma kanch desserts, smahli.',
+      fries: 'Frites wa7edhom la, yjiw m3a Galio FC, Fish and chips, sandwich w Panini 3 fromages.',
+      identity: 'Ana l\'assistant automatique ta3 WestBurger 🙂 Ila t7eb tahder m3a wa7ed : 0658539166.',
+      smalltalk: 'Labas hamdoullah, w nta ? 😊',
+      insult: 'Smahli ila kayen mochkil. Nqder n3awnek f l\'commande ?',
+      group: 'Mar7ba ! Qolli chhal men kol wa7da.',
+      recommend: 'Nnas7ek b Fake Poutine, Bankai wela Triple Smash 🔥',
+      recommendIn: (name, l) => 'L\'arkhes : ' + l + '.',
+      bigOrder: n => n + ' pièce ? 3ayetlna 3la 0658539166 w nnadmouha.',
+      cancelled: 'Tlghat, machi mochkil.',
+      changed: l => 'Baddeltha ✅\n' + l,
+      noted: (l, n) => 'Ktebtha : ' + n + ' ✅',
+      modeBoth: 'Livraison f Skikda (frais 3la 7sab l\'quartier) wela tji teddiha rue Passerieu ?',
+      phoneNoted: 'Ktebt numéro 👍',
+      nothing: 'Hadi mahich f l\'commande ta3ek.',
+      tellMe: 'Wach t7eb ?',
+      sizeL: 'L', sizeXL: 'XL', del: 'Livraison', take: 'Nji neddiha',
+      chips: { menu: 'Chouf l\'menu', validate: 'Safi, nvalidi', confirm: 'Confirmi', modify: 'Nbadel', newOrder: 'Commande jdida', yes: 'Ih', no: 'La, saha', delivery: 'Livraison', takeaway: 'Nji neddiha' },
+      cats: { burgers: 'Burgers', smash: 'Smash', pizzas: 'Pizzas', tacos: 'Tacos', poutine: 'Fake Poutine', panini: 'Panini', bankai: 'Bankai', sandwich: 'Sandwich', classiques: 'Classiques' },
+      mixteOf: 'mixte', gratine: 'gratiné', with: 'b frites', modeLabel: 'Mode', modeDel: 'livraison', modeTake: 'jay yeddiha', nameL: 'Ism', addrL: 'Adresse', phoneL: 'Numéro'
+    },
+    ar: {
+      upsellGratine: p => 'طاكوس غراتيني ؟ (+' + p + ' دج)',
+      upsellXL: p => 'بوتين XL ؟ (+' + p + ' دج)',
+      upsellOk: 'مليح ✅',
+      handoff: 'ما فهمتش مليح 😅 عيطلنا على 0658539166 خير.',
+      glad: 'الحمد لله 🙏',
+      notwell: 'الله يسهل 🙏',
+      inshallah: 'إن شاء الله 🙏',
+      greet: 'السلام 👋 واش تحب ؟',
+      added: lines => 'مليح ✅\n' + lines,
+      totalNow: t => 'المجموع : ' + t,
+      more: 'حاجة أخرى ؟',
+      menu: 'هذا المنيو :',
+      pickCat: '',
+      ask: {
+        tacos: 'طاكوس بواش ؟', tacosExtra: 'ميكست +100، غراتيني +150.',
+        poutineMeat: 'Fake Poutine بواش ؟', poutineSize: m => 'Fake Poutine ' + m + '، L ولا XL ؟',
+        paniniCheese: 'بانيني بأي فروماج ؟ فوندو، كاممبير ولا غرويار.', paniniMeat: 'و بواش ؟ اسكالوب، أبا ولا لحم.',
+        bankai: 'Bankai بواش ؟', sandwich: 'سندويتش اسكالوب ولا لحم ؟ (بالفريت)',
+        smash: 'أي سماش تحب ؟', burger: 'أي برغر تحب ؟', pizza: 'أي بيتزا تحب ؟'
+      },
+      price: 'هذو الأسعار :',
+      addIt: 'نزيدهولك ؟',
+      unknown: 'سمحلي ما فهمتش 😅 واش تحب ؟',
+      emptyCart: 'مازال ما زدت والو.',
+      recap: 'الطلب تاعك :',
+      total: 'المجموع',
+      feeNote: '+ حق التوصيل على حساب الحومة',
+      mode: 'توصيل ولا تجي تديها ؟',
+      name: 'سميتك ؟',
+      address: 'العنوان ؟ (الحومة، الشارع)',
+      phone: 'و الرقم تاعك ؟',
+      phonePickup: 'و الرقم تاعك ؟',
+      badPhone: 'الرقم ماهوش كامل، تعاودو ؟',
+      badName: 'سميتك برك 🙂',
+      badAddress: 'الحومة و الشارع عافاك ؟',
+      confirmQ: 'مليح هكدا ؟',
+      sentDel: n => 'صحة ' + n + '، تأكد ✅ نعيطولك على حق التوصيل.',
+      sentPick: n => 'صحة ' + n + '، تأكد ✅ نعيطولك كي تكون واجدة.',
+      after: 'بالصحة !',
+      modify: 'ماشي مشكل، واش نبدل ؟',
+      removed: l => 'نحيتها : ' + l + '.',
+      removeWhich: 'واش ننحي ؟',
+      cleared: 'فرغت السلة. واش تحب ؟',
+      delivery: 'ايه نوصلو في سكيكدة حتى لنص الليل. حق التوصيل على حساب الحومة.',
+      hours: 'نوصلو حتى لنص الليل. نهار الجمعة نحلو 17h.',
+      address_: 'راناي في سكيكدة، rue Passerieu.',
+      phone_: 'عيطلنا على 0658539166 (تيليفون ولا واتساب).',
+      drink: 'المشروبات، الفريق يقولك واش كاين.',
+      thanks: 'بلا مزية 😊',
+      promo: 'ما كانش برومو في المنيو دركا.',
+      allergy: 'كتبتها للكوزينة ✅',
+      veg: 'بلا لحم : Pizzarita، Pizzapignons، Pizzeto، Pizzétarien ولا Pizzaveg.',
+      bye: 'صحة، نشوفوك ! 👋',
+      hold: 'ماشي مشكل، خوذ وقتك 🙂',
+      wait: 'على حساب الخدمة، نقولولك الوقت كي نأكدو.',
+      pay: 'الخلاص، الفريق يأكدلك مع الطلب.',
+      halal: 'الفريق يأكدلك هذي مع الطلب.',
+      spicy: 'قولي « حار » و نكتبها 🌶',
+      fish: 'كاين Fishburger 500 دج، Fish and chips 850 دج و Pizzvette بالكروفات 800 دج.',
+      dessert: 'ما كانش ديسار، سمحلي.',
+      fries: 'الفريت وحدها لا، تجي مع Galio FC، Fish and chips، السندويتش و Panini 3 fromages.',
+      identity: 'أنا المساعد الآلي تاع WestBurger 🙂 إلا تحب تهدر مع واحد : 0658539166.',
+      smalltalk: 'لاباس الحمد لله، و انت ؟ 😊',
+      insult: 'سمحلي إلا كاين مشكل. نقدر نعاونك في الطلب ؟',
+      group: 'مرحبا ! قولي قداش من كل وحدة.',
+      recommend: 'ننصحك بـ Fake Poutine، Bankai ولا Triple Smash 🔥',
+      recommendIn: (name, l) => 'الأرخص : ' + l + '.',
+      bigOrder: n => n + ' حبة ؟ عيطلنا على 0658539166 و ننظموها.',
+      cancelled: 'تلغى، ماشي مشكل.',
+      changed: l => 'بدلتها ✅\n' + l,
+      noted: (l, n) => 'كتبتها : ' + n + ' ✅',
+      modeBoth: 'توصيل في سكيكدة (حق التوصيل على حساب الحومة) ولا تجي تديها rue Passerieu ؟',
+      phoneNoted: 'كتبت الرقم 👍',
+      nothing: 'هذي ماهيش في الطلب تاعك.',
+      tellMe: 'واش تحب ؟',
+      sizeL: 'L', sizeXL: 'XL', del: 'توصيل', take: 'نجي نديها',
+      chips: { menu: 'شوف المنيو', validate: 'صافي، نكمل الطلب', confirm: 'نأكد', modify: 'نبدل', newOrder: 'طلب جديد', yes: 'ايه', no: 'لا، صحة', delivery: 'توصيل', takeaway: 'نجي نديها' },
+      cats: { burgers: 'برغر', smash: 'سماش', pizzas: 'بيتزا', tacos: 'طاكوس', poutine: 'بوتين', panini: 'بانيني', bankai: 'بانكاي', sandwich: 'سندويتش', classiques: 'Classiques' },
+      mixteOf: 'ميكست', gratine: 'غراتيني', with: 'بالفريت', modeLabel: 'الطريقة', modeDel: 'توصيل', modeTake: 'يجي يديها', nameL: 'الاسم', addrL: 'العنوان', phoneL: 'الرقم'
+    },
+    en: {
+      upsellGratine: p => 'Tacos gratiné? (+' + p + ' DA)',
+      upsellXL: p => 'Poutine in XL? (+' + p + ' DA)',
+      upsellOk: 'Done ✅',
+      handoff: 'Sorry, I\'m not getting it 😅 Easiest is to call us on 0658539166.',
+      glad: 'Glad to hear 🙏',
+      notwell: 'Sorry to hear that 🙏',
+      inshallah: 'Inshallah 🙏',
+      greet: 'Hi 👋 what can I get you?',
+      added: lines => 'Got it ✅\n' + lines,
+      totalNow: t => 'Total: ' + t,
+      more: 'Anything else?',
+      menu: 'Here\'s the menu:',
+      pickCat: '',
+      ask: {
+        tacos: 'Tacos with what?', tacosExtra: 'Mixte +100, gratiné +150.',
+        poutineMeat: 'Fake Poutine with what?', poutineSize: m => 'Fake Poutine ' + m + ', size L or XL?',
+        paniniCheese: 'Panini with which cheese? Fondu, camembert or gruyère.', paniniMeat: 'And with what? Chicken (escalope), abat or beef.',
+        bankai: 'Bankai with what?', sandwich: 'Chicken or beef sandwich? (with fries)',
+        smash: 'Which smash burger?', burger: 'Which burger?', pizza: 'Which pizza?'
+      },
+      price: 'Here are the prices:',
+      addIt: 'Want me to add it?',
+      unknown: 'Sorry, didn\'t get that 😅 what would you like?',
+      emptyCart: 'Nothing in your order yet.',
+      recap: 'Your order:',
+      total: 'Total',
+      feeNote: '+ delivery fee depending on the area',
+      mode: 'Delivery or pick up?',
+      name: 'What name is it under?',
+      address: 'Your address? (area, street)',
+      phone: 'And your number?',
+      phonePickup: 'And your number?',
+      badPhone: 'That number looks incomplete, can you resend it?',
+      badName: 'Just your first name is fine 🙂',
+      badAddress: 'Area and street please?',
+      confirmQ: 'All good?',
+      sentDel: n => 'Thanks ' + n + ', it\'s confirmed ✅ We\'ll call you about the delivery fee.',
+      sentPick: n => 'Thanks ' + n + ', it\'s confirmed ✅ We\'ll let you know when it\'s ready.',
+      after: 'Enjoy!',
+      modify: 'Sure, what should I change?',
+      removed: l => 'Removed: ' + l + '.',
+      removeWhich: 'What should I remove?',
+      cleared: 'Cleared. What can I get you?',
+      delivery: 'Yes, we deliver in Skikda until midnight. The fee depends on the area.',
+      hours: 'We deliver until midnight. Fridays we open at 5 pm.',
+      address_: 'We\'re in Skikda, rue Passerieu.',
+      phone_: 'You can call us on 0658539166 (call or WhatsApp).',
+      drink: 'For drinks, the team will tell you what\'s available.',
+      thanks: 'Anytime 😊',
+      promo: 'No promos on the menu right now.',
+      allergy: 'Noted for the kitchen ✅',
+      veg: 'No meat: Pizzarita, Pizzapignons, Pizzeto, Pizzétarien or Pizzaveg.',
+      bye: 'Thanks, see you soon! 👋',
+      hold: 'No problem, take your time 🙂',
+      wait: 'Depends on the rush, we\'ll tell you the time when we confirm.',
+      pay: 'The team will confirm payment with your order.',
+      halal: 'The team will confirm that with your order.',
+      spicy: 'Just say « spicy » and I\'ll note it 🌶',
+      fish: 'We have the Fishburger 500 DA, Fish and chips 850 DA and the shrimp Pizzvette 800 DA.',
+      dessert: 'No desserts, sorry.',
+      fries: 'No fries on their own, they come with the Galio FC, Fish and chips, sandwiches and Panini 3 fromages.',
+      identity: 'I\'m WestBurger\'s automated assistant 🙂 To talk to someone: 0658539166.',
+      smalltalk: 'Doing great, thanks! You? 😊',
+      insult: 'Sorry if something\'s wrong. Can I help with your order?',
+      group: 'Sure! Tell me how many of each.',
+      recommend: 'I\'d go for the Fake Poutine, the Bankai or the Triple Smash 🔥',
+      recommendIn: (name, l) => 'Cheapest: ' + l + '.',
+      bigOrder: n => n + ' pieces? Call us on 0658539166 and we\'ll sort it out.',
+      cancelled: 'Cancelled, no problem.',
+      changed: l => 'Changed ✅\n' + l,
+      noted: (l, n) => 'Noted: ' + n + ' ✅',
+      modeBoth: 'Delivery in Skikda (fee depends on the area) or pick up at rue Passerieu?',
+      phoneNoted: 'Number saved 👍',
+      nothing: 'That\'s not in your order.',
+      tellMe: 'What can I get you?',
+      sizeL: 'L', sizeXL: 'XL', del: 'Delivery', take: 'Pick up',
+      chips: { menu: 'See the menu', validate: 'That\'s all', confirm: 'Confirm', modify: 'Change', newOrder: 'New order', yes: 'Yes', no: 'No thanks', delivery: 'Delivery', takeaway: 'Pick up' },
+      cats: { burgers: 'Burgers', smash: 'Smash', pizzas: 'Pizzas', tacos: 'Tacos', poutine: 'Fake Poutine', panini: 'Panini', bankai: 'Bankai', sandwich: 'Sandwich', classiques: 'Classics' },
+      mixteOf: 'mixte', gratine: 'gratiné', with: 'with fries', modeLabel: 'Mode', modeDel: 'delivery', modeTake: 'pick up', nameL: 'Name', addrL: 'Address', phoneL: 'Phone'
+    }
+  };
+
+  const TACOS_LABEL = { poulet: 'poulet', viande: 'viande', abat: 'abat', merguez: 'merguez', crispy: 'crispy' };
+  const MEAT_LABEL = { poulet: 'escalope', viande: 'viande', abat: 'abat', merguez: 'merguez', crispy: 'crispy', tenders: 'tenders', crevette: 'crevette' };
+  const CHEESE_LABEL = { fondu: 'fromage fondu', camembert: 'camembert', gruyere: 'gruyère' };
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /* ---------- Option detection ---------- */
+  function meatsIn(t, allowed) {
+    const found = [];
+    allowed.forEach(m => {
+      const spans = [].concat(...V[m].map(k => findAll(t, k, true)));
+      if (spans.length) found.push([m, Math.min(...spans.map(s => s[0]))]);
+    });
+    return found.sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  }
+  function opts(fam, t) {
+    const o = {};
+    if (fam === 'tacos') {
+      const ms = meatsIn(t, Object.keys(TACOS));
+      if (ms.length) o.meat = ms[0];
+      if (ms.length > 1) o.meat2 = ms[1];
+      if (has(t, V.gratine, true)) o.gratine = true;
+      if (has(t, V.mixte, true)) o.mixte = true;
+    } else if (fam === 'poutine') {
+      const ms = meatsIn(t, Object.keys(POUTINE));
+      if (ms.length) o.meat = ms[0];
+      if (has(t, V.xl, true)) o.size = 'XL';
+      else if (has(t, V.l, true)) o.size = 'L';
+    } else if (fam === 'panini') {
+      const cs = PANINI_CHEESES.filter(c => has(t, V[c], true));
+      if (cs.length) o.cheese = cs[0];
+      const ms = meatsIn(t, PANINI_MEATS);
+      if (ms.length) o.meat = ms[0];
+    } else if (fam === 'bankai') {
+      const ms = meatsIn(t, Object.keys(BANKAI)); if (ms.length) o.meat = ms[0];
+    } else if (fam === 'sandwich') {
+      const ms = meatsIn(t, Object.keys(SANDWICH)); if (ms.length) o.meat = ms[0];
+    } else if (fam === 'smash') {
+      ['quadruple', 'triple', 'double'].forEach(s => { if (!o.size && has(t, V[s], true)) o.size = s; });
+    } else if (fam === 'pizza') {
+      const hit = PIZZA_ING.filter(p => has(t, p[1], true)).map(p => p[0]);
+      if (hit.includes('pizzapignons') && hit.includes('pizzetarien')) o.pizza = 'pizzaveg';
+      else if (hit.length) o.pizza = hit[0];
+    }
+    return o;
+  }
+  function merge(a, b) { const o = Object.assign({}, a); Object.keys(b).forEach(k => { if (o[k] === undefined) o[k] = b[k]; }); return o; }
+
+  // Turn a family + options into a cart line, or return what is missing.
+  function resolve(fam, o, L) {
+    const r = resolve0(fam, o, L);
+    if (r.line) { r.line.rfam = fam; r.line.opts = Object.assign({}, o); }
+    return r;
+  }
+  function resolve0(fam, o, L) {
+    const tx = T[L];
+    if (fam === 'tacos') {
+      if (!o.meat) return { need: 'tacos' };
+      let price = TACOS[o.meat], label = 'Tacos ' + TACOS_LABEL[o.meat];
+      if (o.meat2 || o.mixte) {
+        if (o.meat2) { price = Math.max(price, TACOS[o.meat2]) + 100; label = 'Tacos mixte ' + TACOS_LABEL[o.meat] + '/' + TACOS_LABEL[o.meat2]; }
+        else { price += 100; label = 'Tacos mixte ' + TACOS_LABEL[o.meat]; }
+      }
+      if (o.gratine) { price += 150; label += ' gratiné'; }
+      return { line: { key: 'tacos|' + [o.meat, o.meat2 || (o.mixte ? 'mx' : ''), o.gratine ? 'g' : ''].join('|'), label, unit: price, fam: 'tacos' } };
+    }
+    if (fam === 'poutine') {
+      if (!o.meat) return { need: 'poutineMeat' };
+      if (!o.size) return { need: 'poutineSize' };
+      const p = POUTINE[o.meat][o.size === 'XL' ? 1 : 0];
+      return { line: { key: 'poutine|' + o.meat + '|' + o.size, label: 'Fake Poutine ' + MEAT_LABEL[o.meat] + ' ' + o.size, unit: p, fam: 'poutine' } };
+    }
+    if (fam === 'panini') {
+      if (!o.cheese) return { need: 'paniniCheese' };
+      if (!o.meat) return { need: 'paniniMeat' };
+      return { line: { key: 'panini|' + o.cheese + '|' + o.meat, label: 'Panini ' + CHEESE_LABEL[o.cheese] + ' ' + MEAT_LABEL[o.meat], unit: paniniPrice(o.cheese, o.meat), fam: 'panini' } };
+    }
+    if (fam === 'bankai') {
+      if (!o.meat) return { need: 'bankai' };
+      return { line: { key: 'bankai|' + o.meat, label: 'Bankai ' + (o.meat === 'poulet' ? 'poulet' : MEAT_LABEL[o.meat]), unit: BANKAI[o.meat], fam: 'bankai' } };
+    }
+    if (fam === 'sandwich') {
+      if (!o.meat) return { need: 'sandwich' };
+      return { line: { key: 'sandwich|' + o.meat, label: 'Sandwich ' + MEAT_LABEL[o.meat] + ' + frites', unit: SANDWICH[o.meat], fam: 'sandwich' } };
+    }
+    if (fam === 'smash') {
+      if (!o.size) return { need: 'smash' };
+      return { line: { key: 'smash|' + o.size, label: cap(o.size) + ' Smash', unit: SMASH[o.size], fam: 'smash' } };
+    }
+    if (fam === 'pizza') {
+      if (!o.pizza) return { need: 'pizza' };
+      const p = PIZZAS.find(x => x[0] === o.pizza);
+      return { line: { key: 'pizza|' + p[0], label: p[1], unit: p[2], fam: 'pizza' } };
+    }
+    if (fam === 'burger') {
+      if (!o.burger) return { need: 'burger' };
+      const b = BURGERS.find(x => x[0] === o.burger);
+      return { line: { key: 'burger|' + b[0], label: 'Burger ' + b[1], unit: b[2], fam: 'burger' } };
+    }
+    if (fam === 'single') {
+      const s = SINGLES[o.id];
+      return { line: { key: 'single|' + o.id, label: s[0], unit: s[1], fam: o.id === 'panini3f' ? 'panini' : (o.id === 'fishburger' ? 'burger' : 'classiques') } };
+    }
+    return { need: 'unknown' };
+  }
+
+  /* ---------- Parsing a message into item requests ---------- */
+  const NOTE_RE = /(?:^|\s)(double fromage|extra fromage|supplement|sans|without|no|bla|بلا|بدون|pas d|pas de|extra|bien cuit|tres cuit|peu cuit|beaucoup de|plus de|moins de|piquant|pas piquant|machi piquant|spicy|not spicy|harissa|bzaf|حار|ماشي حار|هريسة)((?:\s+[a-z\u0600-\u06FF]+){0,3})/;
+  function noteFrom(seg) {
+    const m = NOTE_RE.exec(seg);
+    if (!m) return '';
+    const head = m[1], tail = m[2].trim().split(' ').filter(w => w && !['et', 'w', 'و', 'svp', 'stp', 'please', 'merci', 'and', 'thanks', 'thank', 'you', 'on', 'the', 'in', 'sur', 'dans', 'le', 'la', 'les'].includes(w)).join(' ');
+    const alone = ['double fromage', 'extra fromage', 'piquant', 'pas piquant', 'machi piquant', 'spicy', 'not spicy', 'harissa', 'bien cuit', 'tres cuit', 'peu cuit', 'حار', 'ماشي حار', 'هريسة'];
+    if (!tail && !alone.includes(head)) return '';
+    if (head === 'no' && !tail) return '';
+    return (head + ' ' + tail).trim();
+  }
+  function parseItems(text) {
+    const t = norm(text);
+    let work = t;
+    const occ = [];
+    KW.forEach(([kw, type]) => {
+      findAll(work, kw, true).forEach(([s, e]) => {
+        occ.push({ s, e, type });
+        work = work.slice(0, s) + ' '.repeat(e - s) + work.slice(e);
+      });
+    });
+    occ.sort((a, b) => a.s - b.s);
+    let reqs = [];
+    occ.forEach((o, i) => {
+      const prevEnd = i ? occ[i - 1].e : 0;
+      const winStart = Math.max(prevEnd, o.s - 18);
+      let qty = lastNumber(t.slice(winStart, o.s));
+      const segEnd = i + 1 < occ.length ? occ[i + 1].s : t.length;
+      const seg = work.slice(o.e, segEnd);
+      const after = seg.trim().split(' ');
+      if (!qty) {
+        for (let k = 0; k < after.length && k < 5; k++) {
+          const m1 = /^x(\d{1,3})$/.exec(after[k]);
+          if (m1) { qty = +m1[1]; break; }
+          if ((after[k] === 'x' || after[k] === 'fois') && /^\d{1,3}$/.test(after[k + 1] || '')) { qty = +after[k + 1]; break; }
+        }
+      }
+      const [kind, id] = o.type.split(':');
+      let fam, op = {};
+      if (kind === 'fam') {
+        fam = id; op = opts(fam, seg);
+        // "beef tacos", "chicken pizza": words just before the keyword.
+        const back = work.slice(prevEnd, o.s).trim().split(' ').filter(Boolean);
+        const pre = [];
+        for (let k = back.length - 1; k >= 0 && pre.length < 2; k--) {
+          if (/^\d+$/.test(back[k]) || ['et', 'w', 'and', 'و', 'ou', 'or', 'wela', 'ولا'].includes(back[k])) break;
+          pre.unshift(back[k]);
+        }
+        if (pre.length) op = merge(op, opts(fam, pre.join(' ')));
+      }
+      else if (kind === 'smash') { fam = 'smash'; op = { size: id }; }
+      else if (kind === 'pizza') { fam = 'pizza'; op = { pizza: id }; }
+      else if (kind === 'burger') { fam = 'burger'; op = { burger: id }; }
+      else if (kind === 'single') { fam = 'single'; op = { id }; }
+      reqs.push({ fam, kind, opts: op, qty: qty || 1, explicit: !!qty, seg, note: noteFrom(seg), s: o.s, e: o.e, segEnd });
+    });
+    if (reqs.length === 1 && !reqs[0].note) reqs[0].note = noteFrom(work);
+    // "2 burgers cosmic", "cosmic burger", "pizza pizzoulet": a generic word next to a named item is one item.
+    const cat = r => r.fam === 'single' ? (r.opts.id === 'fishburger' ? 'burger' : r.opts.id === 'panini3f' ? 'panini' : 'x') : (r.fam === 'smash' ? 'burger' : r.fam);
+    const filler = str => !str.trim() || /^(de|du|des|le|la|les|un|une|el|l|b|ta3|taa|نتاع|تاع|of|the|a)(\s+(de|du|des|le|la|les|un|une|el|l|b|of|the|a))*$/.test(str.trim());
+    for (let i = 0; i < reqs.length - 1; i++) {
+      const a = reqs[i], b = reqs[i + 1];
+      if (cat(a) !== cat(b)) continue;
+      const between = t.slice(a.e, b.s);
+      if (a.kind === 'fam' && Object.keys(a.opts).length === 0 && b.kind !== 'fam' && filler(between)) {
+        if (!b.explicit) { b.qty = a.qty; b.explicit = a.explicit; }
+        reqs.splice(i, 1); i--; continue;
+      }
+      if (b.kind === 'fam' && Object.keys(b.opts).length === 0 && a.kind !== 'fam' && filler(between) && !b.explicit) {
+        reqs.splice(i + 1, 1); i--;
+      }
+    }
+    return { reqs, t, work };
+  }
+
+  /* ---------- Cart ---------- */
+  function addLine(state, line, qty, note) {
+    const key = line.key + (note ? '|' + note : '');
+    const ex = state.cart.find(l => l.key === key);
+    if (ex) ex.qty += qty; else state.cart.push(Object.assign({}, line, { key, baseKey: line.key, qty, note: note || '' }));
+    state.lastKey = key;
+    return state.cart.find(l => l.key === key);
+  }
+  function swapLine(state, old, line) {
+    const i = state.cart.indexOf(old);
+    state.cart = state.cart.filter(l => l !== old);
+    const nl = addLine(state, line, old.qty, old.note);
+    const j = state.cart.indexOf(nl);
+    if (i >= 0 && j === state.cart.length - 1 && nl.qty === old.qty) { state.cart.splice(j, 1); state.cart.splice(i, 0, nl); }
+    return nl;
+  }
+  const total = cart => cart.reduce((s, l) => s + l.unit * l.qty, 0);
+  const shown = l => l.label + (l.note ? ' (' + l.note + ')' : '');
+  const lineTxt = l => l.qty + ' x ' + shown(l) + '  ' + fmt(l.unit * l.qty);
+  function recap(state, L) {
+    const tx = T[L];
+    return tx.recap + '\n' + state.cart.map(lineTxt).join('\n') + '\n' + tx.total + (L === 'en' ? ': ' : ' : ') + fmt(total(state.cart)) + (state.allergy ? '\n⚠ ' + state.allergy : '');
+  }
+
+  /* ---------- Asking for missing options ---------- */
+  function optionList(need, L, p) {
+    // returns {text, chips}
+    const tx = T[L];
+    const list = (pairs) => pairs.map(([n, pr]) => n + ' ' + pr).join(' · ');
+    if (need === 'tacos') {
+      const ks = Object.keys(TACOS);
+      return { text: tx.ask.tacos + '\n' + list(ks.map(k => [cap(TACOS_LABEL[k]), TACOS[k]])) + ' DA\n' + tx.ask.tacosExtra, chips: ks.map(k => cap(TACOS_LABEL[k])) };
+    }
+    if (need === 'poutineMeat') {
+      const ks = Object.keys(POUTINE);
+      return { text: tx.ask.poutineMeat + '\n' + list(ks.map(k => [cap(MEAT_LABEL[k]), POUTINE[k][0] + '/' + POUTINE[k][1]])) + ' DA (L/XL)', chips: ks.map(k => cap(MEAT_LABEL[k])) };
+    }
+    if (need === 'poutineSize') {
+      const pr = POUTINE[p.opts.meat];
+      return { text: tx.ask.poutineSize(MEAT_LABEL[p.opts.meat]) + '\nL ' + fmt(pr[0]) + ' · XL ' + fmt(pr[1]), chips: ['L', 'XL'] };
+    }
+    if (need === 'paniniCheese') return { text: tx.ask.paniniCheese + '\n' + ({ fr: '300 DA (escalope fondu 250 DA)', dz: '300 DA (escalope fondu 250 DA)', ar: '300 دج (اسكالوب فوندو 250 دج)', en: '300 DA (chicken fondu 250 DA)' }[L]), chips: ['Fondu', 'Camembert', 'Gruyère', '3 fromages'] };
+    if (need === 'paniniMeat') return { text: tx.ask.paniniMeat, chips: ['Escalope', 'Abat', 'Viande'] };
+    if (need === 'bankai') {
+      const ks = Object.keys(BANKAI);
+      return { text: tx.ask.bankai + '\n' + list(ks.map(k => [cap(k === 'poulet' ? 'poulet' : MEAT_LABEL[k]), BANKAI[k]])) + ' DA', chips: ['Poulet', 'Viande', 'Abat'] };
+    }
+    if (need === 'sandwich') return { text: tx.ask.sandwich + '\nEscalope 600 DA · Viande 650 DA', chips: ['Escalope', 'Viande'] };
+    if (need === 'smash') return { text: tx.ask.smash + '\n' + list(Object.keys(SMASH).map(k => [cap(k), fmt(SMASH[k])])), chips: ['Double Smash', 'Triple Smash', 'Quadruple Smash', 'Fishburger'] };
+    if (need === 'burger') return { text: tx.ask.burger + '\n' + list(BURGERS.map(b => [b[1], b[2]])) + ' DA', chips: BURGERS.map(b => b[1]).concat(['Double Smash']) };
+    if (need === 'pizza') return { text: tx.ask.pizza + '\n' + list(PIZZAS.map(z => [z[1], z[2]])) + ' DA', chips: PIZZAS.map(z => z[1]) };
+    return { text: tx.unknown, chips: [tx.chips.menu] };
+  }
+
+  function priceList(req, L) {
+    const r = resolve(req.fam, req.opts, L);
+    if (r.line) return { text: r.line.label + '  ' + fmt(r.line.unit), line: r.line };
+    const ol = optionList(r.need, L, req);
+    return { text: ol.text.split('\n').slice(1).join('\n').trim() || ol.text, chips: ol.chips };
+  }
+
+  /* ---------- Menu ---------- */
+  function menuText(L) {
+    const tx = T[L], c = tx.cats;
+    return tx.menu + '\n' + [
+      c.burgers + '  500 à 700 DA',
+      c.smash + '  600 à 1\u202f100 DA',
+      c.pizzas + '  450 à 800 DA',
+      c.tacos + '  500 à 550 DA',
+      c.poutine + '  500 à 950 DA',
+      c.panini + '  250 à 300 DA',
+      c.bankai + '  700 à 800 DA',
+      c.sandwich + '  600 à 650 DA',
+      'Galio FC  600 DA · Fish and chips  850 DA'
+    ].join('\n').replace(/ à /g, L === 'ar' ? ' إلى ' : L === 'en' ? ' to ' : ' à ') + (tx.pickCat ? '\n' + tx.pickCat : '');
+  }
+  const catChips = L => { const c = T[L].cats; return [c.burgers, c.smash, c.pizzas, c.tacos, c.poutine, c.panini, c.bankai, c.sandwich, 'Galio FC', 'Fish and chips']; };
+
+  /* ---------- Engine ---------- */
+
+  const INFO_ORDER = ['bye', 'allergy', 'promo', 'veg', 'wait', 'pay', 'delivery', 'hours', 'address', 'phone', 'drink', 'halal', 'spicy', 'fish', 'dessert', 'fries', 'identity', 'smalltalk', 'insult', 'group', 'recommend', 'hold'];
+  const INFO_KEY = { address: 'address_', phone: 'phone_' };
+  function info(t) {
+    for (const k of INFO_ORDER) if (has(t, W[k])) return INFO_KEY[k] || k;
+    return null;
+  }
+  const ntok = t => t.split(' ').filter(Boolean).length;
+  const isYes = t => ntok(t) <= 4 && has(t, W.yes);
+  const isNo = t => ntok(t) <= 4 && has(t, W.no) && !has(t, W.yes);
+  const QWORDS = /^(est ce|c est|il y a|vous avez|avez vous|tu as|wach|kayen|kayn|hal|do you|is it|is there|are you|can i|can you|هل|واش|كاين|شحال|قداش|وقتاش|وين|كيفاش)(\s|$)/;
+  const questionish = (raw, t) => /[?؟]/.test(raw) || QWORDS.test(t);
+
+  function phoneFrom(text) {
+    const s = String(text).replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x660));
+    const m = s.match(/\+?\d[\d\s.\-]{6,18}\d/g) || [];
+    for (const g of m) {
+      let d = g.replace(/[^0-9]/g, '');
+      if (d.startsWith('00213')) d = '0' + d.slice(5);
+      else if (d.startsWith('213')) d = '0' + d.slice(3);
+      if (/^0[5-7]\d{8}$/.test(d)) return d.replace(/(\d{4})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4');
+      if (/^0[2-4]\d{7}$/.test(d)) return d.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4');
+    }
+    return null;
+  }
+  const hasDigitRun = text => /\d{4,}/.test(String(text).replace(/\s/g, ''));
+
+  const CHEAP = {
+    tacos: 'Tacos poulet 500 DA', poutine: 'Fake Poutine escalope L 500 DA', panini: 'Panini fondu escalope 250 DA',
+    bankai: 'Bankai poulet 700 DA', sandwich: 'Sandwich escalope 600 DA', smash: 'Double Smash 600 DA',
+    burger: 'Cosmic, Dolores, Omega, Galio 500 DA', pizza: 'Pizzarita 450 DA'
+  };
+  const catOf = l => (l.rfam === 'single' ? (l.opts.id === 'fishburger' ? 'burger' : l.opts.id === 'panini3f' ? 'panini' : 'single:' + l.opts.id) : (l.rfam === 'smash' ? 'burger' : l.rfam));
+  const catOfReq = r => (r.fam === 'single' ? (r.opts.id === 'fishburger' ? 'burger' : r.opts.id === 'panini3f' ? 'panini' : 'single:' + r.opts.id) : (r.fam === 'smash' ? 'burger' : r.fam));
+
+  function newState() {
+    return { lang: 'fr', step: 'order', cart: [], pending: [], quoted: null, askedMore: false, mode: null, name: '', address: '', phone: '', started: false, lastKey: null, upsold: false, upsell: null, fails: 0 };
+  }
+
+  function handle(state, raw, keepLang) {
+    const r = handle0(state, raw, keepLang);
+    if (r.msgs.length > 1) r.msgs = [r.msgs.join('\n')];
+    return r;
+  }
+  function handle0(state, raw, keepLang) {
+    const out = { msgs: [], chips: [] };
+    const say = s => out.msgs.push(s);
+    raw = String(raw || '');
+    if (!raw.trim()) return out;
+    const parsed = parseItems(raw);
+    const work = parsed.work;
+    if (!keepLang) {
+      // After the cart is built, short answers (a name, an address, "Livraison")
+      // keep the conversation's language unless the script changes.
+      if (['order', 'done'].includes(state.step)) state.lang = detectLang(AR.test(raw) ? raw : work, state.lang);
+      else if (AR.test(raw)) state.lang = 'ar';
+      else if (state.lang === 'ar' && /[a-z]{3,}/i.test(raw) && !hasDigitRun(raw)) state.lang = detectLang(raw, 'fr');
+    }
+    const L = state.lang, tx = T[L];
+    let t = norm(raw);
+    const prevFails = state.fails || 0; state.fails = 0;
+    state.started = true;
+    // Emoji or punctuation only.
+    if (!t) {
+      if (/[👍👌✅💯🙏❤♥😍🤝]/u.test(raw)) t = 'oui';
+      else if (/[?؟]/.test(raw) && state.step === 'order' && !state.pending.length) { say(tx.tellMe); out.chips = [tx.chips.menu]; return out; }
+    }
+
+    // One relevant upsell, offered once, before checkout.
+    const upsellFor = () => {
+      if (state.upsold) return null;
+      const tc = state.cart.find(l => l.rfam === 'tacos' && !l.opts.gratine);
+      if (tc) return { key: tc.key, opts: { gratine: true }, q: tx.upsellGratine(150 * tc.qty) };
+      const pt = state.cart.find(l => l.rfam === 'poutine' && l.opts.size === 'L');
+      if (pt) return { key: pt.key, opts: { size: 'XL' }, q: tx.upsellXL((POUTINE[pt.opts.meat][1] - POUTINE[pt.opts.meat][0]) * pt.qty) };
+      return null;
+    };
+    const finish = () => {
+      if (!state.cart.length) { say(tx.emptyCart); out.chips = [tx.chips.menu]; return; }
+      state.askedMore = false; state.pending = [];
+      const u = upsellFor();
+      if (u) { state.upsold = true; state.upsell = u; state.step = 'upsell'; say(recap(state, L) + '\n\n' + u.q); out.chips = [tx.chips.yes, tx.chips.no]; return; }
+      state.step = 'mode';
+      say(recap(state, L) + '\n\n' + tx.mode); out.chips = [tx.chips.delivery, tx.chips.takeaway];
+    };
+    const askConfirm = () => {
+      state.step = 'confirm';
+      const sep = L === 'en' ? ': ' : ' : ';
+      const rows = [recap(state, L), '', (state.mode === 'delivery' ? tx.chips.delivery : tx.chips.takeaway) + ' · ' + state.name];
+      if (state.mode === 'delivery') rows.push(state.address);
+      rows.push(state.phone);
+      if (state.mode === 'delivery') rows.push(tx.feeNote);
+      say(rows.join('\n') + '\n\n' + tx.confirmQ); out.chips = [tx.chips.confirm, tx.chips.modify];
+    };
+    const nextAfterName = () => {
+      if (state.mode === 'delivery' && !state.address) { state.step = 'address'; say(tx.address); }
+      else if (!state.phone) { state.step = 'phone'; say(state.mode === 'delivery' ? tx.phone : tx.phonePickup); }
+      else askConfirm();
+    };
+    const reprompt = (short) => {
+      if (state.pending.length) { const ol = optionList(resolve(state.pending[0].fam, state.pending[0].opts, L).need, L, state.pending[0]); say(short ? ol.text.split('\n')[0] : ol.text); out.chips = ol.chips; return; }
+      if (state.step === 'mode') { say(tx.mode); out.chips = [tx.chips.delivery, tx.chips.takeaway]; }
+      else if (state.step === 'name') say(tx.name);
+      else if (state.step === 'address') say(tx.address);
+      else if (state.step === 'phone') say(state.mode === 'delivery' ? tx.phone : tx.phonePickup);
+      else if (state.step === 'confirm') { say(tx.confirmQ); out.chips = [tx.chips.confirm, tx.chips.modify]; }
+      else if (state.step === 'done') out.chips = [tx.chips.newOrder];
+      else if (state.cart.length) out.chips = [tx.chips.validate, tx.chips.menu];
+      else out.chips = [tx.chips.menu];
+    };
+    const answer = k => {
+      if (k === 'smalltalk') state.askedHow = true;
+      if (k === 'allergy') { const n = raw.trim().slice(0, 80); state.allergy = state.allergy ? state.allergy + ' / ' + n : n; }
+      if (k === 'recommend' && state.pending.length && CHEAP[state.pending[0].fam] && has(work, W.cheap)) say(tx.recommendIn(state.pending[0].fam, CHEAP[state.pending[0].fam]));
+      else say(tx[k]);
+      reprompt(true);
+    };
+    const afterAdd = (added, changed) => {
+      if (added.length) {
+        const lines = added.map(a => a.qty + ' x ' + shown(a.line) + '  ' + fmt(a.line.unit * a.qty)).join('\n');
+        say((changed ? tx.changed(lines) : tx.added(lines)) + '\n' + tx.totalNow(fmt(total(state.cart))));
+      }
+      if (state.pending.length) { reprompt(); return; }
+      if (added.length) out.msgs[out.msgs.length - 1] += '\n' + tx.more; else say(tx.more);
+      state.askedMore = true;
+      out.chips = [tx.chips.validate, tx.chips.menu];
+    };
+    // Add requests; queue the ones that need a choice. Very large quantities go to the team.
+    const take = (reqs) => {
+      const added = [];
+      reqs.forEach(r => {
+        if (r.qty > 50) { say(tx.bigOrder(r.qty)); return; }
+        const res = resolve(r.fam, r.opts, L);
+        if (res.line) { const l = addLine(state, res.line, r.qty, r.note); added.push({ line: l, qty: r.qty }); }
+        else state.pending.push({ fam: r.fam, opts: r.opts, qty: r.qty, note: r.note, tries: 0 });
+      });
+      return added;
+    };
+    const cancelAll = () => {
+      Object.assign(state, newState(), { lang: L, started: true });
+      say(tx.cancelled); out.chips = [tx.chips.menu];
+    };
+    const lastLine = () => state.cart.find(l => l.key === state.lastKey) || state.cart[state.cart.length - 1];
+
+    const k = info(work);
+    const q = questionish(raw, t);
+    const isCancel = has(t, W.cancel);
+
+    /* --- after the order was sent --- */
+    if (state.step === 'done') {
+      if (parsed.reqs.length || has(t, W.clear)) {
+        Object.assign(state, newState(), { lang: L, started: true });
+        if (!parsed.reqs.length) { say(tx.greet); out.chips = [tx.chips.menu]; return out; }
+      } else {
+        if (has(t, W.thanks)) { say(tx.thanks); out.chips = [tx.chips.newOrder]; return out; }
+        if (k) { say(tx[k]); out.chips = [tx.chips.newOrder]; return out; }
+        say(tx.after); out.chips = [tx.chips.newOrder]; return out;
+      }
+    }
+
+    /* --- checkout steps --- */
+    if (['upsell', 'mode', 'name', 'address', 'phone', 'confirm'].includes(state.step)) {
+      if (has(t, W.clear) || (isCancel && !parsed.reqs.length)) { cancelAll(); return out; }
+      if (state.step === 'upsell') {
+        if (parsed.reqs.length && !isYes(t)) state.step = 'order';
+        else {
+          const u = state.upsell; state.upsell = null; state.step = 'mode';
+          const ln = state.cart.find(l => l.key === u.key);
+          if (ln && isYes(t)) {
+            const res = resolve(ln.rfam, Object.assign({}, ln.opts, u.opts), L);
+            if (res.line) swapLine(state, ln, res.line);
+            say(tx.upsellOk + ' ' + tx.totalNow(fmt(total(state.cart))) + '\n' + tx.mode);
+          } else say(tx.mode);
+          out.chips = [tx.chips.delivery, tx.chips.takeaway]; return out;
+        }
+      }
+      if (['name', 'address', 'phone'].includes(state.step) && parsed.reqs.length && !phoneFrom(raw)) state.step = 'order';
+      const st = state.step;
+      if (st === 'mode') {
+        const tk = has(t, W.takeaway), dl = has(t, W.deliverMode);
+        if ((tk && dl) || ((tk || dl) && q && !/^(livraison|delivery|توصيل)\s*$/.test(t))) { say(tx.modeBoth); out.chips = [tx.chips.delivery, tx.chips.takeaway]; return out; }
+        if (tk || dl) { state.mode = tk ? 'pickup' : 'delivery'; if (state.name) nextAfterName(); else { state.step = 'name'; say(tx.name); } return out; }
+        if (k === 'recommend') { say(tx.modeBoth); out.chips = [tx.chips.delivery, tx.chips.takeaway]; return out; }
+        if (k) { answer(k); return out; }
+        if (has(t, W.modify)) { state.step = 'order'; say(tx.modify); out.chips = [tx.chips.validate, tx.chips.menu]; return out; }
+        if (parsed.reqs.length || has(t, W.remove)) state.step = 'order';
+        else { reprompt(); return out; }
+      } else if (st === 'name') {
+        if (!t) { reprompt(); return out; }
+        if (k && q) { answer(k); return out; }
+        if (!phoneFrom(raw) && ntok(t) <= 3 && (k === 'smalltalk' || has(t, W.fine) || has(t, W.thanks) || has(t, W.greet) || has(t, W.inshallah))) {
+          say((k === 'smalltalk' ? tx.glad : has(t, W.thanks) ? tx.thanks : has(t, W.inshallah) ? tx.inshallah : tx.glad) + ' ' + tx.name); return out;
+        }
+        const ph = phoneFrom(raw);
+        let n = raw.replace(/\+?\d[\d\s.\-]{6,18}\d/g, ' ').trim();
+        n = n.replace(/^(je m'?appelle|je suis|c'?est|moi c'?est|mon nom est|mon nom c'?est|my name is|i am|i'm|it's|ana|smiti|esmi|ismi|اسمي|انا|أنا)\s+/i, '').replace(/[.!,]+$/, '').trim();
+        if (ph) state.phone = ph;
+        const nt = norm(n);
+        if (!nt || n.length > 40 || /\d/.test(n) || ntok(nt) > 4 || has(nt, W.deliverMode) || has(nt, W.takeaway)) {
+          if (ph) say(tx.phoneNoted);
+          say(ph ? tx.name : tx.badName); return out;
+        }
+        state.name = n.split(/\s+/).slice(0, 3).map(w => AR.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+        nextAfterName(); return out;
+      } else if (st === 'address') {
+        if (!t) { reprompt(); return out; }
+        if (k && q && !/\d/.test(t)) { answer(k); return out; }
+        const ph = phoneFrom(raw);
+        let a = raw.replace(/\+?\d[\d\s.\-]{6,18}\d/g, m => (phoneFrom(m) ? ' ' : m)).trim();
+        if (ph) state.phone = ph;
+        if (a.replace(/[^\p{L}\p{N}]/gu, '').length < 4 || a.replace(/[^\p{L}]/gu, '').length < 3 || /^(skikda|سكيكدة|سكيكدا)$/.test(norm(a))) { say(tx.badAddress); return out; }
+        state.address = a;
+        nextAfterName(); return out;
+      } else if (st === 'phone') {
+        const ph = phoneFrom(raw);
+        if (ph) { state.phone = ph; askConfirm(); return out; }
+        if (k && q) { answer(k); return out; }
+        say(tx.badPhone); return out;
+      } else if (st === 'confirm') {
+        const ph = phoneFrom(raw);
+        if (ph && !parsed.reqs.length) { state.phone = ph; askConfirm(); return out; }
+        if (has(t, W.modify) || isNo(t)) { state.step = 'order'; say(tx.modify); out.chips = [tx.chips.validate, tx.chips.menu]; return out; }
+        if (isYes(t) || has(t, W.done)) {
+          state.step = 'done';
+          say(state.mode === 'delivery' ? tx.sentDel(state.name) : tx.sentPick(state.name));
+          out.chips = [tx.chips.newOrder];
+          out.event = { type: 'order', order: { cart: state.cart.map(l => ({ label: shown(l), qty: l.qty, unit: l.unit })), total: total(state.cart), allergy: state.allergy || '', mode: state.mode, name: state.name, address: state.address, phone: state.phone, lang: L } };
+          return out;
+        }
+        if (k) { answer(k); return out; }
+        if (parsed.reqs.length || has(t, W.remove)) state.step = 'order';
+        else { reprompt(); return out; }
+      }
+    }
+
+    /* --- ordering --- */
+    if (has(t, W.clear)) { state.cart = []; state.pending = []; state.askedMore = false; say(tx.cleared); out.chips = [tx.chips.menu]; return out; }
+    if (isCancel && !parsed.reqs.length) {
+      if (state.pending.length && state.cart.length) { state.pending = []; afterAdd([]); return out; }
+      cancelAll(); return out;
+    }
+    const askedHow = state.askedHow; state.askedHow = false;
+    const casual = !parsed.reqs.length && !state.pending.length && (!k || k === 'smalltalk');
+    if (casual && (askedHow || ((has(t, W.fine) || has(t, W.notwell)) && k !== 'smalltalk')) && !has(t, W.done) && !has(t, W.cart) && !has(t, W.menu) && !(state.askedMore && isNo(t))) {
+      let qn = state.cart.length ? tx.more : tx.tellMe; if (L !== 'ar') qn = qn.charAt(0).toLowerCase() + qn.slice(1);
+      say((has(t, W.notwell) ? tx.notwell : tx.glad) + ' ' + qn); out.chips = state.cart.length ? [tx.chips.validate, tx.chips.menu] : [tx.chips.menu]; return out;
+    }
+    if (!parsed.reqs.length && has(t, W.inshallah) && !k) {
+      say(tx.inshallah + (state.pending.length ? '' : ' ' + (state.cart.length ? tx.more : tx.tellMe))); reprompt(true); out.chips = out.chips.length ? out.chips : (state.cart.length ? [tx.chips.validate, tx.chips.menu] : [tx.chips.menu]); return out;
+    }
+    const isPrice = has(t, W.price);
+    const isRemove = has(t, W.remove) || (isCancel && parsed.reqs.length > 0);
+    const isChange = has(t, W.change);
+
+    // Answer to a pending choice?
+    if (state.pending.length && !isRemove && !(isChange && parsed.reqs.length)) {
+      const p = state.pending[0];
+      if (k && !parsed.reqs.length && !(k === 'spicy' && !q)) { answer(k); return out; }
+      const fromMsg = opts(p.fam, work);
+      if (!parsed.reqs.length && Object.keys(fromMsg).length) {
+        const o = merge(p.opts, fromMsg);
+        const res = resolve(p.fam, o, L);
+        if (res.line) {
+          state.pending.shift();
+          const l = addLine(state, res.line, p.qty, p.note || noteFrom(work));
+          afterAdd([{ line: l, qty: p.qty }]);
+          return out;
+        }
+        p.opts = o; reprompt(); return out;
+      }
+      if (parsed.reqs.length) {
+        const cats = parsed.reqs.map(catOfReq);
+        state.pending.shift();
+        state.pending = state.pending.filter(x => !cats.includes(catOfReq(x)));
+        parsed.reqs.forEach(r => {
+          if (catOfReq(r) === catOfReq({ fam: p.fam, opts: p.opts }) && !r.explicit) r.qty = p.qty;
+          if (r.fam === p.fam && r.kind === 'fam') r.opts = merge(r.opts, p.opts);
+        });
+        // fall through to normal handling
+      } else {
+        if (has(t, W.thanks)) { state.pending = []; say(tx.thanks); out.chips = state.cart.length ? [tx.chips.validate, tx.chips.menu] : [tx.chips.menu]; return out; }
+        if (has(t, W.done)) { state.pending.shift(); finish(); return out; }
+        if (isNo(t)) { state.pending.shift(); afterAdd([]); return out; }
+        if (has(t, W.menu)) { state.pending = []; say(menuText(L)); out.chips = catChips(L); return out; }
+        p.tries = (p.tries || 0) + 1;
+        if (p.tries >= 2) { state.pending.shift(); say(tx.unknown); out.chips = state.cart.length ? [tx.chips.validate, tx.chips.menu] : [tx.chips.menu]; return out; }
+        reprompt(); return out;
+      }
+    }
+
+    // Questions about delivery, hours, payment... come before adding anything.
+    if (k && (!parsed.reqs.length || (q && !isPrice && !['recommend', 'group'].includes(k)))) {
+      if (!(k === 'spicy' && !q && parsed.reqs.length === 0 && state.cart.length)) { answer(k); return out; }
+    }
+
+    if (isRemove && parsed.reqs.length) {
+      const gone = [];
+      parsed.reqs.forEach(r => {
+        const res = resolve(r.fam, r.opts, L);
+        let match = res.line ? state.cart.filter(l => l.baseKey === res.line.key) : state.cart.filter(l => catOf(l) === catOfReq(r));
+        match.forEach(l => {
+          const n = r.explicit ? Math.min(r.qty, l.qty) : l.qty;
+          l.qty -= n; gone.push(n + ' x ' + shown(l));
+        });
+      });
+      state.cart = state.cart.filter(l => l.qty > 0);
+      const rcats = parsed.reqs.map(catOfReq);
+      state.pending = state.pending.filter(x => !rcats.includes(catOfReq(x)));
+      if (gone.length) say(tx.removed(gone.join(', '))); else say(tx.nothing);
+      if (state.cart.length) { say(recap(state, L)); say(tx.more); state.askedMore = true; out.chips = [tx.chips.validate, tx.chips.menu]; }
+      else { say(tx.emptyCart); out.chips = [tx.chips.menu]; }
+      return out;
+    }
+
+    if (isChange && parsed.reqs.length && state.cart.length) {
+      const reqs = parsed.reqs;
+      let from = null, to = null;
+      if (reqs.length >= 2 && catOfReq(reqs[0]) === catOfReq(reqs[1])) { from = reqs[0]; to = reqs[1]; }
+      else if (reqs.length === 1) to = reqs[0];
+      if (to) {
+        const pool = state.cart.filter(l => catOf(l) === catOfReq(to));
+        let old = null;
+        if (from) { const rf = resolve(from.fam, from.opts, L); old = pool.find(l => rf.line ? l.baseKey === rf.line.key : true); }
+        else old = pool.find(l => l.key === state.lastKey) || pool[pool.length - 1];
+        if (old) {
+          state.cart = state.cart.filter(l => l !== old);
+          const sameFam = old.rfam === to.fam;
+          let o = sameFam ? Object.assign({}, old.opts, to.opts) : to.opts;
+          if (sameFam && to.opts.meat2 && to.opts.meat === old.opts.meat && !old.opts.meat2) { o = Object.assign({}, o, { meat: to.opts.meat2 }); delete o.meat2; delete o.mixte; }
+          const qty = to.explicit ? to.qty : old.qty;
+          const res = resolve(to.fam, o, L);
+          if (res.line) { const l = addLine(state, res.line, qty, to.note || old.note); afterAdd([{ line: l, qty }], true); return out; }
+          state.pending.unshift({ fam: to.fam, opts: o, qty, note: to.note || old.note, tries: 0 });
+          reprompt(); return out;
+        }
+      }
+    }
+
+    if (isPrice && parsed.reqs.length) {
+      const parts = []; const lines = []; let chips = [];
+      parsed.reqs.forEach(r => { const pl = priceList(r, L); parts.push(pl.text); if (pl.line) lines.push({ line: pl.line, qty: r.qty, note: r.note }); else chips = chips.concat(pl.chips || []); });
+      say(parts.join('\n\n'));
+      if (lines.length && lines.length === parsed.reqs.length) { state.quoted = lines; say(tx.addIt); out.chips = [tx.chips.yes, tx.chips.menu]; }
+      else {
+        state.quoted = null; out.chips = chips.length ? chips.slice(0, 11) : [tx.chips.menu];
+        const open = parsed.reqs.filter(r => !resolve(r.fam, r.opts, L).line);
+        if (open.length === 1) state.pending = [{ fam: open[0].fam, opts: open[0].opts, qty: open[0].qty, note: open[0].note, tries: 0 }];
+      }
+      return out;
+    }
+
+    if (parsed.reqs.length === 1 && parsed.reqs[0].kind === 'fam' && !Object.keys(parsed.reqs[0].opts).length && parsed.reqs[0].note && !parsed.reqs[0].explicit) {
+      const tgt = [...state.cart].reverse().find(l => catOf(l) === catOfReq(parsed.reqs[0]));
+      if (tgt) { tgt.note = tgt.note ? tgt.note + ', ' + parsed.reqs[0].note : parsed.reqs[0].note; say(tx.noted(tgt.label, parsed.reqs[0].note)); say(tx.more); state.askedMore = true; out.chips = [tx.chips.validate, tx.chips.menu]; return out; }
+    }
+    if (k === 'recommend' && parsed.reqs.length) {
+      const g = parsed.reqs.find(r => r.kind === 'fam' && !resolve(r.fam, r.opts, L).line);
+      if (g && CHEAP[g.fam] && has(work, W.cheap)) say(tx.recommendIn(g.fam, CHEAP[g.fam]));
+      else if (!g || !has(work, W.cheap)) say(tx.recommend);
+      if (g) { state.pending = [{ fam: g.fam, opts: g.opts, qty: g.qty, note: g.note, tries: 0 }]; reprompt(); return out; }
+      out.chips = state.cart.length ? [tx.chips.validate, tx.chips.menu] : [tx.chips.menu]; return out;
+    }
+    if (parsed.reqs.length) {
+      state.quoted = null;
+      if (k === 'fries' || k === 'drink') say(tx[k]);
+      const added = take(parsed.reqs);
+      if (!added.length && !state.pending.length) { reprompt(); return out; }
+      afterAdd(added);
+      return out;
+    }
+
+    if (state.quoted && isYes(t)) {
+      const qd = state.quoted; state.quoted = null;
+      const added = qd.map(a => ({ line: addLine(state, a.line, a.qty, a.note), qty: a.qty }));
+      afterAdd(added); return out;
+    }
+    state.quoted = null;
+
+    // A note or an option for the last item: "sans oignons", "plutôt viande", "ajoute gratiné", "en XL".
+    if (state.cart.length) {
+      const last = lastLine();
+      const note = noteFrom(work);
+      if (note && !has(t, W.done)) {
+        last.note = last.note ? last.note + ', ' + note : note;
+        say(tx.noted(last.label, note)); say(tx.more); state.askedMore = true; out.chips = [tx.chips.validate, tx.chips.menu]; return out;
+      }
+      const ordered = [last].concat([...state.cart].reverse().filter(l => l !== last));
+      for (const ln of ordered) {
+        const o = opts(ln.rfam, work);
+        const editable = !['single', 'burger'].includes(ln.rfam) && Object.keys(o).length;
+        if (!(editable && (isChange || has(t, W.addOpt) || (ln.rfam !== 'pizza' && ntok(t) <= 3)))) continue;
+        const no = Object.assign({}, ln.opts, o);
+        const res = resolve(ln.rfam, no, L);
+        if (res.line && res.line.key !== ln.baseKey) {
+          const l = swapLine(state, ln, res.line);
+          afterAdd([{ line: l, qty: ln.qty }], true); return out;
+        }
+      }
+    }
+    if (isRemove) { say(tx.removeWhich); out.chips = state.cart.map(l => l.label).slice(0, 6); return out; }
+
+    if (has(t, W.done) && !has(t, W.menu)) { finish(); return out; }
+    if (state.askedMore && isNo(t)) { finish(); return out; }
+    if (has(t, W.cart)) { if (state.cart.length) { say(recap(state, L)); out.chips = [tx.chips.validate, tx.chips.menu]; } else { say(tx.emptyCart); out.chips = [tx.chips.menu]; } return out; }
+    if (k) { answer(k); return out; }
+    if (has(t, W.menu) || isPrice) { say(menuText(L)); out.chips = catChips(L); return out; }
+    if (isYes(t)) { say(tx.tellMe); out.chips = [tx.chips.menu]; return out; }
+    if (has(t, W.greet)) { say(tx.greet); out.chips = state.cart.length ? [tx.chips.validate, tx.chips.menu] : [tx.chips.menu]; return out; }
+    if (has(t, W.thanks)) { say(tx.thanks); out.chips = state.cart.length ? [tx.chips.validate, tx.chips.menu] : [tx.chips.menu]; return out; }
+    if (has(t, W.want)) { say(tx.tellMe); out.chips = [tx.chips.menu]; return out; }
+    state.fails = prevFails + 1;
+    say(!t ? tx.tellMe : state.fails >= 2 ? tx.handoff : tx.unknown); out.chips = state.cart.length ? [tx.chips.validate, tx.chips.menu] : [tx.chips.menu];
+    return out;
+  }
+
+  root.WB = { handle, newState, T, detectLang, parseItems, norm, fmt, menu: { PIZZAS, BURGERS, SMASH, TACOS, POUTINE, BANKAI, SANDWICH, SINGLES }, INFO };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const log = $('log'), chipsEl = $('chips'), form = $('f'), input = $('msg'), send = $('send'), ticketEl = $('ticket');
+  const AR = /[\u0600-\u06FF]/;
+  const START = ['Salam 👋', 'Voir le menu', 'Je veux commander'];
+  const EXAMPLES = [
+    'Salam, nheb 2 tacos viande gratiné',
+    'Une pizza thon et un double smash svp',
+    'بشحال بوتين تندرز XL ؟',
+    'Vous livrez jusqu\'à quelle heure ?',
+    'Hi, 2 beef tacos and a tuna pizza please',
+    'chhal tacos mixte poulet viande ?'
+  ];
+
+  let st = { bot: WB.newState(), log: [], chips: START, ticket: null };
+  let busy = false;
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = n => WB.fmt(n);
+
+  function bubble(who, text) {
+    const row = document.createElement('div');
+    row.className = 'row ' + who;
+    if (who === 'bot') { const a = document.createElement('div'); a.className = 'av sm'; a.setAttribute('aria-hidden', 'true'); a.textContent = 'WB'; row.appendChild(a); }
+    const b = document.createElement('div');
+    b.className = 'b';
+    if (AR.test(text)) b.dir = 'rtl';
+    b.textContent = text;
+    row.appendChild(b);
+    log.appendChild(row);
+    markLast();
+    log.scrollTop = log.scrollHeight;
+  }
+  function markLast() {
+    const rows = [...log.querySelectorAll('.row')];
+    rows.forEach((r, i) => r.classList.toggle('last', r.classList.contains('bot') && !(rows[i + 1] && rows[i + 1].classList.contains('bot'))));
+  }
+  function typing(on) {
+    let t = log.querySelector('.typing');
+    if (on && !t) {
+      t = document.createElement('div'); t.className = 'row bot last typing';
+      t.innerHTML = '<div class="av sm" aria-hidden="true">WB</div><div class="b" aria-label="WestBurger écrit"><i></i><i></i><i></i></div>';
+      log.appendChild(t); log.scrollTop = log.scrollHeight;
+    } else if (!on && t) t.remove();
+  }
+  function renderChips(list) {
+    chipsEl.innerHTML = (list || []).map((c, i) => '<button type="button" data-i="' + i + '">' + esc(c) + '</button>').join('');
+    chipsEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => submit(list[+b.dataset.i], true)));
+  }
+  function renderTicket() {
+    const o = st.ticket;
+    if (!o) { ticketEl.innerHTML = '<p class="empty">Confirmez une commande dans le chat : elle s\'affiche ici comme un bon de cuisine.</p>'; return; }
+    ticketEl.innerHTML =
+      '<div class="tt"><span>Nouvelle commande Instagram</span><span class="st">Confirmée</span></div>' +
+      '<ul>' + o.cart.map(l => '<li><span>' + l.qty + ' x ' + esc(l.label) + '</span><span>' + esc(fmt(l.qty * l.unit)) + '</span></li>').join('') + '</ul>' +
+      '<div class="tot"><span>Total</span><span>' + esc(fmt(o.total)) + '</span></div>' +
+      (o.allergy ? '<div class="who"><b>Allergie signalée :</b> ' + esc(o.allergy) + '</div>' : '') +
+      '<div class="who">' + (o.mode === 'delivery' ? 'Livraison' : 'À emporter') + ' · ' + esc(o.name) + ' · ' + esc(o.phone) +
+      (o.mode === 'delivery' ? '<br>' + esc(o.address) + '<br>Frais de livraison à confirmer' : '') + '</div>';
+  }
+  function save() {}
+
+  async function submit(text, fromChip) {
+    text = String(text || '').trim();
+    if (!text || busy) return;
+    busy = true;
+    input.value = ''; send.disabled = true;
+    renderChips([]);
+    bubble('me', text); st.log.push(['me', text]);
+    const r = WB.handle(st.bot, text, !!fromChip);
+    for (const m of r.msgs) {
+      typing(true);
+      await new Promise(res => setTimeout(res, matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : Math.min(1100, 450 + m.length * 4)));
+      typing(false);
+      bubble('bot', m); st.log.push(['bot', m]);
+    }
+    if (r.event && r.event.type === 'order') { st.ticket = r.event.order; renderTicket(); }
+    st.chips = r.chips && r.chips.length ? r.chips : (st.bot.started ? [] : START);
+    renderChips(st.chips);
+    busy = false;
+    save();
+  }
+
+  function reset() {
+    st = { bot: WB.newState(), log: [], chips: START, ticket: st.ticket };
+    log.querySelectorAll('.row').forEach(r => r.remove());
+    renderChips(START);
+    save();
+    input.focus();
+  }
+
+  function start(data) {
+    if (data && data.bot && Array.isArray(data.log)) {
+      st = data;
+      st.log.forEach(([w, t]) => bubble(w, t));
+      renderTicket();
+    }
+    renderChips(st.chips || START);
+  }
+
+  form.addEventListener('submit', e => { e.preventDefault(); submit(input.value, false); });
+  input.addEventListener('input', () => { send.disabled = !input.value.trim(); });
+  $('reset').addEventListener('click', reset);
+  $('exs').innerHTML = EXAMPLES.map((x, i) => '<button type="button" class="ex" data-i="' + i + '"' + (AR.test(x) ? ' dir="rtl"' : '') + '>' + esc(x) + '</button>').join('');
+  $('exs').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    submit(EXAMPLES[+b.dataset.i], false);
+    if (matchMedia('(max-width:900px)').matches) document.querySelector('.phone').scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  start({});
+}
+
+</script>
+</body>
+</html>
