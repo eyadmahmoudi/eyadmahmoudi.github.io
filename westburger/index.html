@@ -20,7 +20,8 @@ button:focus-visible,input:focus-visible,.ex:focus-visible{outline:3px solid var
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:40px;max-width:1180px;margin:0 auto;padding:32px 24px;min-height:100dvh;align-items:center}
 /* pitch panel */
 .side{background:var(--char);color:#f6efe7;border-radius:28px;padding:36px 36px 30px;position:relative;overflow:hidden}
-.side::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:34px solid var(--org);opacity:.9}
+.side::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:34px solid var(--org);opacity:.9;z-index:0}
+.side>*{position:relative;z-index:1}
 .kick{font-size:14px;color:var(--org2);font-weight:600;margin:0 0 14px;position:relative}
 .side h1{font:600 clamp(34px,4.4vw,50px)/1.05 Oswald,Impact,sans-serif;margin:0 0 16px;letter-spacing:.2px;position:relative;max-width:12ch}
 .side p{margin:0 0 18px;color:#e2d8cd;max-width:52ch}
@@ -303,6 +304,9 @@ form button:disabled{opacity:.35}
     fine: ['hmdlh', 'hmdl', 'hamdlh', 'hamdoullah', 'hamdoulah', 'hamdoulilah', 'hamdolah', 'hamdullah', 'lhamdoulah', 'lhamdoullah', 'l7amdoulah', 'l7amdoullah', 'el hamdoulilah', 'alhamdulillah', 'alhamdoulillah', 'hamdo', 'hmd', 'labas', 'la bas', 'labes', 'bien', 'tres bien', 'bien merci', 'super', 'nickel', 'impec', 'cv', 'ca va', 'mli7', 'mlih', 'bikhir', 'b5ir', 'bkhir', 'ghaya', 'chabba', 'fine', 'good', 'great', 'not bad', 'all good', 'الحمد لله', 'الحمدلله', 'حمدلله', 'لاباس', 'بخير', 'مليح', 'هايل', 'الحمد'],
     notwell: ['pas trop', 'pas bien', 'pas terrible', 'bof', 'moyen', 'fatigue', 'fatiguee', 'malade', 'mouch mlih', 'machi mlih', 'mechi mlih', 'ta3ban', 'ta3bana', 'mrid', 'not good', 'not great', 'not well', 'meh', 'tired', 'sick', 'ماشي مليح', 'تعبان', 'تعبانة', 'مريض', 'مقلق'],
     inshallah: ['inshallah', 'inchallah', 'nchallah', 'nchalah', 'inchalah', 'insha allah', 'in sha allah', 'ان شاء الله', 'إن شاء الله', 'انشاء الله', 'نشالله', 'إنشاء الله'],
+    about: ['wch fih', 'wach fih', 'wch fiha', 'wach fiha', 'wesh fih', 'wesh fiha', 'wch fihom', 'wach fihom', 'chnou fih', 'chnou fiha', 'chnowa fih', 'chnowa fiha', 'wach kayen fih', 'wach kayen fiha', 'wch kayen fih', 'wch kayen fiha', 'kach fih', 'wach dayer', 'wach dayra', 'kifach dayer', 'kifach dayra', 'ingredient', 'ingredients', 'ingrediant', 'ingrediants', 'c est quoi', 'cest quoi', 'c koi', 'c quoi', 'ckoi', 'compose', 'composee', 'composition', 'il y a quoi', 'y a quoi', 'quoi dedans', 'qu est ce qu il y a', 'qu y a t il', 'dedans', 'what s in', 'whats in', 'what is in', 'what s inside', 'what is it', 'what s it', 'contains', 'made of', 'description', 'شنو فيه', 'شنو فيها', 'واش فيه', 'واش فيها', 'واش كاين فيه', 'واش كاين فيها', 'مكونات', 'المكونات', 'شنو هو', 'واش هو', 'واش هي', 'كيفاش داير', 'كيفاش دايرة', 'ما هو', 'ماذا يحتوي', 'شنو فيهم'],
+    avail: ['disponible', 'dispo', 'dispos', 'vous avez', 'avez vous', 'il y a', 'y a', 'kayen', 'kayn', 'kayna', 'kaina', '3andkom', 'andkom', 'available', 'do you have', 'do you sell', 'is there', 'كاين', 'كاينة', 'عندكم', 'متوفر', 'متوفرة', 'هل لديكم', 'يوجد'],
+    orderVerb: ['je veux', 'je voudrais', 'j veux', 'jveux', 'donne', 'donnez', 'mets moi', 'mettez moi', 'envoie', 'envoyez', 'je prends', 'prends', 'commande', 'commander', 'ajoute', 'ajouter', 'rajoute', 'nheb', 'n7eb', 'nhab', 'n7ab', 'nhabb', 'bghit', 'bgheet', '3tini', 'atini', 'jibli', 'jibelna', 'jibna', 'zid', 'zidli', 'dirli', 'ndi', 'i want', 'i ll have', 'i ll take', 'i d like', 'i would like', 'give me', 'get me', 'can i get', 'can i have', 'could i get', 'order', 'نحب', 'بغيت', 'عطيني', 'جيبلي', 'زيد', 'زيدلي', 'أريد', 'اريد', 'ابغي', 'أطلب', 'اطلب'],
     halal: ['halal', '7lal', 'hlal', 'porc', 'haram', 'حلال', 'حرام'],
     spicy: ['piquant', 'piquante', 'pimente', 'pimentee', 'harissa', 'epice', 'epicee', '7ar', 'spicy', 'حار', 'حارة', 'هريسة', 'فلفل'],
     fish: ['poisson', 'poissons', 'fruits de mer', 'hout', '7out', 'seafood', 'fish', 'حوت', 'سمك', 'السمك'],
@@ -366,6 +370,8 @@ form button:disabled{opacity:.35}
       glad: 'Hamdoullah 🙏',
       notwell: 'Allah ysahel 🙏',
       inshallah: 'Inchallah 🙏',
+      yesAvail: 'Oui ✅',
+      noDetail: 'Pour le détail, l\'équipe vous confirme.',
       greet: 'Salam 👋 je vous sers quoi ?',
       added: lines => 'Noté ✅\n' + lines,
       totalNow: t => 'Total : ' + t,
@@ -447,6 +453,8 @@ form button:disabled{opacity:.35}
       glad: 'Hamdoullah 🙏',
       notwell: 'Allah ysahel 🙏',
       inshallah: 'Inchallah 🙏',
+      yesAvail: 'Ih kayen ✅',
+      noDetail: 'L\'équipe t2akedlek wach fih bdebt.',
       greet: 'Salam 👋 wach t7eb ?',
       added: lines => 'Mlih ✅\n' + lines,
       totalNow: t => 'Total : ' + t,
@@ -528,6 +536,8 @@ form button:disabled{opacity:.35}
       glad: 'الحمد لله 🙏',
       notwell: 'الله يسهل 🙏',
       inshallah: 'إن شاء الله 🙏',
+      yesAvail: 'ايه كاين ✅',
+      noDetail: 'الفريق يأكدلك واش فيه بالضبط.',
       greet: 'السلام 👋 واش تحب ؟',
       added: lines => 'مليح ✅\n' + lines,
       totalNow: t => 'المجموع : ' + t,
@@ -609,6 +619,8 @@ form button:disabled{opacity:.35}
       glad: 'Glad to hear 🙏',
       notwell: 'Sorry to hear that 🙏',
       inshallah: 'Inshallah 🙏',
+      yesAvail: 'Yes ✅',
+      noDetail: 'The team can confirm exactly what\'s in it.',
       greet: 'Hi 👋 what can I get you?',
       added: lines => 'Got it ✅\n' + lines,
       totalNow: t => 'Total: ' + t,
@@ -918,6 +930,29 @@ form button:disabled{opacity:.35}
     return { text: tx.unknown, chips: [tx.chips.menu] };
   }
 
+  const DESC = {
+    smash: { double: 'double steak haché smashé, double gruyère, sauce fromagère', triple: 'triple steak haché smashé, triple gruyère, sauce fromagère', quadruple: 'quadruple steak haché smashé, quadruple gruyère, sauce fromagère' },
+    single: { fishburger: 'filet de sole pané, salade, sauce tartare, gouda', fishchips: 'filet de sole pané, frites, salade, sauce tartare', galiofc: 'tenders + frites', panini3f: 'fromage fondu, camembert, gruyère + frites' },
+    sandwich: { poulet: 'filet de poulet mariné, champignons à la crème, salade, gruyère + frites', viande: 'steak haché, champignons à la crème, salade, gruyère + frites' },
+    bankai: { poulet: 'escalope, gruyère mozzarella, fromage fondu, sauce fromagère', viande: 'viande, gruyère mozzarella, fromage fondu, sauce fromagère', abat: 'abat, gruyère mozzarella, fromage fondu, sauce fromagère' }
+  };
+  const FAMDESC = { bankai: 'poulet, viande ou abat + gruyère mozzarella, fromage fondu, sauce fromagère', sandwich: 'escalope ou viande, champignons à la crème, salade, gruyère + frites', smash: 'steak haché smashé, gruyère, sauce fromagère', panini: 'fromage au choix (fondu, camembert, gruyère) + escalope, abat ou viande' };
+  // What is in an item, from the menu photos. '' when the menu does not say.
+  function describe(req, L) {
+    const r = resolve(req.fam, req.opts, L);
+    const o = req.opts;
+    let d = '', name = '', price = '';
+    if (r.line) { name = r.line.label.replace(/^Burger /, ''); price = fmt(r.line.unit); }
+    if (req.fam === 'burger' && o.burger) d = BURGERS.find(b => b[0] === o.burger)[3];
+    else if (req.fam === 'pizza' && o.pizza) d = PIZZAS.find(z => z[0] === o.pizza)[3];
+    else if (req.fam === 'smash' && o.size) d = DESC.smash[o.size];
+    else if (req.fam === 'single') d = DESC.single[o.id] || '';
+    else if (req.fam === 'sandwich' && o.meat) d = DESC.sandwich[o.meat];
+    else if (req.fam === 'bankai' && o.meat) d = DESC.bankai[o.meat];
+    else if (req.fam === 'panini' && o.cheese && o.meat) d = CHEESE_LABEL[o.cheese] + ', ' + MEAT_LABEL[o.meat];
+    return { line: r.line, name, price, d };
+  }
+
   function priceList(req, L) {
     const r = resolve(req.fam, req.opts, L);
     if (r.line) return { text: r.line.label + '  ' + fmt(r.line.unit), line: r.line };
@@ -1196,6 +1231,32 @@ form button:disabled{opacity:.35}
     const isPrice = has(t, W.price);
     const isRemove = has(t, W.remove) || (isCancel && parsed.reqs.length > 0);
     const isChange = has(t, W.change);
+
+    // A question about an item ("Omega wch fih ?", "kayen cosmic ?", "c'est quoi le Bankai ?") never adds it.
+    const isAbout = has(work, W.about) || has(t, W.about);
+    const isAvail = has(t, W.avail);
+    const orderVerb = has(t, W.orderVerb);
+    if (parsed.reqs.length && !isRemove && !isChange && !isPrice && k !== 'recommend' && !(k && !isAbout) && (isAbout || ((isAvail || q) && !orderVerb))) {
+      const parts = [], lines = []; let chips = [];
+      const opened = [];
+      parsed.reqs.forEach(r => {
+        const dd = describe(r, L);
+        if (dd.line) {
+          parts.push(dd.name + (dd.d ? ' : ' + dd.d : '') + ' · ' + dd.price + (dd.d || !isAbout ? '' : '\n' + tx.noDetail));
+          lines.push({ line: dd.line, qty: r.explicit ? r.qty : 1, note: r.note });
+        } else {
+          const ol = optionList(resolve(r.fam, r.opts, L).need, L, r);
+          const fd = isAbout ? FAMDESC[r.fam] : '';
+          parts.push((fd ? cap(r.fam) + ' : ' + fd + '\n' : '') + ol.text + (isAbout && !fd && !['burger', 'pizza'].includes(r.fam) ? '\n' + tx.noDetail : ''));
+          chips = chips.concat(ol.chips || []); opened.push(r);
+        }
+      });
+      state.pending = opened.length === 1 ? [{ fam: opened[0].fam, opts: opened[0].opts, qty: opened[0].explicit ? opened[0].qty : 1, note: opened[0].note, tries: 0 }] : [];
+      const head = !isAbout && isAvail ? tx.yesAvail + ' ' : '';
+      if (lines.length && !opened.length) { state.quoted = lines; say(head + parts.join('\n') + '\n' + tx.addIt); out.chips = [tx.chips.yes, tx.chips.menu]; }
+      else { state.quoted = null; say(head + parts.join('\n\n')); out.chips = chips.length ? chips.slice(0, 11) : [tx.chips.menu]; }
+      return out;
+    }
 
     // Answer to a pending choice?
     if (state.pending.length && !isRemove && !(isChange && parsed.reqs.length)) {
