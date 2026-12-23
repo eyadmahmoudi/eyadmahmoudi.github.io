@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -68,7 +68,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#client">Projects</a></li>
         <li><a href="#news">News</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="assets/cv.pdf?v=2" target="_blank" rel="noopener">CV ↗</a></li>
@@ -98,7 +98,7 @@
             <li><a href="#about"><span class="snav__num">01</span><span class="snav__line"></span><span class="snav__label">About</span></a></li>
             <li><a href="#research"><span class="snav__num">02</span><span class="snav__line"></span><span class="snav__label">Research</span></a></li>
             <li><a href="#experience"><span class="snav__num">03</span><span class="snav__line"></span><span class="snav__label">Experience</span></a></li>
-            <li><a href="#projects"><span class="snav__num">04</span><span class="snav__line"></span><span class="snav__label">Projects</span></a></li>
+            <li><a href="#client"><span class="snav__num">04</span><span class="snav__line"></span><span class="snav__label">Projects</span></a></li>
             <li><a href="#news"><span class="snav__num">05</span><span class="snav__line"></span><span class="snav__label">News</span></a></li>
             <li><a href="#contact"><span class="snav__num">06</span><span class="snav__line"></span><span class="snav__label">Contact</span></a></li>
           </ul>
@@ -267,9 +267,40 @@
         </article>
       </section>
 
-      <!-- 05 ENSIA PROJECTS -->
+      <!-- 05 CLIENT WORK -->
+      <section id="client" class="section" aria-labelledby="client-title">
+        <header class="section__head reveal"><span class="section__num mono">// 05</span><h2 id="client-title">Client Work</h2><span class="pill mono">freelance</span></header>
+
+        <article class="feature glow reveal">
+          <div class="feature__media feature__media--static">
+            <picture>
+              <source srcset="assets/shadda-app.webp" type="image/webp">
+              <img src="assets/shadda-app.png" alt="Shadda, an Arabic voice app on two phones: recording a sentence, then the result with a strength slider and the letter it found on the waveform" width="1600" height="900" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="feature__body">
+            <p class="status mono"><span class="dot dot--cyan" aria-hidden="true"></span>Built · Dec 2026</p>
+            <h3>Shadda <span class="muted" lang="ar" dir="rtl">شدّة</span></h3>
+            <p class="feature__lede">An Arabic voice app. Record any sentence and get it back in your own voice, with every doubled letter (the shadda) held much longer. You choose how strong, from 1 to 10.</p>
+            <dl class="cs__grid cs__grid--compact">
+              <div class="cs__cell"><dt class="mono">Problem</dt><dd>The client wanted to exaggerate the shadda in everyday spoken Arabic, while the person still sounds like themselves.</dd></div>
+              <div class="cs__cell"><dt class="mono">My role</dt><dd>Sole developer: the audio engine, the app and the tests.</dd></div>
+              <div class="cs__cell"><dt class="mono">Key decisions</dt><dd><ul class="ticks">
+                <li>A speech model finds the doubled letters by itself. One tap turns a letter off or adds a missed one.</li>
+                <li>Only that letter is stretched, so the voice and its pitch stay the same.</li>
+                <li>It runs in the phone's browser, and recordings are deleted after 24 hours.</li>
+              </ul></dd></div>
+              <div class="cs__cell"><dt class="mono">Result</dt><dd>A working app for standard Arabic, Algerian darija and recitation. Private client project, so there is no public link.</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Stack"><li>Python</li><li>PyTorch</li><li>FastAPI</li><li>Next.js</li><li>Docker</li></ul>
+            <a class="btn btn--primary" href="#contact"><span>Need an app like this?</span> <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+      </section>
+
+      <!-- 06 ENSIA PROJECTS -->
       <section id="projects" class="section" aria-labelledby="ensia-title">
-        <header class="section__head reveal"><span class="section__num mono">// 05</span><h2 id="ensia-title">ENSIA Projects</h2><span class="pill mono">academic coursework</span></header>
+        <header class="section__head reveal"><span class="section__num mono">// 06</span><h2 id="ensia-title">ENSIA Projects</h2><span class="pill mono">academic coursework</span></header>
 
         <div class="filters reveal" role="group" aria-label="Filter projects">
           <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
@@ -370,9 +401,9 @@
         <p class="grid__empty mono" id="grid-empty" hidden>No projects in this category yet.</p>
       </section>
 
-      <!-- 06 PERSONAL PROJECTS -->
+      <!-- 07 PERSONAL PROJECTS -->
       <section id="personal" class="section" aria-labelledby="personal-title">
-        <header class="section__head reveal"><span class="section__num mono">// 06</span><h2 id="personal-title">Personal Projects</h2><span class="pill mono">built on my own time</span></header>
+        <header class="section__head reveal"><span class="section__num mono">// 07</span><h2 id="personal-title">Personal Projects</h2><span class="pill mono">built on my own time</span></header>
 
         <article class="feature glow reveal">
           <a class="feature__media" href="https://www.quran-reels.tech" target="_blank" rel="noopener" aria-label="Open Quran Reels Studio">
@@ -401,10 +432,11 @@
         </article>
       </section>
 
-      <!-- 07 NEWS -->
+      <!-- 08 NEWS -->
       <section id="news" class="section" aria-labelledby="news-title">
-        <header class="section__head reveal"><span class="section__num mono">// 07</span><h2 id="news-title">News</h2></header>
+        <header class="section__head reveal"><span class="section__num mono">// 08</span><h2 id="news-title">News</h2></header>
         <ol class="news">
+          <li class="reveal"><time class="mono" datetime="2026-12">Dec 2026</time><p>Built <a class="hl" href="#client">Shadda</a>, an Arabic voice app for a client.</p></li>
           <li class="reveal"><time class="mono" datetime="2026-12">Dec 2026</time><p>Launched this site, with two live demos: federated learning and a Q-learning maze.</p></li>
           <li class="reveal"><time class="mono" datetime="2026">2026</time><p>Started my final-year project on multimodal federated learning, co-supervised with Bournemouth University (UK).</p></li>
           <li class="reveal"><time class="mono" datetime="2026">2026</time><p>Forsa TIC Hackathon: built a multilingual RAG chatbot for Algérie Télécom.</p></li>
@@ -416,9 +448,9 @@
 
       <!-- NOTES: hidden until notes/missing-modalities.html is finished. Restore the card from git history (commit b13296c). -->
 
-      <!-- 08 SKILLS -->
+      <!-- 09 SKILLS -->
       <section id="skills" class="section" aria-labelledby="skills-title">
-        <header class="section__head reveal"><span class="section__num mono">// 08</span><h2 id="skills-title">Skills</h2></header>
+        <header class="section__head reveal"><span class="section__num mono">// 09</span><h2 id="skills-title">Skills</h2></header>
         <div class="skills">
           <div class="skills__group reveal">
             <h3 class="mono">AI / ML</h3>
@@ -448,9 +480,9 @@
         </div>
       </section>
 
-      <!-- 09 EDUCATION -->
+      <!-- 10 EDUCATION -->
       <section id="education" class="section" aria-labelledby="education-title">
-        <header class="section__head reveal"><span class="section__num mono">// 09</span><h2 id="education-title">Education</h2></header>
+        <header class="section__head reveal"><span class="section__num mono">// 10</span><h2 id="education-title">Education</h2></header>
         <ol class="edu">
           <li class="reveal">
             <time class="mono">Sep 2022 → Jul 2027</time>
@@ -463,9 +495,9 @@
         </ol>
       </section>
 
-      <!-- 10 CONTACT -->
+      <!-- 11 CONTACT -->
       <section id="contact" class="section contact" aria-labelledby="contact-title">
-        <header class="section__head reveal"><span class="section__num mono">// 10</span></header>
+        <header class="section__head reveal"><span class="section__num mono">// 11</span></header>
         <h2 id="contact-title" class="contact__title reveal">Let's build <span class="grad grad--anim">something.</span></h2>
         <p class="contact__sub reveal">Research collaborations, remote roles, freelance work. My inbox is open.</p>
         <ul class="contact__links reveal">
@@ -491,8 +523,8 @@
   </div>
 
   <div class="toast mono" role="status" aria-live="polite"></div>
-  <script src="main.js?v=7" defer></script>
-  <script src="demos/fl-demo.js?v=7" defer></script>
-  <script src="demos/maze-rl.js?v=7" defer></script>
+  <script src="main.js?v=8" defer></script>
+  <script src="demos/fl-demo.js?v=8" defer></script>
+  <script src="demos/maze-rl.js?v=8" defer></script>
 </body>
 </html>

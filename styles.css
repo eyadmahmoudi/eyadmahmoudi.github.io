@@ -435,6 +435,7 @@ strong { font-weight: 600; color: var(--text); }
 .feature__media::after { content: "Open ↗"; position: absolute; right: 14px; bottom: 14px; padding: 8px 12px; border-radius: 999px; font: 500 0.75rem/1 var(--font-mono); background: rgba(5, 7, 11, 0.85); color: var(--accent); opacity: 0; transform: translateY(8px); transition: all 0.35s var(--ease); }
 .feature:hover .feature__media img { transform: scale(1.05); }
 .feature:hover .feature__media::after { opacity: 1; transform: none; }
+.feature__media--static::after { display: none; }
 .feature__body { padding: clamp(20px, 3.4vw, 32px); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .feature__body h3 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 700; }
 .feature__lede { color: var(--muted); }
