@@ -10,7 +10,7 @@ demos/fl-demo.js              federated-learning toy simulation (illustrative on
 demos/maze-rl.js              tabular Q-learning maze demo
 notes/missing-modalities.html research note (draft)
 404.html                      custom not-found page
-assets/                       cv.pdf, og-image.png, favicons, quran-reels.png/.webp, shadda-app.png/.webp
+assets/                       cv.pdf, og-image.png, favicons, quran-reels.png/.webp, shadda-app.png/.webp, marketplace.png/.webp
 ```
 
 Run locally: `python3 -m http.server` then open http://localhost:8000.
