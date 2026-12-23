@@ -436,6 +436,7 @@ strong { font-weight: 600; color: var(--text); }
 .feature:hover .feature__media img { transform: scale(1.05); }
 .feature:hover .feature__media::after { opacity: 1; transform: none; }
 .feature__media--static::after { display: none; }
+.feature + .feature { margin-top: clamp(24px, 4vw, 40px); }
 .feature__body { padding: clamp(20px, 3.4vw, 32px); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .feature__body h3 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 700; }
 .feature__lede { color: var(--muted); }
