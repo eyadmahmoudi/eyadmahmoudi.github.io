@@ -176,6 +176,26 @@
     setTimeout(() => { btn.textContent = "copy"; }, 1800);
   }));
 
+  /* ---------- hero android: three.js, fetched only after the page has loaded ---------- */
+  const stage = document.getElementById("stage"), figure = document.getElementById("android");
+  if (stage && figure) {
+    const still = () => {
+      if (stage.querySelector(".stage__still")) return;
+      figure.remove();
+      stage.prepend(Object.assign(new Image(), { className: "stage__still", src: "figure/android.webp", alt: "" }));
+    };
+    const canRun = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
+    const load = () => {
+      if (navigator.connection?.saveData || !canRun()) return still();
+      import("./figure/android.js?v=1")
+        .then((m) => m.mount({ canvas: figure, stage, data: "figure/android.bin?v=1", reduced: reduceMotion.matches }))
+        .then(() => stage.classList.add("is-live"))
+        .catch(still);
+    };
+    const soon = () => ("requestIdleCallback" in window ? requestIdleCallback(load, { timeout: 800 }) : setTimeout(load, 200));
+    if (document.readyState === "complete") soon(); else window.addEventListener("load", soon, { once: true });
+  }
+
   /* ---------- background: drifting "federated" constellation ---------- */
   const canvas = document.getElementById("bg-canvas");
   if (canvas && canvas.getContext) {

@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 
   <script type="application/ld+json">
   {
@@ -78,6 +78,7 @@
     <canvas id="bg-canvas"></canvas>
     <span class="blob blob--1"></span><span class="blob blob--2"></span><span class="blob blob--3"></span>
   </div>
+  <canvas id="android" class="android" aria-hidden="true"></canvas>
   <div class="spotlight" aria-hidden="true"></div>
 
   <!-- mobile top bar (hidden on wide screens, where the left column has the nav) -->
@@ -102,6 +103,12 @@
   </header>
 
   <div class="layout">
+    <!-- ================= HERO FIGURE: figure/android.src.js draws it on #android ================= -->
+    <div class="stage" id="stage" role="img" aria-label="An android built from metal plates, linked to a network of glowing nodes. Some plates lift away and it keeps running.">
+      <noscript><img class="stage__still" src="figure/android.webp" alt=""></noscript>
+      <p class="stage__note mono" aria-hidden="true"><span class="stage__dot"></span><span class="stage__mouse">Move over it: parts go missing, it keeps running.</span><span class="stage__touch">Touch it: parts go missing, it keeps running.</span></p>
+    </div>
+
     <!-- ================= LEFT: sticky intro + nav ================= -->
     <header class="side">
       <div class="side__top">
@@ -627,7 +634,7 @@
       <footer class="footer">
         <div>
           <p>© 2026 Mahmoudi Mohamed Eyad · Algiers</p>
-          <p class="footer__built mono">Built by hand with HTML, CSS &amp; vanilla JS · no trackers</p>
+          <p class="footer__built mono">Built by hand with HTML, CSS, vanilla JS &amp; three.js · no trackers</p>
         </div>
         <a class="mono" href="#top">back to top ↑</a>
       </footer>
@@ -635,7 +642,7 @@
   </div>
 
   <div class="toast mono" role="status" aria-live="polite"></div>
-  <script src="main.js?v=10" defer></script>
+  <script src="main.js?v=11" defer></script>
   <script src="demos/touches.js?v=2" defer></script>
   <script src="demos/fl-demo.js?v=10" defer></script>
   <script src="demos/maze-rl.js?v=10" defer></script>

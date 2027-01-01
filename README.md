@@ -6,6 +6,10 @@ Personal portfolio of Mahmoudi Mohamed Eyad. Plain HTML/CSS/JS, no build step, h
 index.html                    single page (sticky left column + scrolling content)
 styles.css                    theme, layout, animations
 main.js                       nav, reveals, typewriter, counters, filters, tilt, background
+figure/android.js             the 3D android in the hero (built file: three.js r188 + figure/android.src.js)
+figure/android.src.js         its source
+figure/android.bin            its body: plates cut from the MakeHuman base mesh (CC0)
+figure/android.webp           still picture, shown when WebGL is missing or data saver is on
 demos/fl-demo.js              federated-learning toy simulation (illustrative only)
 demos/maze-rl.js              tabular Q-learning maze demo
 demos/touches.js              name made of particles, Shadda slider, Hwayejna size picker, Flamiste order
@@ -16,6 +20,9 @@ assets/                       cv.pdf, og-image.png, favicons, quran-reels.png/.w
 
 Run locally: `python3 -m http.server` then open http://localhost:8000.
 When you change CSS/JS, bump the `?v=` number in index.html so browsers fetch the new files.
+
+Rebuild the android after editing `figure/android.src.js`:
+`npm i three@0.188 esbuild && npx esbuild figure/android.src.js --bundle --minify --format=esm --target=es2020 --outfile=figure/android.js`, then bump `?v=` for it in main.js.
 
 ## TODO (search the code for `TODO`; nothing is shown on the page until filled)
 - Research: one or two of your own method decisions
