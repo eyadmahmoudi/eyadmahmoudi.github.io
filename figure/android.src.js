@@ -104,6 +104,7 @@ if (g > 0.) {
   vec3 sc = p4.xyz, sn = normalize(n4.xyz + 1e-4), an = normalize(aN);
   float air = sin(3.14159 * tk);
   sc += (rd * (.25 + .5 * aR.x) + vec3(-sc.y, sc.x, 0.) * .5 + sn * .2) * air;
+  float far = length(sc); if (far > 1.2) sc *= mix(1., (1.2 + .65 * (1. - exp((1.2 - far) / .65))) / far, air); // stay inside the small canvas
   vec3 sv = (modelViewMatrix * uShapeM * vec4(sc, 1.)).xyz;
   float sNear = smoothstep(.62, .05, rayDist(sv, uRay)) * uPtrA, sRing = rayDist(sv, uWaveRay) - uWaveT * 3.4, sWave = exp(-sRing * sRing * 14.) * exp(-uWaveT * 2.4) * step(.0001, uWaveT);
   sc += sn * (sNear * (.1 + .3 * aR.x) + sWave * .45 + .01 * idle);
@@ -454,13 +455,22 @@ export async function mount({ canvas, stage, data, shapes, reduced }) {
   const eyeLight = new PointLight("#ff8a55", 0, 2.4, 1.6); eyeLight.position.set(0.5, 1.5, 1.75); headParts.add(eyeLight);
 
   /* ---------- size and place ---------- */
+  /* wide screens, past the hero: the objects live in one corner, so the canvas shrinks to it (far fewer pixels to draw and blend) */
+  let boxKey = "";
+  const unbox = () => { boxKey = ""; camera.clearViewOffset(); canvas.style.cssText = ""; };
+  const fitCanvas = () => {
+    const on = brk === 1 && !spot.narrow && stops.length > 0, s = Math.round(spot.size * 1.7), x = Math.round(spot.x - s / 2), y = Math.round(spot.y - s / 2), key = on ? `${x} ${y} ${s} ${dpr}` : "";
+    if (key === boxKey) return;
+    if (!on) { unbox(); renderer.setSize(W, H, false); return; }
+    boxKey = key; camera.setViewOffset(W, H, x, y, s, s); canvas.style.cssText = `inset:auto;left:${x}px;top:${y}px;width:${s}px;height:${s}px`; renderer.setSize(s, s, false);
+  };
   let t = 0, last = 0, raf = 0, build = 0, brk = 0, alive = true;
   const head = { x: 0, y: 0 };
   let W = 0, H = 0, dpr = 1, unit = 1, baseX = 0, baseY = 0;
   const MAXD = Math.min(window.devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1.6 : 1.8);
   dpr = MAXD;
   const layout = () => {
-    W = innerWidth; H = canvas.clientHeight || innerHeight;
+    unbox(); W = innerWidth; H = canvas.clientHeight || innerHeight;
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
     unit = (2 * Math.tan((camera.fov * Math.PI) / 360) * DIST) / H; // world units per CSS pixel at z = 0
@@ -538,7 +548,7 @@ export async function mount({ canvas, stage, data, shapes, reduced }) {
     U.uBreak.value = brk; U.uFadeAll.value = 1 - smooth(0.55, 1, brk);
     rig.position.set(baseX, baseY + Math.min(scrollY, stage.offsetHeight * 1.1) * unit * 0.55, 0);
     inner.visible = brk < 0.5; mask.visible = brk < 0.99; net.forEach((o) => { o.visible = U.uFadeAll.value > 0.002; });
-    if (stops.length) placeStory(walk(dt)); storyGlow.visible = U.uStory.value > 0.002;
+    if (stops.length) placeStory(walk(dt)); fitCanvas(); storyGlow.visible = U.uStory.value > 0.002;
     headPivot.rotation.set(U.uHead.value.y, U.uHead.value.x, 0); headPivot.position.y = 0.3 + U.uBreath.value * 0.013;
     const on = smooth(0.8, 1, build) * (1 - smooth(0.06, 0.3, brk)); headParts.visible = on > 0.001; hubs.forEach((g) => g.scale.setScalar(Math.max(0.001, on)));
     const lid = blink < 0.16 ? Math.abs(blink / 0.08 - 1) : 1, flick = 0.9 + 0.1 * Math.sin(t * 2.1);
@@ -595,6 +605,7 @@ export async function mount({ canvas, stage, data, shapes, reduced }) {
 
   layout(); brk = scrollP(); at = target();
   await renderer.compileAsync(scene, camera);
+  storyGlow.visible = true; renderer.render(scene, camera); // first use is what costs: pay for it now, not on the first scroll
   new ResizeObserver(() => { measure(); reduced ? still() : wake(); }).observe(document.getElementById("main") || document.body);
   let rt, lw = innerWidth;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth === lw && matchMedia("(pointer: coarse)").matches) return; lw = innerWidth; layout(); reduced ? still() : wake(); }, 120); });

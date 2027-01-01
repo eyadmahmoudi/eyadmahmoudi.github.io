@@ -240,16 +240,18 @@
         if (n.hub) { ctx.strokeStyle = `rgba(56, 214, 255, ${0.12 + 0.2 * tw})`; ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 6 + 3 * tw, 0, Math.PI * 2); ctx.stroke(); }
       }
     };
+    let odd = false;
     const step = (t) => {
+      raf = requestAnimationFrame(step);
+      if ((odd = !odd)) return; // the dots drift slowly: every second frame looks the same and costs half
       for (const n of nodes) {
         const dx = n.x - pointer.x, dy = n.y - pointer.y, d = Math.hypot(dx, dy);
-        if (d < 130 && d > 0.01) { n.x += (dx / d) * 0.7; n.y += (dy / d) * 0.7; }
-        n.x += n.vx; n.y += n.vy;
+        if (d < 130 && d > 0.01) { n.x += (dx / d) * 1.4; n.y += (dy / d) * 1.4; }
+        n.x += n.vx * 2; n.y += n.vy * 2;
         if (n.x < -20) n.x = w + 20; else if (n.x > w + 20) n.x = -20;
         if (n.y < -20) n.y = h + 20; else if (n.y > h + 20) n.y = -20;
       }
       draw(t);
-      raf = requestAnimationFrame(step);
     };
     const start = () => {
       cancelAnimationFrame(raf);
