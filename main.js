@@ -34,7 +34,7 @@
   /* ---------- reveal on scroll (staggered) ---------- */
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion.matches) {
-    const io = new IntersectionObserver((entries) => {
+    const show = (entries, io) => {
       let i = 0;
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -42,8 +42,13 @@
         entry.target.classList.add("is-visible");
         io.unobserve(entry.target);
       });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    };
+    const io = new IntersectionObserver(show, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    /* on wide screens the left column is pinned: what sits at its bottom never scrolls up into view, so don't wait for it */
+    const wide = window.matchMedia("(min-width: 1100px)"), side = [...reveals].filter((el) => el.closest(".side"));
+    const showSide = () => { if (wide.matches) side.forEach((el, i) => { el.style.transitionDelay = `${Math.min(i, 5) * 80}ms`; el.classList.add("is-visible"); }); };
     reveals.forEach((el) => io.observe(el));
+    requestAnimationFrame(showSide); wide.addEventListener("change", showSide);
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
