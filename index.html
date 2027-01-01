@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 
   <script type="application/ld+json">
   {
@@ -428,6 +428,61 @@
         <article class="feature glow reveal">
           <div class="feature__media feature__media--static">
             <picture>
+              <source srcset="assets/flamiste.webp" type="image/webp">
+              <img src="assets/flamiste.png" alt="Flamiste, a burger restaurant: the cashier screen with new orders on a tablet, the menu and the home page with the name on fire on two phones" width="1600" height="900" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="feature__body">
+            <p class="status mono"><span class="dot dot--amber" aria-hidden="true"></span>Jan 2027 · online soon</p>
+            <h3>Flamiste</h3>
+            <p class="feature__lede">A website for a burger restaurant in Sidi Bel Abbès. The customer orders on his phone, the order rings at the cashier, and he calls to confirm.</p>
+            <div class="try">
+              <div class="try__top"><p class="mono try__label">// try it · send an order</p><button type="button" class="chip-btn" id="fl-send">Order a burger</button></div>
+              <ul class="try__orders" id="fl-orders" aria-live="polite"></ul>
+              <p class="try__row"><span id="fl-note">This is the cashier's screen. Nothing yet.</span><span class="mono try__hint">sample orders</span></p>
+            </div>
+            <dl class="cs__grid cs__grid--compact">
+              <div class="cs__cell"><dt class="mono">Problem</dt><dd>Orders sent as messages are easy to miss when everybody is busy in the kitchen.</dd></div>
+              <div class="cs__cell"><dt class="mono">My role</dt><dd>Designed and built it end to end.</dd></div>
+              <div class="cs__cell"><dt class="mono">Key decisions</dt><dd><ul class="ticks">
+                <li>One tap sends the order and opens the phone app, with the number ready.</li>
+                <li>The owner changes dishes, prices and 48-hour specials alone, from his phone.</li>
+                <li>It runs on simple shared hosting: PHP and files, no database.</li>
+              </ul></dd></div>
+              <div class="cs__cell"><dt class="mono">Result</dt><dd>A full ordering system. In tests, an order reaches the cashier in under 2 seconds, with <strong>more than <span class="count" data-to="120">120</span> automated tests</strong> passing.</dd></div>
+            </dl>
+            <ul class="tags"><li>Astro</li><li><svg class="ico i-typescript" aria-hidden="true"><use href="#i-typescript"/></svg>TypeScript</li><li>PHP</li></ul>
+          </div>
+        </article>
+
+        <article class="feature glow reveal">
+          <div class="feature__media feature__media--static">
+            <picture>
+              <source srcset="assets/hams.webp" type="image/webp">
+              <img src="assets/hams.png" alt="Hams, an Arabic whisper app on two phones: placing the vowel marks letter by letter, then the player with its sound sliders" width="1600" height="900" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="feature__body">
+            <p class="status mono"><span class="dot dot--cyan" aria-hidden="true"></span>Jan 2027</p>
+            <h3>Hams <span class="muted" lang="ar" dir="rtl">همس</span></h3>
+            <p class="feature__lede">An Arabic whisper voice. Type a sentence, place the vowel marks yourself, hear it whispered, then shape the sound with sliders.</p>
+            <dl class="cs__grid cs__grid--compact">
+              <div class="cs__cell"><dt class="mono">Problem</dt><dd>Arabic voices often guess the vowels wrong, and a whisper is hard to control.</dd></div>
+              <div class="cs__cell"><dt class="mono">My role</dt><dd>Designed and built it end to end.</dd></div>
+              <div class="cs__cell"><dt class="mono">Key decisions</dt><dd><ul class="ticks">
+                <li>You place every mark letter by letter, and the app never adds one by itself.</li>
+                <li>The base voice comes from ElevenLabs. My own sound engine then reshapes a single letter: throat tension, airflow, muscle effort.</li>
+                <li>A sentence is generated once. Moving a slider never calls the paid service again.</li>
+              </ul></dd></div>
+              <div class="cs__cell"><dt class="mono">Result</dt><dd>A working phone app with saved sounds and MP3 download, and <strong><span class="count" data-to="260">260</span> automated tests</strong> passing.</dd></div>
+            </dl>
+            <ul class="tags"><li><svg class="ico i-python" aria-hidden="true"><use href="#i-python"/></svg>Python</li><li><svg class="ico i-fastapi" aria-hidden="true"><use href="#i-fastapi"/></svg>FastAPI</li><li><svg class="ico i-nextdotjs" aria-hidden="true"><use href="#i-nextdotjs"/></svg>Next.js</li><li><svg class="ico i-docker" aria-hidden="true"><use href="#i-docker"/></svg>Docker</li></ul>
+          </div>
+        </article>
+
+        <article class="feature glow reveal">
+          <div class="feature__media feature__media--static">
+            <picture>
               <source srcset="assets/shadda-app.webp" type="image/webp">
               <img src="assets/shadda-app.png" alt="Shadda, an Arabic voice app on two phones: recording a sentence, then the result with a strength slider and the letter it found on the waveform" width="1600" height="900" loading="lazy" decoding="async">
             </picture>
@@ -492,6 +547,7 @@
       <section id="news" class="section" aria-labelledby="news-title">
         <header class="section__head reveal"><span class="section__num mono">// 07</span><h2 id="news-title">News</h2></header>
         <ol class="news">
+          <li class="reveal"><time class="mono" datetime="2027-01">Jan 2027</time><p>Finished two new projects: Flamiste, online orders for a restaurant, and Hams, an Arabic whisper voice.</p></li>
           <li class="reveal"><time class="mono" datetime="2027-01">Jan 2027</time><p>Finished the experiments for my final-year project. Now writing the thesis.</p></li>
           <li class="reveal"><time class="mono" datetime="2026-12">Dec 2026</time><p>Launched this site, with two live demos: federated learning and a Q-learning maze.</p></li>
           <li class="reveal"><time class="mono" datetime="2026">2026</time><p>Started my final-year project on multimodal federated learning, co-supervised with Bournemouth University (UK).</p></li>
@@ -580,7 +636,7 @@
 
   <div class="toast mono" role="status" aria-live="polite"></div>
   <script src="main.js?v=10" defer></script>
-  <script src="demos/touches.js?v=1" defer></script>
+  <script src="demos/touches.js?v=2" defer></script>
   <script src="demos/fl-demo.js?v=10" defer></script>
   <script src="demos/maze-rl.js?v=10" defer></script>
 </body>

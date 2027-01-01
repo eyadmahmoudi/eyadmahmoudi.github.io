@@ -116,4 +116,23 @@
     sizes.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick(b.dataset.size); });
     pick("M");
   }
+
+  /* ---------- Flamiste: an order arrives at the cashier ---------- */
+  const send = document.getElementById("fl-send");
+  if (send) {
+    const list = document.getElementById("fl-orders"), note = document.getElementById("fl-note");
+    const people = [["Lina", "Delivery", "1 150 DA"], ["Amine", "Takeaway", "950 DA"], ["Sara", "On site", "1 900 DA"], ["Karim", "Takeaway", "800 DA"]];
+    let next = 0;
+    send.addEventListener("click", () => {
+      const [name, mode, total] = people[next++ % people.length], li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "try__order is-new";
+      for (const t of [name, mode, total]) { const x = document.createElement("span"); x.textContent = t; b.append(x); }
+      b.addEventListener("click", () => {
+        if (!b.classList.contains("is-new")) return;
+        b.classList.remove("is-new"); b.children[1].textContent = "In 15 min"; note.textContent = `${name}'s order is confirmed.`;
+      });
+      li.append(b); list.prepend(li); if (list.children.length > 3) list.lastElementChild.remove();
+      note.textContent = `It rings. Tap ${name} to confirm.`;
+    });
+  }
 })();

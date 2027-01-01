@@ -8,10 +8,10 @@ styles.css                    theme, layout, animations
 main.js                       nav, reveals, typewriter, counters, filters, tilt, background
 demos/fl-demo.js              federated-learning toy simulation (illustrative only)
 demos/maze-rl.js              tabular Q-learning maze demo
-demos/touches.js              name made of particles, Shadda slider, Hwayejna size picker
+demos/touches.js              name made of particles, Shadda slider, Hwayejna size picker, Flamiste order
 notes/missing-modalities.html research note (draft)
 404.html                      custom not-found page
-assets/                       cv.pdf, og-image.png, favicons, quran-reels.png/.webp, shadda-app.png/.webp, marketplace.png/.webp
+assets/                       cv.pdf, og-image.png, favicons, quran-reels.png/.webp, flamiste.png/.webp, hams.png/.webp, shadda-app.png/.webp, marketplace.png/.webp
 ```
 
 Run locally: `python3 -m http.server` then open http://localhost:8000.
