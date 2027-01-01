@@ -1,13 +1,13 @@
 /* Eyad Mahmoudi · portfolio: the android in the hero.
    Source of android.js. Body: MakeHuman base mesh (CC0), cut into plates offline (android.bin).
-   Plates lift where the pointer is, a patch "goes missing" now and then, and the whole
-   figure breaks up as you scroll. Everything moves on the GPU in a handful of draw calls. */
+   Plates lift where the pointer is, a patch "goes missing" now and then, and as you scroll the
+   figure breaks up and its plates rebuild into one object per section (shapes.bin, see shapes.mjs). Everything moves on the GPU in a handful of draw calls. */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Points, LineSegments, Sprite, BufferGeometry, BufferAttribute,
   MeshStandardMaterial, MeshBasicMaterial, ShaderMaterial, SpriteMaterial, CanvasTexture, Color, Vector2, Vector3, Matrix4,
   SphereGeometry, TorusGeometry, CylinderGeometry, CircleGeometry, RingGeometry, TubeGeometry, BoxGeometry, CatmullRomCurve3,
   DirectionalLight, PointLight, PMREMGenerator, ACESFilmicToneMapping, CustomBlending, SrcAlphaFactor, OneFactor, ZeroFactor,
-  AddEquation, BackSide, DoubleSide, FrontSide,
+  AddEquation, BackSide, DoubleSide, FrontSide, DataTexture, FloatType, RGBAFormat, Quaternion, Euler,
 } from "three";
 
 const TAU = Math.PI * 2;
@@ -25,6 +25,7 @@ const RIG = /* glsl */ `
 uniform float uT, uBuild, uBreak, uPtrA, uWaveT, uBreath, uFailA;
 uniform vec3 uRay, uWaveRay, uFailC;
 uniform vec2 uHead;
+uniform mat4 uShapeM; uniform float uMix; uniform vec2 uRows;
 vec3 rotAx(vec3 v, vec3 k, float a) { float c = cos(a), s = sin(a); return v * c + cross(k, v) * s + k * dot(k, v) * (1. - c); }
 float headW(float y) { return smoothstep(-.3, .95, y); }
 vec3 pose(vec3 p, float w) {
@@ -42,8 +43,9 @@ float rayDist(vec3 viewPos, vec3 ray) { return length(cross(viewPos, ray)); }
 `;
 
 const PLATE_HEAD = /* glsl */ `
-attribute vec3 aC, aN; attribute vec4 aR; attribute float aTop;
-varying float vHeat, vTop, vRnd, vFade;
+attribute vec3 aC, aN; attribute vec4 aR; attribute float aTop, aI;
+varying float vHeat, vTop, vRnd, vFade, vLit, vStory;
+uniform sampler2D uShapes;
 ` + RIG;
 
 const PLATE_BODY = /* glsl */ `
@@ -76,15 +78,44 @@ float low = smoothstep(-1.55, -3.3, aC.y + (aR.x - .5) * .9) ;
 vec3 rd = normalize(aR.xyz * 2. - 1. + 1e-3);
 vec3 fly = normalize(nrm + rd * .9);
 vec3 back = vec3(.557, 0., -.83); // screen right, where the network is
-vec3 off = nrm * lift + (fly * (1.2 + 2.6 * aR.x) + back * 1.5 * aR.z) * away + (fly * (.7 + 2.3 * aR.z) + back * (1. + 2.2 * aR.x) + vec3(0., 1.1 * go, 0.)) * go;
+vec3 off = nrm * lift + (fly * (1.2 + 2.6 * aR.x) + back * 1.5 * aR.z) * away + (fly * (.7 + 2. * aR.z) + back * (1. + 2.2 * aR.x) + vec3(0., 1.1 * go, 0.)) * go;
 off += (nrm * .5 + rd * .4 + vec3(0., -.35, 0.)) * low * low * (.5 + 1.1 * aR.z);
 float spin = lift * 1.1 + away * 5. + go * 4. + low * 1.3 * (aR.w - .3) + low * .25 * sin(uT * .5 + aR.x * 9.);
 loc = rotAx(loc, rd, spin);
-float size = (1. - away * .55) * (1. - smoothstep(.4, .95, go)) * (1. - low * (.35 + .5 * aR.y)) * step(aR.y * .55, 1.001 - low * .62);
+#ifdef SHARD
+float size = (1. - away * .55) * mix(1., .4, smoothstep(.2, .8, go))
+#else
+float size = (1. - away * .55) * (1. - smoothstep(.4, .95, go))
+#endif
+  * (1. - low * (.35 + .5 * aR.y)) * step(aR.y * .55, 1.001 - low * .62);
 size *= smoothstep(0., .04, tb);
 vec3 transformed = ctr + loc * size + off;
+vLit = 0.; vStory = 0.;
 vHeat = clamp(near * .55 + wave * 1.3 + gone * .9 + (1. - abs(tb * 2. - 1.)) * .5 * step(uBuild, .999) + go * .1, 0., 1.6);
 vTop = aTop; vRnd = aR.w; vFade = low;
+
+#ifdef SHARD
+/* the same plates rebuild into one object per section: rows uRows.x -> uRows.y of the table, uMix between them */
+float g = smoothstep(.3, 1., tx);
+if (g > 0.) {
+  float tk = clamp(uMix * 1.6 - aR.w * .6, 0., 1.); tk = tk * tk * tk * (tk * (tk * 6. - 15.) + 10.);
+  ivec2 A = ivec2(int(aI), int(uRows.x) * 2), B = ivec2(int(aI), int(uRows.y) * 2);
+  vec4 p4 = mix(texelFetch(uShapes, A, 0), texelFetch(uShapes, B, 0), tk), n4 = mix(texelFetch(uShapes, A + ivec2(0, 1), 0), texelFetch(uShapes, B + ivec2(0, 1), 0), tk);
+  vec3 sc = p4.xyz, sn = normalize(n4.xyz + 1e-4), an = normalize(aN);
+  float air = sin(3.14159 * tk);
+  sc += (rd * (.25 + .5 * aR.x) + vec3(-sc.y, sc.x, 0.) * .5 + sn * .2) * air;
+  vec3 sv = (modelViewMatrix * uShapeM * vec4(sc, 1.)).xyz;
+  float sNear = smoothstep(.62, .05, rayDist(sv, uRay)) * uPtrA, sRing = rayDist(sv, uWaveRay) - uWaveT * 3.4, sWave = exp(-sRing * sRing * 14.) * exp(-uWaveT * 2.4) * step(.0001, uWaveT);
+  sc += sn * (sNear * (.1 + .3 * aR.x) + sWave * .45 + .01 * idle);
+  vec3 pl = position - aC, ax = cross(an, sn); float cs = dot(an, sn);
+  pl = pl * cs + cross(ax, pl) + ax * dot(ax, pl) / (1.001 + cs);
+  pl = rotAx(pl, rd, air * (2. + 3. * aR.y) + sNear * .7 + sWave);
+  vec3 shaped = (uShapeM * vec4(sc + pl * p4.w * tb, 1.)).xyz;
+  /* between the two, a plate keeps its size and arcs over */
+  transformed = mix(transformed, shaped, g) + vec3(0., sin(3.14159 * g) * .5 * aR.x, 0.);
+  vHeat = mix(vHeat, sNear * .5 + sWave + air * .12, g); vLit = n4.w * g * (1. - .8 * air); vFade *= 1. - g; vStory = g;
+}
+#endif
 `;
 
 const INNER_BODY = /* glsl */ `
@@ -147,7 +178,7 @@ function buildMask(d, rand) {
 
 /* outline + triangles of each plate -> a thin slab with a bevelled edge */
 function buildPlates(d, rand) {
-  const pos = [], ctr = [], nor = [], rnd = [], top = [], idx = [];
+  const pos = [], ctr = [], nor = [], rnd = [], top = [], who = [], idx = [];
   let v0 = 0, t0 = 0;
   for (let p = 0; p < d.nP; p++) {
     const [nv, nt, edge] = d.counts.subarray(p * 3, p * 3 + 3);
@@ -160,7 +191,7 @@ function buildPlates(d, rand) {
     const push = (q, h, inset, t) => {
       const L = Math.hypot(c[0] - q[0], c[1] - q[1], c[2] - q[2]) || 1, k = inset / L;
       for (let a = 0; a < 3; a++) pos.push(q[a] + (c[a] - q[a]) * k + n[a] * (h + raise));
-      ctr.push(...c); nor.push(...n); rnd.push(...r); top.push(t);
+      ctr.push(...c); nor.push(...n); rnd.push(...r); top.push(t); who.push(p);
     };
     P.forEach((q, i) => push(q, thick * 0.5, i < edge ? bev : 0, 1));          // face
     for (let i = 0; i < edge; i++) push(P[i], thick * 0.5 - bev * 0.8, 0, 0.75); // bevel
@@ -173,7 +204,7 @@ function buildPlates(d, rand) {
     for (let i = 0; i < nt; i++) { const B = base + nv + edge, q = (t0 + i) * 3; idx.push(B + d.tris[q], B + d.tris[q + 2], B + d.tris[q + 1]); } // back, seen when it spins
     v0 += nv; t0 += nt;
   }
-  const g = attrs(new BufferGeometry(), { position: [pos, 3], aC: [ctr, 3], aN: [nor, 3], aR: [rnd, 4], aTop: [top, 1] });
+  const g = attrs(new BufferGeometry(), { position: [pos, 3], aC: [ctr, 3], aN: [nor, 3], aR: [rnd, 4], aTop: [top, 1], aI: [who, 1] });
   g.setIndex(idx); return g;
 }
 
@@ -293,11 +324,42 @@ function buildNetwork(d, rand, uniforms) {
   return [L, P];
 }
 
+/* ---------- story: one object per element with data-figure="name" ---------- */
+const SHAPES = ["network", "federated", "camera", "chat", "code", "reel", "burger", "whisper", "mic", "shirt", "calendar", "gear", "cap", "plane"];
+function decodeShapes(buf) {
+  const [magic, R, nP, nG, nL] = new Uint32Array(buf, 0, 5); if (magic !== 0x31504853) throw new Error("shapes.bin: wrong file");
+  let o = 20; const take = (T, n) => { const a = new T(buf, o, n); o += a.byteLength; return a; }, S = 1 / 8000;
+  const pos = take(Int16Array, R * nP * 3), glow = take(Int16Array, nG * 5), line = take(Int16Array, nL * 7), n = new Int8Array(buf, o), u = new Uint8Array(buf, o);
+  const px = new Float32Array(nP * R * 2 * 4);
+  for (let r = 0; r < R; r++) for (let i = 0; i < nP; i++) {
+    const k = r * nP + i, a = (r * 2 * nP + i) * 4, b = a + nP * 4;
+    for (let c = 0; c < 3; c++) { px[a + c] = pos[k * 3 + c] * S; px[b + c] = n[k * 5 + c] / 127; }
+    px[a + 3] = u[k * 5 + 3] / 128; px[b + 3] = (u[k * 5 + 4] / 255) * 3 - 1;
+  }
+  const tex = new DataTexture(px, nP, R * 2, RGBAFormat, FloatType); tex.needsUpdate = true;
+  return { tex, glow, line, S };
+}
+function buildStoryGlow(st, uniforms) {
+  const show = /* glsl */ `uniform vec2 uRows; uniform float uMix, uStory, uT;
+    float shown(float row) { float a = (1. - smoothstep(.0, .3, uMix)) * step(abs(row - uRows.x), .1), b = smoothstep(.7, 1., uMix) * step(abs(row - uRows.y), .1); return max(a, b) * uStory; }`;
+  const u = { ...uniforms, uCyan: { value: CYAN }, uWarm: { value: WARM }, uEmber: { value: EMBER }, uHot: { value: HOT } };
+  const p = [], s = [], r = []; for (let i = 0; i < st.glow.length; i += 5) { p.push(st.glow[i] * st.S, st.glow[i + 1] * st.S, st.glow[i + 2] * st.S); s.push(st.glow[i + 3] * st.S); r.push(st.glow[i + 4]); }
+  const halo = new Points(attrs(new BufferGeometry(), { position: [p, 3], aSize: [s, 1], aRow: [r, 1] }), new ShaderMaterial({ uniforms: u, ...GLOW,
+    vertexShader: show + /* glsl */ `attribute float aSize, aRow; uniform float uPxS; varying float vA; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.); vA = shown(aRow) * (.8 + .2 * sin(uT * 1.7 + position.x * 5.)); gl_Position = projectionMatrix * mv; gl_PointSize = vA > .003 ? uPxS * aSize / -mv.z : 0.; }`,
+    fragmentShader: /* glsl */ `uniform vec3 uEmber; varying float vA; void main() { float q = length(gl_PointCoord - .5) * 2.; if (q > 1.) discard; gl_FragColor = vec4(uEmber, pow(1. - q, 2.2) * .5 * vA);\n#include <colorspace_fragment>\n}` }));
+  const lp = [], lt = [], lr = [], ls = []; for (let i = 0; i < st.line.length; i += 7) { const k = (i * 0.37) % 1; for (let e = 0; e < 2; e++) { for (let c = 0; c < 3; c++) lp.push(st.line[i + e * 3 + c] * st.S); lt.push(e); lr.push(st.line[i + 6]); ls.push(k); } }
+  const lines = new LineSegments(attrs(new BufferGeometry(), { position: [lp, 3], aT: [lt, 1], aRow: [lr, 1], aS: [ls, 1] }), new ShaderMaterial({ uniforms: u, ...GLOW,
+    vertexShader: show + /* glsl */ `attribute float aT, aRow, aS; varying float vT, vS, vA; void main() { vT = aT; vS = aS; vA = shown(aRow); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: /* glsl */ `uniform vec3 uCyan, uWarm; uniform float uT; varying float vT, vS, vA; void main() { if (vA < .003) discard; float d = fract(uT * (.35 + vS * .2) + vS * 7.) * 1.6 - .3 - vT, pulse = smoothstep(.3, 0., d) * step(0., d); gl_FragColor = vec4(mix(uCyan * .8, uWarm * 1.5, clamp(pulse * 1.4, 0., 1.)), (.7 + pulse * .5) * vA);\n#include <colorspace_fragment>\n}` }));
+  const g = new Group(); halo.frustumCulled = lines.frustumCulled = false; halo.renderOrder = 5; lines.renderOrder = 4; g.add(lines, halo); g.matrixAutoUpdate = false; return g;
+}
+
 /* ---------- mount ---------- */
-export async function mount({ canvas, stage, data, reduced }) {
+export async function mount({ canvas, stage, data, shapes, reduced }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  const buf = await (await fetch(data)).arrayBuffer(), d = decode(buf), rand = rngFrom(7);
+  const get = async (u) => { const q = await fetch(u); if (!q.ok) throw new Error(u); return q.arrayBuffer(); };
+  const [bufA, bufS] = await Promise.all([get(data), get(shapes)]), d = decode(bufA), story = decodeShapes(bufS), rand = rngFrom(7);
 
   const scene = new Scene(), camera = new PerspectiveCamera(26, 1, 0.5, 60), DIST = 17;
   camera.position.z = DIST;
@@ -309,6 +371,7 @@ export async function mount({ canvas, stage, data, reduced }) {
     uT: { value: 0 }, uBuild: { value: 0 }, uBreak: { value: 0 }, uPtrA: { value: 0 }, uRay: { value: new Vector3(0, 0, -1) },
     uWaveRay: { value: new Vector3(0, 0, -1) }, uWaveT: { value: 0 }, uBreath: { value: 0 }, uHead: { value: new Vector2() },
     uFailC: { value: new Vector3(0, 9, 0) }, uFailA: { value: 0 }, uNet: { value: 0 }, uFadeAll: { value: 1 }, uPx: { value: 1 },
+    uShapes: { value: story.tex }, uShapeM: { value: new Matrix4() }, uMix: { value: 0 }, uRows: { value: new Vector2() }, uStory: { value: 0 }, uPxS: { value: 1 },
   };
   const rig = new Group(); scene.add(rig);
   const BODY_YAW = -0.98; rig.rotation.y = BODY_YAW;
@@ -316,25 +379,29 @@ export async function mount({ canvas, stage, data, reduced }) {
   /* plates */
   const plateMaterial = (mask) => {
     const m = new MeshStandardMaterial({ color: mask ? "#a9c3cd" : "#7fa9b8", metalness: mask ? 0.86 : 0.84, roughness: mask ? 0.36 : 0.33, flatShading: !mask, side: mask ? DoubleSide : FrontSide });
+    if (!mask) m.defines.SHARD = "";
     m.onBeforeCompile = (s) => {
-      Object.assign(s.uniforms, U, { uWarm: { value: WARM } });
+      Object.assign(s.uniforms, U, { uWarm: { value: WARM }, uEmber: { value: EMBER }, uCyan: { value: CYAN } });
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\n" + PLATE_HEAD);
       /* the smooth plates need their displaced normal too, so the motion is worked out before the normal */
       s.vertexShader = mask
         ? s.vertexShader.replace("#include <beginnormal_vertex>", PLATE_BODY + "\nvec3 objectNormal = rotAx(poseN(normal, w), rd, spin);").replace("#include <begin_vertex>", "")
         : s.vertexShader.replace("#include <begin_vertex>", PLATE_BODY);
       s.fragmentShader = s.fragmentShader
-        .replace("#include <common>", "#include <common>\nvarying float vHeat, vTop, vRnd, vFade; uniform vec3 uWarm;")
+        .replace("#include <common>", "#include <common>\nvarying float vHeat, vTop, vRnd, vFade, vLit, vStory; uniform vec3 uWarm, uEmber, uCyan; uniform float uT;")
         .replace("#include <color_fragment>", `#include <color_fragment>
           diffuseColor.rgb *= mix(.14, 1., vTop)` + (mask ? " * mix(.86, 1.06, fract(vRnd * 7.3));" : ` * mix(.45, 1.15, fract(vRnd * 7.3));
-          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.5, .72, 1.), step(.72, fract(vRnd * 3.7)));`))
-        .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += uWarm * vHeat * (.07 + 1.5 * (1. - vTop));");
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.5, .72, 1.), step(.72, fract(vRnd * 3.7)));
+          /* small objects sit on a dark page: lighter, more even metal; negative tones are the dark parts */
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.36, .66, .78) * mix(.25, 1., vTop) * mix(.8, 1.2, fract(vRnd * 7.3)) * mix(1., .16, clamp(-vLit, 0., 1.)), vStory * .8);`))
+        .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(.02, .05, .065) * vStory * vTop * (1. - clamp(-vLit, 0., 1.)) + uWarm * vHeat * (.07 + 1.5 * (1. - vTop)) + (uEmber * clamp(vLit, 0., 1.) * clamp(2. - vLit, 0., 1.) + uCyan * .5 * clamp(vLit - 1., 0., 1.)) * (.5 + .45 * vTop) * (.85 + .15 * sin(uT * 2. + vRnd * 6.3));");
       if (!mask) s.fragmentShader = s.fragmentShader.replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (fract(vRnd * 11.7) - .5) * .3, .16, .8);");
     };
     m.customProgramCacheKey = () => (mask ? "mask" : "shard");
     return m;
   };
-  [new Mesh(buildPlates(d, rand), plateMaterial(false)), new Mesh(buildMask(d, rand), plateMaterial(true))].forEach((m) => { m.frustumCulled = false; rig.add(m); });
+  const shards = new Mesh(buildPlates(d, rand), plateMaterial(false)), mask = new Mesh(buildMask(d, rand), plateMaterial(true));
+  [shards, mask].forEach((m) => { m.frustumCulled = false; rig.add(m); });
 
   /* under-skin: dark, with glowing veins that show through the gaps */
   const ig = new BufferGeometry(), ip = new Float32Array(d.inner.length);
@@ -360,7 +427,8 @@ export async function mount({ canvas, stage, data, reduced }) {
   };
   const inner = new Mesh(ig, innerMat); inner.frustumCulled = false; rig.add(inner);
 
-  rig.add(...buildNetwork(d, rand, U));
+  const net = buildNetwork(d, rand, U); rig.add(...net);
+  const storyGlow = buildStoryGlow(story, U); scene.add(storyGlow);
 
   /* head parts that are real objects: eyes and ear hubs. The group copies the shader's head pose */
   const headPivot = new Group(), headParts = new Group(); headPivot.position.set(0, 0.3, -0.1); headParts.position.set(0, -0.3, 0.1); headPivot.add(headParts); rig.add(headPivot);
@@ -386,6 +454,8 @@ export async function mount({ canvas, stage, data, reduced }) {
   const eyeLight = new PointLight("#ff8a55", 0, 2.4, 1.6); eyeLight.position.set(0.5, 1.5, 1.75); headParts.add(eyeLight);
 
   /* ---------- size and place ---------- */
+  let t = 0, last = 0, raf = 0, build = 0, brk = 0, alive = true;
+  const head = { x: 0, y: 0 };
   let W = 0, H = 0, dpr = 1, unit = 1, baseX = 0, baseY = 0;
   const MAXD = Math.min(window.devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1.6 : 1.8);
   dpr = MAXD;
@@ -399,7 +469,55 @@ export async function mount({ canvas, stage, data, reduced }) {
     const s = (px * unit) / 6.3; rig.scale.setScalar(s);
     baseX = (r.left + r.width * (narrow ? 0.46 : 0.44) - W / 2) * unit;
     baseY = -(top + r.height * (narrow ? 0.55 : 0.5) - H / 2) * unit + 0.15 * s;
-    U.uPx.value = (H * dpr * s) / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    U.uPx.value = (H * dpr * s) / (2 * Math.tan((camera.fov * Math.PI) / 360)); measure();
+  };
+
+  /* ---------- story: which object, and where ----------
+     Wide screens: a fixed spot beside the section nav. Narrow ones: a gap left above each section, so it scrolls with the page. */
+  const stops = [...document.querySelectorAll("[data-figure]")].map((el) => ({ el, row: SHAPES.indexOf(el.dataset.figure), top: 0, a: 0, b: 1, y: 0 })).filter((s) => s.row >= 0);
+  const SLOT = 200, spot = { x: 0, y: 0, size: 0, narrow: false }, now3 = { x: 0, y: 0 };
+  const measure = () => {
+    spot.narrow = W < 1100;
+    const room = document.documentElement.scrollHeight - innerHeight;
+    stops.forEach((s) => {
+      s.top = s.el.getBoundingClientRect().top + scrollY; s.y = s.top + (s.el.matches("section") ? SLOT / 2 + 8 : -SLOT / 2 - 4);
+    });
+    /* an object holds while its section is being read, and the next one is complete before its section reaches the top */
+    stops.forEach((s, i) => {
+      if (spot.narrow) { s.b = Math.min(s.y - H * 0.72, room - 4); s.a = s.b - H * 0.4; return; }
+      const prev = i ? stops[i - 1].top - 10 : 0;
+      s.a = Math.max(s.top - H * 0.66, prev); s.b = Math.min(Math.max(s.top - H * 0.28, s.a + H * 0.24), s.top - 36, room - 4); s.a = Math.min(s.a, s.b - H * 0.16);
+    });
+    const nav = document.querySelector(".snav"), act = document.querySelector(".side__actions"), side = document.querySelector(".side"), soc = document.querySelector(".socials");
+    if (spot.narrow || !nav || !act || !side) { spot.size = Math.min(SLOT - 6, W * 0.52); spot.x = W / 2; }
+    else {
+      const n = nav.getBoundingClientRect(), x0 = n.left + 238, x1 = side.getBoundingClientRect().right + 30, y0 = act.getBoundingClientRect().bottom + 4, y1 = Math.min(soc ? soc.getBoundingClientRect().top + 8 : innerHeight - 14, y0 + 400);
+      spot.size = Math.min(x1 - x0, y1 - y0); spot.x = (x0 + x1) / 2; spot.y = (y0 + y1) / 2;
+    }
+  };
+  /* scroll position -> place in the list of stops (2.4 = on the way from the 3rd to the 4th) */
+  const target = () => stops.reduce((n, s, i) => (i ? n + smooth(s.a, s.b, scrollY) : 0), 0);
+  let at = 0, jump = null;
+  const walk = (dt) => {
+    const to = target(), n = stops.length; let a, b, m;
+    if (brk < 0.02 || reduced) { at = to; jump = null; }
+    if (jump) { jump.m += dt / 1.15; if (jump.m >= 1) { at = jump.b; jump = null; } }
+    else if (Math.abs(to - at) > 1.5) { const near = Math.round(at); if (Math.abs(at - near) < 0.04) jump = { a: near, b: Math.round(to), m: 0 }; else at = follow(at, near, 16, dt); } // far away (a nav click): go straight there
+    else { at = follow(at, to, 8, dt); if (Math.abs(to - at) < 0.0006) at = to; }
+    if (reduced) at = Math.round(to);
+    if (jump) [a, b, m] = [jump.a, jump.b, jump.m]; else { a = Math.min(Math.floor(at), Math.max(0, n - 2)); b = Math.min(a + 1, n - 1); m = at - a; }
+    U.uRows.value.set(stops[a].row, stops[b].row); U.uMix.value = m;
+    const yOf = (s) => clamp(s.y - scrollY, -spot.size, H + spot.size);
+    now3.x = spot.x; now3.y = spot.narrow ? yOf(stops[a]) + (yOf(stops[b]) - yOf(stops[a])) * smooth(0.1, 0.9, m) : spot.y; return m;
+  };
+  const sq = new Quaternion(), se = new Euler(), sp = new Vector3(), ss = new Vector3(), sm = new Matrix4();
+  const placeStory = (m) => {
+    const k = (spot.size * unit) / 2.4;
+    se.set(Math.sin(t * 0.43) * 0.07 + head.y * 0.5, Math.sin(t * 0.55) * 0.26 + head.x * 0.4, Math.sin(t * 0.31) * 0.03); sq.setFromEuler(se);
+    sp.set((now3.x - W / 2) * unit, -(now3.y - H / 2) * unit + Math.sin(t * 0.9) * 0.025 * k, 0); ss.setScalar(k);
+    sm.compose(sp, sq, ss); storyGlow.matrix.copy(sm); storyGlow.matrixWorldNeedsUpdate = true;
+    rig.updateMatrixWorld(); U.uShapeM.value.copy(rig.matrixWorld).invert().multiply(sm);
+    U.uPxS.value = (H * dpr * k) / (2 * Math.tan((camera.fov * Math.PI) / 360)); U.uStory.value = smooth(0.86, 1, brk) * smooth(0.7, 1, build);
   };
 
   /* ---------- pointer ---------- */
@@ -408,17 +526,19 @@ export async function mount({ canvas, stage, data, reduced }) {
   const onMove = (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; ptr.seen = true; ptr.last = performance.now(); };
   const onLeave = () => { ptr.on = false; };
   const inStage = (e) => { const r = stage.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; };
-  const onDown = (e) => { onMove(e); if (inStage(e) && !e.target.closest("a,button")) { toRay(e.clientX, e.clientY, U.uWaveRay.value); U.uWaveT.value = 0.001; } };
+  const overStory = (x, y) => brk > 0.6 && Math.hypot(x - now3.x, y - now3.y) < spot.size * 0.6;
+  const onDown = (e) => { onMove(e); if ((overStory(e.clientX, e.clientY) || (brk < 0.6 && inStage(e))) && !e.target.closest("a,button,input,summary")) { toRay(e.clientX, e.clientY, U.uWaveRay.value); U.uWaveT.value = 0.001; } };
 
   /* ---------- loop ---------- */
-  let t = 0, last = 0, raf = 0, build = 0, brk = 0, nextFail = 7, failT = -1, alive = true, blink = 3;
-  const head = { x: 0, y: 0 }, gaze = { x: 0, y: 0 };
+  let nextFail = 7, failT = -1, blink = 3, skip = false, touched = 0;
+  const gaze = { x: 0, y: 0 };
   const scrollP = () => clamp(scrollY / (stage.offsetHeight * (W < 1100 ? 1 : 0.72)));
   const apply = (dt) => {
-    brk = reduced ? scrollP() : follow(brk, scrollP(), 9, dt);
+    brk = reduced ? +(scrollP() > 0.5) : follow(brk, scrollP(), brk > 0.9 ? 5 : 9, dt); if (Math.abs(brk - scrollP()) < 0.0005) brk = scrollP();
     U.uBreak.value = brk; U.uFadeAll.value = 1 - smooth(0.55, 1, brk);
-    canvas.style.opacity = String(1 - smooth(0.72, 1, brk));
-    rig.position.set(baseX, baseY + scrollY * unit * 0.55, 0);
+    rig.position.set(baseX, baseY + Math.min(scrollY, stage.offsetHeight * 1.1) * unit * 0.55, 0);
+    inner.visible = brk < 0.5; mask.visible = brk < 0.99; net.forEach((o) => { o.visible = U.uFadeAll.value > 0.002; });
+    if (stops.length) placeStory(walk(dt)); storyGlow.visible = U.uStory.value > 0.002;
     headPivot.rotation.set(U.uHead.value.y, U.uHead.value.x, 0); headPivot.position.y = 0.3 + U.uBreath.value * 0.013;
     const on = smooth(0.8, 1, build) * (1 - smooth(0.06, 0.3, brk)); headParts.visible = on > 0.001; hubs.forEach((g) => g.scale.setScalar(Math.max(0.001, on)));
     const lid = blink < 0.16 ? Math.abs(blink / 0.08 - 1) : 1, flick = 0.9 + 0.1 * Math.sin(t * 2.1);
@@ -444,6 +564,8 @@ export async function mount({ canvas, stage, data, reduced }) {
   };
   const frame = (now) => {
     raf = 0; if (!alive) return;
+    /* nobody has touched the page for a while: an object that only sways is fine at half the frames */
+    const calm = brk === 1 && !jump && now - Math.max(touched, ptr.last) > 4000; if (calm && (skip = !skip)) return schedule();
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; t += dt; U.uT.value = t;
     build = Math.min(1, build + dt / 2.6); U.uBuild.value = 1 - Math.pow(1 - build, 1.6); U.uNet.value = smooth(0.45, 1, build) * 1.0;
     U.uBreath.value = Math.sin(t * 1.15);
@@ -452,26 +574,28 @@ export async function mount({ canvas, stage, data, reduced }) {
     const tx = active ? clamp((ptr.x - cx) / (W * 0.45), -1, 1) * 0.62 : Math.sin(t * 0.31) * 0.16 + 0.05, ty = active ? clamp((ptr.y - cy) / (H * 0.6), -1, 1) * 0.26 : Math.sin(t * 0.43) * 0.04;
     head.x = follow(head.x, tx, 3.2, dt); head.y = follow(head.y, ty, 3.2, dt); gaze.x = follow(gaze.x, clamp((tx - head.x) * 1.4, -0.5, 0.5), 9, dt); gaze.y = follow(gaze.y, clamp((ty - head.y) * 1.4, -0.3, 0.3), 9, dt);
     U.uHead.value.set(head.x, head.y); rig.rotation.y = BODY_YAW + head.x * 0.16;
-    const hit = active && inStage({ clientX: ptr.x, clientY: ptr.y }) ? 1 : 0;
+    const hit = active && (overStory(ptr.x, ptr.y) || (brk < 0.6 && inStage({ clientX: ptr.x, clientY: ptr.y }))) ? 1 : 0;
     if (ptr.seen) { toRay(ptr.x, ptr.y, ray); U.uRay.value.lerp(ray, 1 - Math.exp(-14 * dt)).normalize(); }
     U.uPtrA.value = follow(U.uPtrA.value, hit * smooth(0.9, 1, build), hit ? 7 : 3, dt);
     if (U.uWaveT.value > 0) { U.uWaveT.value += dt; if (U.uWaveT.value > 3) U.uWaveT.value = 0; }
     /* now and then a patch goes missing, and comes back */
     nextFail -= dt;
-    if (nextFail < 0 && !hit) { nextFail = 6 + rand() * 4; failT = 0; for (let k = 0; k < 40; k++) { const i = Math.floor(rand() * d.nP), y = d.centers[i * 3 + 1] * d.S, x = d.centers[i * 3] * d.S; if (y > -1.6 && x > -0.1 && !(y > 0.9 && d.centers[i * 3 + 2] * d.S > 0.9)) { U.uFailC.value.set(x, y, d.centers[i * 3 + 2] * d.S); break; } } }
+    if (nextFail < 0 && !hit && brk < 0.05) { nextFail = 6 + rand() * 4; failT = 0; for (let k = 0; k < 40; k++) { const i = Math.floor(rand() * d.nP), y = d.centers[i * 3 + 1] * d.S, x = d.centers[i * 3] * d.S; if (y > -1.6 && x > -0.1 && !(y > 0.9 && d.centers[i * 3 + 2] * d.S > 0.9)) { U.uFailC.value.set(x, y, d.centers[i * 3 + 2] * d.S); break; } } }
     if (failT >= 0) { failT += dt; U.uFailA.value = smooth(0, 0.7, failT) * (1 - smooth(1.9, 3.1, failT)); if (failT > 3.1) failT = -1; }
     blink -= dt; if (blink < 0) blink = 3 + rand() * 4;
     apply(dt); renderer.render(scene, camera);
-    if (build === 1) tune(now, dt);
+    if (build === 1 && !calm) tune(now, dt);
     schedule();
   };
-  const gone = () => scrollP() >= 1 && brk > 0.995;
-  const schedule = () => { if (!raf && alive && !document.hidden && !gone()) raf = requestAnimationFrame(frame); else if (gone()) canvas.style.visibility = "hidden"; };
-  const wake = () => { canvas.style.visibility = ""; if (!raf) { last = performance.now(); schedule(); } };
-  const still = () => { build = 1; t = 2; U.uT.value = t; U.uBuild.value = 1; U.uNet.value = 1; U.uHead.value.set(0.05, 0); rig.rotation.y = BODY_YAW; const g = scrollP() >= 1; canvas.style.visibility = g ? "hidden" : ""; if (!g) { apply(1); renderer.render(scene, camera); } };
+  /* nothing to draw: on a phone the object sits between sections, so it is often off screen */
+  const gone = () => brk > 0.995 && scrollP() >= 1 && (!stops.length || (spot.narrow && !jump && Math.abs(target() - at) < 0.002 && (now3.y < -spot.size * 0.7 || now3.y > H + spot.size * 0.7)));
+  const schedule = () => { if (raf || !alive || document.hidden) return; if (gone()) canvas.style.visibility = "hidden"; else raf = requestAnimationFrame(frame); };
+  const wake = () => { touched = performance.now(); canvas.style.visibility = ""; if (!raf) { last = touched; raf = document.hidden || !alive ? 0 : requestAnimationFrame(frame); } };
+  const still = () => { build = 1; t = 2; U.uT.value = t; U.uBuild.value = 1; U.uNet.value = 1; U.uHead.value.set(0.05, 0); rig.rotation.y = BODY_YAW; at = Math.round(target()); jump = null; brk = 1; apply(1); renderer.render(scene, camera); };
 
-  layout();
+  layout(); brk = scrollP(); at = target();
   await renderer.compileAsync(scene, camera);
+  new ResizeObserver(() => { measure(); reduced ? still() : wake(); }).observe(document.getElementById("main") || document.body);
   let rt, lw = innerWidth;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth === lw && matchMedia("(pointer: coarse)").matches) return; lw = innerWidth; layout(); reduced ? still() : wake(); }, 120); });
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); alive = false; });

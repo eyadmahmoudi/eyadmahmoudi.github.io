@@ -60,7 +60,7 @@
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) setActive(navTargets[e.target.id] || e.target.id); });
     }, { rootMargin: "-40% 0px -55% 0px" });
-    document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
+    document.querySelectorAll("#stage, main section[id]").forEach((s) => spy.observe(s)); // #stage has no link: back at the top, nothing is highlighted
   }
 
   /* ---------- typewriter pitch ---------- */
@@ -179,16 +179,20 @@
   /* ---------- hero android: three.js, fetched only after the page has loaded ---------- */
   const stage = document.getElementById("stage"), figure = document.getElementById("android");
   if (stage && figure) {
+    const root = document.documentElement;
     const still = () => {
+      root.classList.remove("fig");
       if (stage.querySelector(".stage__still")) return;
       figure.remove();
       stage.prepend(Object.assign(new Image(), { className: "stage__still", src: "figure/android.webp", alt: "" }));
     };
     const canRun = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
+    const ok = !navigator.connection?.saveData && canRun();
+    root.classList.toggle("fig", ok); // makes room for the objects before anything is scrolled
     const load = () => {
-      if (navigator.connection?.saveData || !canRun()) return still();
-      import("./figure/android.js?v=1")
-        .then((m) => m.mount({ canvas: figure, stage, data: "figure/android.bin?v=1", reduced: reduceMotion.matches }))
+      if (!ok) return still();
+      import("./figure/android.js?v=2")
+        .then((m) => m.mount({ canvas: figure, stage, data: "figure/android.bin?v=2", shapes: "figure/shapes.bin?v=2", reduced: reduceMotion.matches }))
         .then(() => stage.classList.add("is-live"))
         .catch(still);
     };

@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 
   <script type="application/ld+json">
   {
@@ -103,7 +103,8 @@
   </header>
 
   <div class="layout">
-    <!-- ================= HERO FIGURE: figure/android.src.js draws it on #android ================= -->
+    <!-- ================= HERO FIGURE: figure/android.src.js draws it on #android.
+         While scrolling, its plates rebuild into the object named in each data-figure="..." below ================= -->
     <div class="stage" id="stage" role="img" aria-label="An android built from metal plates, linked to a network of glowing nodes. Some plates lift away and it keeps running.">
       <noscript><img class="stage__still" src="figure/android.webp" alt=""></noscript>
       <p class="stage__note mono" aria-hidden="true"><span class="stage__dot"></span><span class="stage__mouse">Move over it: parts go missing, it keeps running.</span><span class="stage__touch">Touch it: parts go missing, it keeps running.</span></p>
@@ -154,7 +155,7 @@
     <main id="main" class="content">
 
       <!-- 01 ABOUT -->
-      <section id="about" class="section" aria-labelledby="about-title">
+      <section id="about" data-figure="network" class="section" aria-labelledby="about-title">
         <header class="section__head reveal"><span class="section__num mono">// 01</span><h2 id="about-title">About</h2></header>
         <p class="about__lead reveal">
           I'm a 5th-year AI engineering student at <strong>ENSIA</strong> (École Nationale Supérieure d'Intelligence Artificielle) in Algiers.
@@ -169,7 +170,7 @@
       </section>
 
       <!-- 02 RESEARCH -->
-      <section id="research" class="section" aria-labelledby="research-title">
+      <section id="research" data-figure="federated" class="section" aria-labelledby="research-title">
         <header class="section__head reveal"><span class="section__num mono">// 02</span><h2 id="research-title">Research</h2><span class="pill mono">Final Year Project</span></header>
 
         <article class="cs glow reveal">
@@ -231,7 +232,7 @@
       </section>
 
       <!-- 03 EXPERIENCE -->
-      <section id="experience" class="section" aria-labelledby="experience-title">
+      <section id="experience" data-figure="camera" class="section" aria-labelledby="experience-title">
         <header class="section__head reveal"><span class="section__num mono">// 03</span><h2 id="experience-title">Experience</h2></header>
 
         <article class="cs reveal">
@@ -276,7 +277,7 @@
       </section>
 
       <!-- 04 HACKATHONS -->
-      <section id="hackathons" class="section section--tight" aria-labelledby="hackathons-title">
+      <section id="hackathons" data-figure="chat" class="section section--tight" aria-labelledby="hackathons-title">
         <header class="section__head reveal"><span class="section__num mono">// 04</span><h2 id="hackathons-title">Hackathons</h2></header>
         <article class="cs reveal">
           <div class="cs__head">
@@ -300,7 +301,7 @@
       </section>
 
       <!-- 05 ENSIA PROJECTS -->
-      <section id="projects" class="section" aria-labelledby="ensia-title">
+      <section id="projects" data-figure="code" class="section" aria-labelledby="ensia-title">
         <header class="section__head reveal"><span class="section__num mono">// 05</span><h2 id="ensia-title">ENSIA Projects</h2><span class="pill mono">academic coursework</span></header>
 
         <div class="filters reveal" role="group" aria-label="Filter projects">
@@ -406,7 +407,7 @@
       <section id="personal" class="section" aria-labelledby="personal-title">
         <header class="section__head reveal"><span class="section__num mono">// 06</span><h2 id="personal-title">Personal Projects</h2><span class="pill mono">built on my own time</span></header>
 
-        <article class="feature glow reveal">
+        <article data-figure="reel" class="feature glow reveal">
           <a class="feature__media" href="https://www.quran-reels.tech" target="_blank" rel="noopener" aria-label="Open Quran Reels Studio">
             <picture>
               <source srcset="assets/quran-reels.webp" type="image/webp">
@@ -432,7 +433,7 @@
           </div>
         </article>
 
-        <article class="feature glow reveal">
+        <article data-figure="burger" class="feature glow reveal">
           <div class="feature__media feature__media--static">
             <picture>
               <source srcset="assets/flamiste.webp" type="image/webp">
@@ -462,7 +463,7 @@
           </div>
         </article>
 
-        <article class="feature glow reveal">
+        <article data-figure="whisper" class="feature glow reveal">
           <div class="feature__media feature__media--static">
             <picture>
               <source srcset="assets/hams.webp" type="image/webp">
@@ -487,7 +488,7 @@
           </div>
         </article>
 
-        <article class="feature glow reveal">
+        <article data-figure="mic" class="feature glow reveal">
           <div class="feature__media feature__media--static">
             <picture>
               <source srcset="assets/shadda-app.webp" type="image/webp">
@@ -519,7 +520,7 @@
           </div>
         </article>
 
-        <article class="feature glow reveal">
+        <article data-figure="shirt" class="feature glow reveal">
           <div class="feature__media feature__media--static">
             <picture>
               <source srcset="assets/marketplace.webp?v=3" type="image/webp">
@@ -551,7 +552,7 @@
       </section>
 
       <!-- 07 NEWS -->
-      <section id="news" class="section" aria-labelledby="news-title">
+      <section id="news" data-figure="calendar" class="section" aria-labelledby="news-title">
         <header class="section__head reveal"><span class="section__num mono">// 07</span><h2 id="news-title">News</h2></header>
         <ol class="news">
           <li class="reveal"><time class="mono" datetime="2027-01">Jan 2027</time><p>Finished two new projects: Flamiste, online orders for a restaurant, and Hams, an Arabic whisper voice.</p></li>
@@ -568,7 +569,7 @@
       <!-- NOTES: hidden until notes/missing-modalities.html is finished. Restore the card from git history (commit b13296c). -->
 
       <!-- 08 SKILLS -->
-      <section id="skills" class="section" aria-labelledby="skills-title">
+      <section id="skills" data-figure="gear" class="section" aria-labelledby="skills-title">
         <header class="section__head reveal"><span class="section__num mono">// 08</span><h2 id="skills-title">Skills</h2></header>
         <div class="skills">
           <div class="skills__group reveal">
@@ -600,7 +601,7 @@
       </section>
 
       <!-- 09 EDUCATION -->
-      <section id="education" class="section" aria-labelledby="education-title">
+      <section id="education" data-figure="cap" class="section" aria-labelledby="education-title">
         <header class="section__head reveal"><span class="section__num mono">// 09</span><h2 id="education-title">Education</h2></header>
         <ol class="edu">
           <li class="reveal">
@@ -615,7 +616,7 @@
       </section>
 
       <!-- 10 CONTACT -->
-      <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <section id="contact" data-figure="plane" class="section contact" aria-labelledby="contact-title">
         <header class="section__head reveal"><span class="section__num mono">// 10</span></header>
         <h2 id="contact-title" class="contact__title reveal">Let's build <span class="grad grad--anim">something.</span></h2>
         <p class="contact__sub reveal">Research collaborations, remote roles, freelance work. My inbox is open.</p>
@@ -642,7 +643,7 @@
   </div>
 
   <div class="toast mono" role="status" aria-live="polite"></div>
-  <script src="main.js?v=11" defer></script>
+  <script src="main.js?v=12" defer></script>
   <script src="demos/touches.js?v=2" defer></script>
   <script src="demos/fl-demo.js?v=10" defer></script>
   <script src="demos/maze-rl.js?v=10" defer></script>

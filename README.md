@@ -9,6 +9,8 @@ main.js                       nav, reveals, typewriter, counters, filters, tilt,
 figure/android.js             the 3D android in the hero (built file: three.js r188 + figure/android.src.js)
 figure/android.src.js         its source
 figure/android.bin            its body: plates cut from the MakeHuman base mesh (CC0)
+figure/shapes.mjs             makes the 14 objects the android's plates rebuild into while scrolling
+figure/shapes.bin             those objects (generated)
 figure/android.webp           still picture, shown when WebGL is missing or data saver is on
 demos/fl-demo.js              federated-learning toy simulation (illustrative only)
 demos/maze-rl.js              tabular Q-learning maze demo
@@ -23,6 +25,9 @@ When you change CSS/JS, bump the `?v=` number in index.html so browsers fetch th
 
 Rebuild the android after editing `figure/android.src.js`:
 `npm i three@0.188 esbuild && npx esbuild figure/android.src.js --bundle --minify --format=esm --target=es2020 --outfile=figure/android.js`, then bump `?v=` for it in main.js.
+
+Which object shows in a section: its `data-figure="..."` in index.html (network, federated, camera, chat, code, reel, burger, whisper, mic, shirt, calendar, gear, cap, plane).
+To change or add one, edit `figure/shapes.mjs`, run `cd figure && node shapes.mjs`, and keep the order the same as `SHAPES` in android.src.js.
 
 ## TODO (search the code for `TODO`; nothing is shown on the page until filled)
 - Research: one or two of your own method decisions
