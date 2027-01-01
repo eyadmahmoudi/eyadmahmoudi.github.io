@@ -1,22 +1,27 @@
-/* Three small touches: the name forms once from particles, plus a "try it" in the Shadda and Hwayejna cards. */
+/* Three small touches: the name is made of dots and alternates between English and Arabic, plus a "try it" in the Shadda and Hwayejna cards. */
 (() => {
   "use strict";
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------- the name: one short entrance, then still ---------- */
+  /* ---------- the name: always drawn in dots, it keeps changing between English and Arabic ---------- */
   const name = document.querySelector(".side__title .grad");
   if (name && !calm.matches && document.fonts) {
+    const EVERY = 3500, MORPH = 900; /* ms: from one change to the next, and the change itself */
     const title = name.closest(".side__title");
     const canvas = Object.assign(document.createElement("canvas"), { className: "name-dots" });
-    canvas.setAttribute("aria-hidden", "true");
+    canvas.setAttribute("aria-hidden", "true"); /* the real text stays in the page for screen readers and search */
     const ctx = canvas.getContext("2d");
     const PAD = 36, COUNT = 2200;
     const stops = [[56, 214, 255], [59, 130, 246], [139, 92, 246]];
-    let W = 0, H = 0, busy = false;
+    const colors = Array.from({ length: 65 }, (_, i) => { const u = Math.min(1.999, i / 32), a = stops[u | 0], b = stops[(u | 0) + 1]; return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * (u % 1))).join()})`; });
+    const lag = Array.from({ length: COUNT }, () => Math.random() * 0.35);
+    let W = 0, H = 0, base = 0, cap = 0, dot = 1.5, words = [], lang = 0, pos = [], from = [], start = 0, span = MORPH, fading = false, raf = 0, timer = 0, seen = true, ready = false;
 
     const place = () => {
       const t = title.getBoundingClientRect(), n = name.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = n.width + PAD * 2; H = n.height + PAD * 2;
+      W = n.width + PAD * 2; H = n.height + PAD * 2; dot = 1.5 * Math.max(1, n.width / 185); /* same texture on big screens */
+      const probe = document.createElement("i"); probe.style.cssText = "display:inline-block;width:0;height:0"; name.append(probe); /* where the real text line sits */
+      base = probe.getBoundingClientRect().bottom - n.top + PAD; probe.remove();
       canvas.width = W * dpr; canvas.height = H * dpr;
       canvas.style.cssText = `left:${n.left - t.left - PAD}px;top:${n.top - t.top - PAD}px;width:${W}px;height:${H}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -26,56 +31,52 @@
       const c = document.createElement("canvas"); c.width = Math.ceil(W); c.height = Math.ceil(H);
       const g = c.getContext("2d", { willReadFrequently: true });
       g.font = font; g.textBaseline = "alphabetic";
-      const m = g.measureText(word), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-      const k = fit ? Math.min((W - PAD * 2) / w, (H - PAD * 2.1) / h) : 1;
-      g.translate(fit ? W / 2 : PAD, H / 2 - (fit ? 3 : 0)); g.scale(k, k);
-      g.fillText(word, fit ? (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2 : 0, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+      if (fit) { /* Arabic: as tall as the capital E, on the same line, starting where the English name starts */
+        const m = g.measureText(word), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, k = Math.min((W - PAD * 2) / w, cap / m.actualBoundingBoxAscent);
+        g.translate(PAD, base); g.scale(k, k); g.fillText(word, m.actualBoundingBoxLeft + 2, 0);
+      } else { cap = g.measureText("E").actualBoundingBoxAscent; g.fillText(word, PAD, base); }
       const d = g.getImageData(0, 0, c.width, c.height).data, px = [];
       for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 130) px.push([x, y]);
       return Array.from({ length: COUNT }, () => { const p = px[(Math.random() * px.length) | 0] || [W / 2, H / 2]; return [p[0] + Math.random(), p[1] + Math.random()]; });
     };
     const scatter = (pts) => pts.map(([x, y]) => { const a = Math.random() * 6.283, r = 14 + Math.random() * 34; return [x + Math.cos(a) * r, y + Math.sin(a) * r]; });
-    const lag = Array.from({ length: COUNT }, () => Math.random() * 0.35);
-    const paint = (from, to, p, fade) => {
-      ctx.clearRect(0, 0, W, H);
+    const paint = (p) => {
+      const to = words[lang];
+      ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 0.9;
       for (let i = 0; i < COUNT; i++) {
         const q = Math.min(1, Math.max(0, p * 1.35 - lag[i])), e = 1 - Math.pow(1 - q, 3);
         const x = from[i][0] + (to[i][0] - from[i][0]) * e, y = from[i][1] + (to[i][1] - from[i][1]) * e;
-        const u = Math.min(1.999, Math.max(0, (x - PAD) / (W - PAD * 2)) * 2), s = stops[u | 0], n = stops[(u | 0) + 1], f = u % 1;
-        ctx.fillStyle = `rgba(${s.map((v, j) => Math.round(v + (n[j] - v) * f)).join()},${fade ? 0.15 + 0.75 * e : 0.9})`;
-        ctx.fillRect(x, y, 1.5, 1.5);
+        pos[i] = [x, y];
+        if (fading) ctx.globalAlpha = 0.15 + 0.75 * e;
+        ctx.fillStyle = colors[Math.min(64, Math.max(0, ((x - PAD) / (W - PAD * 2)) * 64)) | 0];
+        ctx.fillRect(x, y, dot, dot);
       }
     };
-    const run = (from, to, ms, fade) => new Promise((done) => {
-      const t0 = performance.now();
-      const step = (t) => { const p = Math.min(1, (t - t0) / ms); paint(from, to, p, fade); if (p < 1) requestAnimationFrame(step); else done(); };
-      requestAnimationFrame(step);
-    });
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    const latin = () => points(name.textContent.trim(), getComputedStyle(name).font);
-    const show = (dots) => { name.classList.toggle("is-dots", dots); canvas.classList.toggle("is-on", dots); };
+    /* nothing is drawn between two changes, and the clock stops while the name is off screen or the tab is hidden */
+    const arm = () => { clearTimeout(timer); if (ready && seen && !document.hidden) timer = setTimeout(() => change(1 - lang), EVERY - MORPH); };
+    const step = (t) => { const p = Math.min(1, Math.max(0, (t - start) / span)); paint(p); if (p < 1) raf = requestAnimationFrame(step); else { raf = 0; fading = false; arm(); } };
+    const play = (ms) => { clearTimeout(timer); cancelAnimationFrame(raf); span = ms; start = performance.now(); raf = requestAnimationFrame(step); };
+    const change = (next) => { from = pos.slice(); lang = next; fading = false; play(MORPH); }; /* starts from where the dots are, so a click halfway never jumps */
+    const sample = () => { place(); words = [points(name.textContent.trim(), getComputedStyle(name).font), points("إياد", "800 120px Cairo, sans-serif", true)]; };
+    const redo = () => { if (!ready) return; cancelAnimationFrame(raf); raf = 0; fading = false; sample(); from = words[lang]; paint(1); arm(); };
 
-    const intro = async () => {
-      busy = true; place();
-      const to = latin();
-      show(true); await run(scatter(to), to, 1300, true); show(false);
-      await wait(400); busy = false;
-    };
-    /* tap the name: it turns into Arabic for a moment, then back */
-    const swap = async () => {
-      if (busy || calm.matches) return;
-      busy = true; place();
-      const a = latin(), b = points("إياد", "800 120px Cairo, sans-serif", true);
-      paint(a, a, 1); show(true); await wait(200);
-      await run(a, b, 800); await wait(1300); await run(b, a, 800);
-      show(false); await wait(300); busy = false;
+    const begin = () => {
+      sample(); from = scatter(words[0]); fading = true; ready = true;
+      canvas.classList.add("is-on"); play(1300);
+      const spot = () => `${name.offsetWidth} ${name.offsetLeft} ${name.offsetTop}`;
+      let was = spot();
+      new ResizeObserver(() => { const now = spot(); if (now !== was) { was = now; redo(); } }).observe(title);
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!raf) arm(); }).observe(title);
+      document.addEventListener("visibilitychange", () => { if (!raf) arm(); });
+      name.addEventListener("click", () => change(1 - lang));
     };
     title.appendChild(canvas);
     name.classList.add("is-dots");
-    const safety = setTimeout(() => name.classList.remove("is-dots"), 4000); /* the name can never stay hidden */
-    Promise.race([Promise.all([document.fonts.load('700 80px "Space Grotesk"'), document.fonts.load("800 80px Cairo", "إياد")]), wait(1500)])
-      .catch(() => {}).then(() => wait(250)).then(intro).catch(() => show(false)).finally(() => { clearTimeout(safety); });
-    name.addEventListener("click", swap);
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const plain = () => { ready = false; canvas.remove(); name.classList.remove("is-dots"); }; /* if anything fails, the normal text shows */
+    const fonts = Promise.all([document.fonts.load('700 80px "Space Grotesk"'), document.fonts.load("800 80px Cairo", "إياد")]).catch(() => {});
+    let late = false;
+    Promise.race([fonts, wait(1500).then(() => { late = true; })]).then(() => wait(250)).then(begin).then(() => late && fonts.then(redo)).catch(plain);
   }
 
   /* ---------- Shadda: stretch the letter ---------- */

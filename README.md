@@ -14,7 +14,7 @@ figure/shapes.bin             those objects (generated)
 figure/android.webp           still picture, shown when WebGL is missing or data saver is on
 demos/fl-demo.js              federated-learning toy simulation (illustrative only)
 demos/maze-rl.js              tabular Q-learning maze demo
-demos/touches.js              name made of particles, Shadda slider, Hwayejna size picker, Flamiste order
+demos/touches.js              name in dots, alternating English / Arabic, Shadda slider, Hwayejna size picker, Flamiste order
 notes/missing-modalities.html research note (draft)
 404.html                      custom not-found page
 assets/                       cv.pdf, og-image.png, favicons, quran-reels.png/.webp, flamiste.png/.webp, hams.png/.webp, shadda-app.png/.webp, marketplace.png/.webp
